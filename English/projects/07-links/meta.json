@@ -1,0 +1,7 @@
+{
+  "title": "Short link API",
+  "lesson": 26,
+  "demo": "node app.js --demo",
+  "test": "node app.js --test",
+  "runtime": "Node.js 18+"
+}

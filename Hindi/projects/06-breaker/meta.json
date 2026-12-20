@@ -1,0 +1,7 @@
+{
+  "title": "सर्किट ब्रेकर और अलग क्षमता",
+  "lesson": 18,
+  "demo": "java Main.java --demo",
+  "test": "java Main.java --test",
+  "runtime": "Java 17+"
+}

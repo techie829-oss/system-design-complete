@@ -1,0 +1,7 @@
+{
+  "title": "Evidence search and citations",
+  "lesson": 75,
+  "demo": "python3 app.py --demo",
+  "test": "python3 app.py --test",
+  "runtime": "Python 3.10+"
+}

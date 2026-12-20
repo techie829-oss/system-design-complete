@@ -1,0 +1,126 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Eight mock interviews</title><style>
+:root{--ink:#132d42;--deep:#0b293e;--soft:#51677a;--mint:#b6efe0;--sea:#00675d;--blue:#145999;--line:#d5e0e4;--paper:#fff;--warm:#fff2d8;--light:#e7f5f0;--accent:#a14225}
+*{box-sizing:border-box}html{scroll-padding-top:18px}body{margin:0;background:#f5f7f7;color:var(--ink);font:17px/1.63 system-ui,Arial,sans-serif;overflow-wrap:anywhere}html:lang(hi) body{font:18px/1.72 Hindi,"Nirmala UI",Arial,"DejaVu Sans",sans-serif}
+a{color:var(--blue);text-underline-offset:4px}a:hover{text-decoration-thickness:2px}
+h1,h2,h3,p{margin:0 0 .7em}h1,h2,h3{line-height:1.3;text-wrap:balance;letter-spacing:-.025em}html:lang(hi) :is(h1,h2,h3){line-height:1.5;letter-spacing:0}
+h1{font-size:clamp(1.85rem,3.8vw,2.95rem);margin-bottom:.35em}h2{font-size:1.44em;margin-top:1.35em}h3{font-size:1.13em;margin-top:1em}
+p:last-child{margin-bottom:0}strong,b{font-weight:700}small,.muted{color:var(--soft);font-size:.9em}
+header{background:var(--deep);color:white}header>div,main,footer{width:min(1150px,93%);margin:auto}header>div{display:flex;gap:14px;align-items:center;padding:16px 0;flex-wrap:wrap}header a{color:white;text-decoration:none;line-height:1.3}nav{display:flex;gap:4px;flex-wrap:wrap}nav a{padding:10px;font-size:.91em;border-radius:6px}nav a:hover,nav .on{background:#214b5e;color:#bcffec}header .brand{font-size:1.19em;font-weight:750;margin-right:auto;display:flex;align-items:center;gap:12px}.brand svg{width:38px;height:38px}
+main{padding:32px 0 60px;min-height:72vh}footer{padding:18px 0 38px;color:var(--soft);border-top:1px solid var(--line);font-size:.84em}
+.hero,.card,article,.soft,.hint,.ex,.answer,.bad,fieldset{border-radius:14px;padding:clamp(17px,2.6vw,32px);min-width:0}
+.hero{background:#093d49;color:white;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;margin-bottom:24px}.hero p{max-width:70ch;color:#d6ede8}.hero .k{color:#9be3ce}.hero .ring{width:158px;height:158px;border-radius:50%;background:conic-gradient(#81ebc6 var(--progress),#376373 0);padding:10px;display:grid}.ring>div{background:#093d49;border-radius:50%;display:grid;place-content:center;text-align:center;color:#aff2db;font-size:.87em}.ring b{font-size:2em;line-height:1.25;color:white}
+.card,article,fieldset{background:white;border:1px solid var(--line)}.card h2:first-child,.card h3:first-child,article h2:first-child{margin-top:0}.card{padding:22px}.card>p{font-size:.96em}article{max-width:880px;margin:auto}.narrow{max-width:860px;margin:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:15px}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.spread{justify-content:space-between}.space{margin:18px 0}.k{color:var(--sea);font-weight:700;font-size:.81em;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:7px}html:lang(hi) .k{font-size:.9em;letter-spacing:0}
+button,.btn,select,input,textarea{color:var(--ink);font:inherit;border-radius:8px;padding:10px 15px;background:white;border:1px solid #aabfc5;max-width:100%}input[type=radio]{width:18px;height:18px;accent-color:var(--sea);margin:4px 0 0;flex-shrink:0}textarea{display:block;width:100%;resize:vertical}button,.btn{font-weight:650;line-height:1.4;cursor:pointer;text-decoration:none;display:inline-block;font-size:.94em}button:hover,.btn:hover{border-color:var(--sea);background:#e9f7f3}.prime{background:var(--sea);color:white;border-color:var(--sea)}.prime:hover{background:var(--deep)}.hero .prime{background:var(--mint);color:#052e32}.hero .prime:hover{background:#fff}.hero a:not(.btn){color:white}
+:focus-visible{outline:3px solid #de891d;outline-offset:3px}.hint{background:var(--warm);padding:17px 21px}.soft,.answer{background:var(--light);padding:17px 21px}.bad{background:#fff0e8;padding:17px 21px}.ex{background:#ecf2fc;padding:20px;border-left:4px solid #4271ad}.hint,.soft,.ex,.answer,.bad{margin:16px 0}.ex h3,.hint h3,.soft h3{margin-top:0}.idx{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;border-bottom:1px solid #e1e8ea;padding:12px 0;text-decoration:none;color:var(--ink);line-height:1.38}.idx:last-child{border:0}.idx:hover{color:var(--sea);text-decoration:underline}.idx b{font:600 14px ui-monospace,monospace;color:var(--sea)}.idx i{font-style:normal;color:var(--sea)}.topic{padding:17px 22px}.topic h3{font-size:1.06em;margin:0;color:var(--sea)}.topic a{font-size:.94em}.flow{display:flex;gap:9px;align-items:stretch;margin-top:24px}.flow div{background:#e3f2ed;flex:1;display:grid;place-content:center;text-align:center;padding:10px;font-weight:650;font-size:.89em;border-radius:10px}.flow div:last-child{background:var(--deep);color:white}.flow span{align-self:center;color:var(--sea)}
+details{border:1px solid var(--line);background:white;margin:10px 0;border-radius:10px;padding:13px 16px}summary{font-weight:650;cursor:pointer}details[open]>summary{color:var(--sea);margin-bottom:12px}details p{margin-top:8px}.diagram{width:100%;min-width:660px;display:block;background:#f3f8fa}.diagram text{font-family:Arial,Hindi,"DejaVu Sans",sans-serif}.scroll{overflow:auto}video{width:100%;display:block;margin:15px auto 8px;border-radius:10px;background:#102b3b;aspect-ratio:16/9}
+code,pre{font: .9em/1.6 ui-monospace,Consolas,monospace;background:#eff4f5;padding:.2em .35em;border-radius:5px;white-space:pre-wrap;overflow-wrap:anywhere}pre{padding:15px}fieldset{margin:16px 0;padding:20px}fieldset p{font-weight:600}fieldset label{display:flex;gap:12px;padding:8px 10px;border-radius:6px;cursor:pointer}fieldset label:hover,fieldset label:has(input:checked){background:#e7f4f1}.timer{position:sticky;top:0;background:var(--deep);color:white;padding:10px 14px;z-index:3;border-radius:9px;font-size:.93em;box-shadow:0 6px 14px #17384b18}.timer time{font-weight:bold;font-variant-numeric:tabular-nums}.timer a{color:#a4efda}.mark{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding:12px 0}.mark select{min-width:72px}.note{white-space:pre-wrap}.dash{display:grid;grid-template-columns:1fr 1fr;gap:16px} .focus{font-size:1.15em}.focus section{min-height:40vh;display:grid;align-content:center;max-width:70ch;margin:auto}
+[hidden]{display:none!important}
+@media(max-width:740px){.hero,.dash{grid-template-columns:1fr}.hero .ring{display:none}.hero{gap:5px}header>div{gap:8px}nav a{padding:7px 8px}nav{font-size:.95em;gap:0}main{padding-top:18px}.flow{flex-direction:column;gap:3px}.flow span{transform:rotate(90deg);height:24px}.card{padding:16px}.row{gap:9px}fieldset{padding:14px}.timer{gap:8px;font-size:.82em}.timer button{padding:8px}article{padding:15px}}
+@media print{header,footer,.noprint,button,.btn,video,.timer{display:none!important}main{width:100%;padding:0}body,html:lang(hi) body{font-size:11pt;background:white}article,.card{padding:8px;border:0}details,fieldset,.ex,.soft,.answer,.bad,.flow{break-inside:avoid}h2,h3{break-after:avoid}.diagram{min-width:0}.hero,.hero p,.hero .k{background:white;color:#132d42}.ring{display:none!important}.scroll{overflow:visible}.grid,.dash{display:block}}
+</style></head><body><main><article><a class="btn" href="../Start.html">← Study desk</a><hr style="border:0;margin:16px"><h1 id="eight-mock-interviews">Eight mock interviews</h1>
+<p>Give the candidate a minute per answer. Cover the replies, ask each follow-up and then compare the reasoning. Swap roles after each topic.</p>
+<h2 id="1--a-hot-cache-key--chapters-12-50">1 · A hot cache key · Chapters 12, 50</h2>
+<p><strong>Interviewer</strong><br />
+A scorecard gets 30,000 reads/s. Its database can spare 600 reads/s. What must be true?</p>
+<p><strong>Candidate</strong><br />
+Assuming each miss causes one query, misses must stay at or below 2%. That means at least 98% hits. I would aim higher to reserve capacity for bursts.</p>
+<p><strong>Interviewer</strong><br />
+The dashboard says 99.9% hits, yet the database stalls every minute. Why?</p>
+<p><strong>Candidate</strong><br />
+A minute-wide average can hide hundreds of concurrent refreshes when a key expires. I would compare per-second miss counts and query spikes against expiry times.</p>
+<p><strong>Interviewer</strong><br />
+What if only one refresh may run and the owner crashes?</p>
+<p><strong>Candidate</strong><br />
+Use a short lease and a version check when publishing. An older refresh must not overwrite a newer score. Serve a timestamped previous value for up to two seconds only if the product permits it. Test owner failure at expiry and measure the oldest score served.</p>
+<h2 id="2--a-zero-downtime-migration--chapters-42-46">2 · A zero-downtime migration · Chapters 42, 46</h2>
+<p><strong>Interviewer</strong><br />
+We are replacing integer cents with an amount and currency. Can we deploy the new reader first?</p>
+<p><strong>Candidate</strong><br />
+Only if it can still interpret old records. Add nullable fields first and identify the legacy currency from a trusted source. I would isolate records whose currency cannot be established.</p>
+<p><strong>Interviewer</strong><br />
+A customer changes an order as a background job copies it. What protects the new value?</p>
+<p><strong>Candidate</strong><br />
+Write both forms in one transaction where possible. Backfill a row only if its version still matches the version read. Retry changed rows from the authoritative source. Compare totals per currency and audit individual differences.</p>
+<p><strong>Interviewer</strong><br />
+What if the new reader fails after launch?</p>
+<p><strong>Candidate</strong><br />
+Route reads back while the old representation remains current and compatible. Prevent new currencies until that rollback window ends. Only then remove the fallback after observing clean parity checks.</p>
+<h2 id="3--the-missing-invoice--chapters-19-57">3 · The missing invoice · Chapters 19, 57</h2>
+<p><strong>Interviewer</strong><br />
+A Kafka consumer writes invoices to SQL. It commits the offset before writing. Find a failure.</p>
+<p><strong>Candidate</strong><br />
+A crash in that gap skips the invoice after restart. I would commit the SQL transaction first, then acknowledge the offset. That changes the failure to a possible replay.</p>
+<p><strong>Interviewer</strong><br />
+How can a replay be safe when several events refer to one order?</p>
+<p><strong>Candidate</strong><br />
+Store the event ID and invoice mutation in the same SQL transaction. A duplicate event then produces no new mutation. Define a separate business key for the invoice so two distinct events cannot create the same invoice twice. Corrections use their own operation IDs.</p>
+<p><strong>Interviewer</strong><br />
+Would a Kafka transaction alone solve this?</p>
+<p><strong>Candidate</strong><br />
+The SQL commit is outside that boundary. I would crash the worker just after SQL commit, restart it, and check that there is one invoice and the consumer advances.</p>
+<h2 id="4--probes-during-a-database-outage--chapters-6263">4 · Probes during a database outage · Chapters 62–63</h2>
+<p><strong>Interviewer</strong><br />
+All twelve pods restart together when the database slows down. Where do you look?</p>
+<p><strong>Candidate</strong><br />
+I would inspect restart reasons and probe failures. If liveness calls the database, a shared slowdown can kill otherwise healthy processes and create a reconnect storm.</p>
+<p><strong>Interviewer</strong><br />
+Should readiness depend on the database?</p>
+<p><strong>Candidate</strong><br />
+It depends on what requests the pod can safely serve. If cached browsing remains useful, separate it from checkout and reject unavailable writes explicitly. Avoid removing all capacity for a shared failure without a fallback.</p>
+<p><strong>Interviewer</strong><br />
+How do you test the change?</p>
+<p><strong>Candidate</strong><br />
+Add database latency in a disposable environment. Watch restarts, ready endpoints, rejected writes and browse latency. Restore the database and confirm that retries do not overwhelm it.</p>
+<h2 id="5--two-regions-claim-leadership--chapter-71">5 · Two regions claim leadership · Chapter 71</h2>
+<p><strong>Interviewer</strong><br />
+The primary region is unreachable from our dashboard. Should we promote the other immediately?</p>
+<p><strong>Candidate</strong><br />
+First check independent paths. The primary might still accept writes from local users. A network partition can look like an outage from one monitor.</p>
+<p><strong>Interviewer</strong><br />
+The business wants recovery in two minutes and no lost accepted writes.</p>
+<p><strong>Candidate</strong><br />
+Ask what proof of replication exists before acknowledgment. Asynchronous replication alone cannot guarantee that target if the primary is lost. A synchronously replicated quorum may cost extra write latency or reject writes during partitions.</p>
+<p><strong>Interviewer</strong><br />
+Suppose the original primary returns.</p>
+<p><strong>Candidate</strong><br />
+Fence stale writers at the storage boundary with a validated ownership epoch. Rejoin the old node as a replica after comparing histories. Test delayed writes carrying the old epoch before resuming normal routing.</p>
+<h2 id="6--an-answer-cites-a-private-file--chapters-72-75-84">6 · An answer cites a private file · Chapters 72, 75, 84</h2>
+<p><strong>Interviewer</strong><br />
+An employee changed teams but still sees a cached answer from the old team. What do we stop first?</p>
+<p><strong>Candidate</strong><br />
+Disable the affected cache path and enforce current access before any context is built. Keep minimal incident evidence under restricted access. Audit who may have received the response.</p>
+<p><strong>Interviewer</strong><br />
+Can a cache key that includes the user ID solve it?</p>
+<p><strong>Candidate</strong><br />
+The ID survives a permission change. Include tenant and permission revision, track source documents and revalidate the current grants before serving. If permission cannot be determined, withhold the answer.</p>
+<p><strong>Interviewer</strong><br />
+How would you prove that relevance did not collapse?</p>
+<p><strong>Candidate</strong><br />
+Measure retrieval recall on a labeled set of permitted documents. Separately test that no unauthorized passage reaches model context, output or citations. Include revocations during an active session.</p>
+<h2 id="7--a-long-tail-in-search--chapters-4-53">7 · A long tail in search · Chapters 4, 53</h2>
+<p><strong>Interviewer</strong><br />
+A request contacts 20 shards. Each shard independently finishes within 100 ms 99% of the time. What about the whole request?</p>
+<p><strong>Candidate</strong><br />
+If all are needed, the probability that all finish within 100 ms is 0.99 raised to 20, about 81.8%. Coordination and merging can only reduce the chance of meeting the full deadline.</p>
+<p><strong>Interviewer</strong><br />
+Our shards share infrastructure. Does that change the answer?</p>
+<p><strong>Candidate</strong><br />
+The independence assumption may fail. I would trace a sample of whole requests and measure the joint distribution. Shared pauses could affect several shards at the same time.</p>
+<p><strong>Interviewer</strong><br />
+Would you return partial results?</p>
+<p><strong>Candidate</strong><br />
+For browsing I might return a clearly marked partial page with a retry option. For an export that must reconcile exact counts, I would fail cleanly or finish asynchronously. Test both by delaying one shard.</p>
+<h2 id="8--a-surprising-cloud-bill--chapters-70-100">8 · A surprising cloud bill · Chapters 70, 100</h2>
+<p><strong>Interviewer</strong><br />
+Monthly cost rose from ₹80,000 to ₹96,000. Is the system less efficient?</p>
+<p><strong>Candidate</strong><br />
+I need comparable completed work. If successes rose from 400,000 to 600,000, cost per success fell from ₹0.20 to ₹0.16. The 20% drop in unit cost can coexist with a 20% larger bill.</p>
+<p><strong>Interviewer</strong><br />
+Finance sees a different count. Why?</p>
+<p><strong>Candidate</strong><br />
+Align billing period, timezone and the definition of success. Check whether retries, refunds or late events were counted differently. Reconcile by stable operation ID instead of comparing only aggregates.</p>
+<p><strong>Interviewer</strong><br />
+How would you make a late correction auditable?</p>
+<p><strong>Candidate</strong><br />
+Preserve the closed invoice and append a linked adjustment with a reason and source event. Reprocess the same event and verify that only one adjustment exists.</p>
+<p class="space"><a class="btn" href="../Start.html">← Study desk</a></p></article></main></body></html>

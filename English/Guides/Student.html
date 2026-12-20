@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Student handbook · System design in 20 weeks</title><style>
+:root{--ink:#132d42;--deep:#0b293e;--soft:#51677a;--mint:#b6efe0;--sea:#00675d;--blue:#145999;--line:#d5e0e4;--paper:#fff;--warm:#fff2d8;--light:#e7f5f0;--accent:#a14225}
+*{box-sizing:border-box}html{scroll-padding-top:18px}body{margin:0;background:#f5f7f7;color:var(--ink);font:17px/1.63 system-ui,Arial,sans-serif;overflow-wrap:anywhere}html:lang(hi) body{font:18px/1.72 Hindi,"Nirmala UI",Arial,"DejaVu Sans",sans-serif}
+a{color:var(--blue);text-underline-offset:4px}a:hover{text-decoration-thickness:2px}
+h1,h2,h3,p{margin:0 0 .7em}h1,h2,h3{line-height:1.3;text-wrap:balance;letter-spacing:-.025em}html:lang(hi) :is(h1,h2,h3){line-height:1.5;letter-spacing:0}
+h1{font-size:clamp(1.85rem,3.8vw,2.95rem);margin-bottom:.35em}h2{font-size:1.44em;margin-top:1.35em}h3{font-size:1.13em;margin-top:1em}
+p:last-child{margin-bottom:0}strong,b{font-weight:700}small,.muted{color:var(--soft);font-size:.9em}
+header{background:var(--deep);color:white}header>div,main,footer{width:min(1150px,93%);margin:auto}header>div{display:flex;gap:14px;align-items:center;padding:16px 0;flex-wrap:wrap}header a{color:white;text-decoration:none;line-height:1.3}nav{display:flex;gap:4px;flex-wrap:wrap}nav a{padding:10px;font-size:.91em;border-radius:6px}nav a:hover,nav .on{background:#214b5e;color:#bcffec}header .brand{font-size:1.19em;font-weight:750;margin-right:auto;display:flex;align-items:center;gap:12px}.brand svg{width:38px;height:38px}
+main{padding:32px 0 60px;min-height:72vh}footer{padding:18px 0 38px;color:var(--soft);border-top:1px solid var(--line);font-size:.84em}
+.hero,.card,article,.soft,.hint,.ex,.answer,.bad,fieldset{border-radius:14px;padding:clamp(17px,2.6vw,32px);min-width:0}
+.hero{background:#093d49;color:white;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;margin-bottom:24px}.hero p{max-width:70ch;color:#d6ede8}.hero .k{color:#9be3ce}.hero .ring{width:158px;height:158px;border-radius:50%;background:conic-gradient(#81ebc6 var(--progress),#376373 0);padding:10px;display:grid}.ring>div{background:#093d49;border-radius:50%;display:grid;place-content:center;text-align:center;color:#aff2db;font-size:.87em}.ring b{font-size:2em;line-height:1.25;color:white}
+.card,article,fieldset{background:white;border:1px solid var(--line)}.card h2:first-child,.card h3:first-child,article h2:first-child{margin-top:0}.card{padding:22px}.card>p{font-size:.96em}article{max-width:880px;margin:auto}.narrow{max-width:860px;margin:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:15px}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.spread{justify-content:space-between}.space{margin:18px 0}.k{color:var(--sea);font-weight:700;font-size:.81em;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:7px}html:lang(hi) .k{font-size:.9em;letter-spacing:0}
+button,.btn,select,input,textarea{color:var(--ink);font:inherit;border-radius:8px;padding:10px 15px;background:white;border:1px solid #aabfc5;max-width:100%}input[type=radio]{width:18px;height:18px;accent-color:var(--sea);margin:4px 0 0;flex-shrink:0}textarea{display:block;width:100%;resize:vertical}button,.btn{font-weight:650;line-height:1.4;cursor:pointer;text-decoration:none;display:inline-block;font-size:.94em}button:hover,.btn:hover{border-color:var(--sea);background:#e9f7f3}.prime{background:var(--sea);color:white;border-color:var(--sea)}.prime:hover{background:var(--deep)}.hero .prime{background:var(--mint);color:#052e32}.hero .prime:hover{background:#fff}.hero a:not(.btn){color:white}
+:focus-visible{outline:3px solid #de891d;outline-offset:3px}.hint{background:var(--warm);padding:17px 21px}.soft,.answer{background:var(--light);padding:17px 21px}.bad{background:#fff0e8;padding:17px 21px}.ex{background:#ecf2fc;padding:20px;border-left:4px solid #4271ad}.hint,.soft,.ex,.answer,.bad{margin:16px 0}.ex h3,.hint h3,.soft h3{margin-top:0}.idx{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;border-bottom:1px solid #e1e8ea;padding:12px 0;text-decoration:none;color:var(--ink);line-height:1.38}.idx:last-child{border:0}.idx:hover{color:var(--sea);text-decoration:underline}.idx b{font:600 14px ui-monospace,monospace;color:var(--sea)}.idx i{font-style:normal;color:var(--sea)}.topic{padding:17px 22px}.topic h3{font-size:1.06em;margin:0;color:var(--sea)}.topic a{font-size:.94em}.flow{display:flex;gap:9px;align-items:stretch;margin-top:24px}.flow div{background:#e3f2ed;flex:1;display:grid;place-content:center;text-align:center;padding:10px;font-weight:650;font-size:.89em;border-radius:10px}.flow div:last-child{background:var(--deep);color:white}.flow span{align-self:center;color:var(--sea)}
+details{border:1px solid var(--line);background:white;margin:10px 0;border-radius:10px;padding:13px 16px}summary{font-weight:650;cursor:pointer}details[open]>summary{color:var(--sea);margin-bottom:12px}details p{margin-top:8px}.diagram{width:100%;min-width:660px;display:block;background:#f3f8fa}.diagram text{font-family:Arial,Hindi,"DejaVu Sans",sans-serif}.scroll{overflow:auto}video{width:100%;display:block;margin:15px auto 8px;border-radius:10px;background:#102b3b;aspect-ratio:16/9}
+code,pre{font: .9em/1.6 ui-monospace,Consolas,monospace;background:#eff4f5;padding:.2em .35em;border-radius:5px;white-space:pre-wrap;overflow-wrap:anywhere}pre{padding:15px}fieldset{margin:16px 0;padding:20px}fieldset p{font-weight:600}fieldset label{display:flex;gap:12px;padding:8px 10px;border-radius:6px;cursor:pointer}fieldset label:hover,fieldset label:has(input:checked){background:#e7f4f1}.timer{position:sticky;top:0;background:var(--deep);color:white;padding:10px 14px;z-index:3;border-radius:9px;font-size:.93em;box-shadow:0 6px 14px #17384b18}.timer time{font-weight:bold;font-variant-numeric:tabular-nums}.timer a{color:#a4efda}.mark{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding:12px 0}.mark select{min-width:72px}.note{white-space:pre-wrap}.dash{display:grid;grid-template-columns:1fr 1fr;gap:16px} .focus{font-size:1.15em}.focus section{min-height:40vh;display:grid;align-content:center;max-width:70ch;margin:auto}
+[hidden]{display:none!important}
+@media(max-width:740px){.hero,.dash{grid-template-columns:1fr}.hero .ring{display:none}.hero{gap:5px}header>div{gap:8px}nav a{padding:7px 8px}nav{font-size:.95em;gap:0}main{padding-top:18px}.flow{flex-direction:column;gap:3px}.flow span{transform:rotate(90deg);height:24px}.card{padding:16px}.row{gap:9px}fieldset{padding:14px}.timer{gap:8px;font-size:.82em}.timer button{padding:8px}article{padding:15px}}
+@media print{header,footer,.noprint,button,.btn,video,.timer{display:none!important}main{width:100%;padding:0}body,html:lang(hi) body{font-size:11pt;background:white}article,.card{padding:8px;border:0}details,fieldset,.ex,.soft,.answer,.bad,.flow{break-inside:avoid}h2,h3{break-after:avoid}.diagram{min-width:0}.hero,.hero p,.hero .k{background:white;color:#132d42}.ring{display:none!important}.scroll{overflow:visible}.grid,.dash{display:block}}
+</style></head><body><main><article><a class="btn" href="../Start.html">← Study desk</a><hr style="border:0;margin:16px"><h1 id="student-handbook--system-design-in-20-weeks">Student handbook · System design in 20 weeks</h1>
+<p>Start by explaining one request from the user's action to the saved result. By week 20, you should be able to change one assumption, redraw the affected path and describe how you would test it.</p>
+<p>Open <code>Start.html</code> in the extracted course folder. All paths here begin in that folder. Use <code>Books/</code> for reading and <code>Videos/</code> for review. Reserve about 5 hours a week. Spread five untimed chapter sessions of 30 minutes across the week, spend 60 minutes on the project or paper lab, take one 60-minute mock and use 30 minutes to correct mistakes.</p>
+<p>In each chapter, predict the example before reading its solution. Complete the exercise and save one diagram, one calculation with units and one failure case in a notebook. The weekly task below connects those notes.</p>
+<h2 id="weekly-study-plan">Weekly study plan</h2>
+<p>Take the numbered mock after that week’s untimed work. Every mock mixes the whole syllabus, including topics from later weeks. Mark unfamiliar questions separately and revisit them after the corresponding chapters. Early scores are diagnostic.</p>
+<h3 id="week-01--chapters-15--mock-01">Week 01 · Chapters 1–5 · Mock 01</h3>
+<p>1 From a problem to a design · 2 How a web request travels · 3 Estimating capacity · 4 Latency and reliability targets · 5 Designing a web API</p>
+<p><code>projects/07-links</code> — Sketch a create request and a redirect. Add a latency target and an out-of-scope feature.</p>
+<h3 id="week-02--chapters-610--mock-02">Week 02 · Chapters 6–10 · Mock 02</h3>
+<p>6 Choosing a data model · 7 Indexes and fast pagination · 8 Transactions and concurrency · 9 Replication and failover · 10 Sharding and hot keys</p>
+<p><code>projects/02-seats</code> + <code>projects/03-index</code> — Trace four seat claims. Explain one changed SQL plan and the tie-breaker for equal timestamps.</p>
+<h3 id="week-03--chapters-1115--mock-03">Week 03 · Chapters 11–15 · Mock 03</h3>
+<p>11 Scaling and load balancing · 12 Caching and fresh data · 13 File uploads and CDNs · 14 Queues, logs and backpressure · 15 Rate limits and token buckets</p>
+<p><code>projects/14-limiter</code> — Predict accepted and rejected requests for two tenants. Verify your token arithmetic against the simulator.</p>
+<h3 id="week-04--chapters-1620--mock-04">Week 04 · Chapters 16–20 · Mock 04</h3>
+<p>16 Consistency and the CAP theorem · 17 Consensus, quorums and fencing · 18 Timeouts and failure isolation · 19 Idempotency, outbox and sagas · 20 Service boundaries and deployment</p>
+<p><code>projects/06-breaker</code> + <code>projects/01-wallet</code> — Record the breaker transitions. Trace one lost wallet response and a safe retry.</p>
+<h3 id="week-05--chapters-2125--mock-05">Week 05 · Chapters 21–25 · Mock 05</h3>
+<p>21 Access control and privacy · 22 Observability and incident response · 23 Safe releases and disaster recovery · 24 Object design for a parking lot · 25 Live updates and reconnection</p>
+<p><code>projects/04-parking</code> — Draw the ticket life cycle. Add one audit event that avoids storing personal information.</p>
+<h3 id="week-06--chapters-2630--mock-06">Week 06 · Chapters 26–30 · Mock 06</h3>
+<p>26 Design a URL shortener · 27 Design a chat service · 28 Build a social feed · 29 Video on demand · 30 Match a rider to a driver</p>
+<p><code>projects/07-links</code> + <code>projects/09-feed</code> — Compare a redirect with a feed read. Mark where stale caches could expose blocked content.</p>
+<h3 id="week-07--chapters-3135--mock-07">Week 07 · Chapters 31–35 · Mock 07</h3>
+<p>31 Requirements and domain boundaries · 32 Applying SOLID to a checkout · 33 Four patterns for courier pricing · 34 UML classes and composition · 35 Sequence diagrams and state machines</p>
+<p><code>projects/04-parking</code> — Separate pricing from ticket storage. Draw the classes and one sequence for a rate change.</p>
+<h3 id="week-08--chapters-3640--mock-08">Week 08 · Chapters 36–40 · Mock 08</h3>
+<p>36 Domain models and aggregates · 37 REST, GraphQL and gRPC · 38 OAuth 2.0, OpenID Connect and sessions · 39 API gateways and service discovery · 40 Versioned webhooks and reliable retries</p>
+<p><code>projects/08-webhooks</code> — Document an event version, sender identity check, retry key and the receiver’s success response.</p>
+<h3 id="week-09--chapters-4145--mock-09">Week 09 · Chapters 41–45 · Mock 09</h3>
+<p>41 Thread pools, async work and backpressure · 42 Testing behavior and service contracts · 43 Database pages and crash recovery · 44 B+ trees, LSM trees and compaction · 45 MVCC, snapshots and write skew</p>
+<p><code>projects/03-index</code> + <code>projects/02-seats</code> — Compare two query plans, then explain which concurrency guarantees require an actual database transaction.</p>
+<h3 id="week-10--chapters-4650--mock-10">Week 10 · Chapters 46–50 · Mock 10</h3>
+<p>46 Online migrations and change capture · 47 Two-phase commit and sagas · 48 Dynamo quorums and version conflicts · 49 Bloom filters and approximate counts · 50 Redis structures and atomic updates</p>
+<p><code>projects/10-sharding</code> — Identify a hot shard. Plan a cache fill and invalidation. Try the optional Redis lab.</p>
+<h3 id="week-11--chapters-5155--mock-11">Week 11 · Chapters 51–55 · Mock 11</h3>
+<p>51 Redis persistence and cluster recovery · 52 Elasticsearch search and relevance · 53 Elasticsearch shards and reindexing · 54 Columnar analytics and star schemas · 55 Kafka partitions and durable writes</p>
+<p><code>projects/10-sharding</code> — Compare moved keys with moved demand. Map them to search shards or Kafka partitions. Optional Elasticsearch lab.</p>
+<h3 id="week-12--chapters-5660--mock-12">Week 12 · Chapters 56–60 · Mock 12</h3>
+<p>56 Consumer groups and rebalancing · 57 Kafka transactions and exactly once · 58 RabbitMQ routing and acknowledgments · 59 Event time, windows and late arrivals · 60 Schema registries and event replay</p>
+<p><code>projects/12-stream</code> — Trace one late receipt and one duplicate. Optional Kafka and RabbitMQ labs compare delivery paths.</p>
+<h3 id="week-13--chapters-6165--mock-13">Week 13 · Chapters 61–65 · Mock 13</h3>
+<p>61 Docker images and Compose · 62 Kubernetes workloads and HTTP routing · 63 Probes, autoscaling and disruption budgets · 64 CI/CD and artifact provenance · 65 Terraform state and infrastructure drift</p>
+<p><code>projects/01-wallet</code> — Read the Dockerfile, probes and CI example in ops. Predict what survives a Pod replacement.</p>
+<h3 id="week-14--chapters-6670--mock-14">Week 14 · Chapters 66–70 · Mock 14</h3>
+<p>66 Load testing with k6 · 67 AWS across availability zones · 68 Azure web apps and messaging · 69 Cloud Run and Pub/Sub on Google Cloud · 70 FinOps and cost per transaction</p>
+<p><code>projects/14-limiter</code> — Plan three load steps. Compute cost per successful request at each. Optional local k6 exercise in ops.</p>
+<h3 id="week-15--chapters-7175--mock-15">Week 15 · Chapters 71–75 · Mock 15</h3>
+<p>71 Regional failover and split brain · 72 Privacy, keys and secrets · 73 Embeddings and approximate vector search · 74 Serving language models under load · 75 Grounded answers with retrieval</p>
+<p><code>projects/13-retrieval</code> — Compare a supported query with one lacking evidence. Record the source and an escalation rule.</p>
+<h3 id="week-16--chapters-7680--mock-16">Week 16 · Chapters 76–80 · Mock 16</h3>
+<p>76 Case study • Cart to checkout · 77 Case study • Food delivery orders · 78 Case study • UPI-style transfer tracking · 79 Cloud drive and file synchronization · 80 Navigation with live traffic</p>
+<p><code>projects/15-routing</code> + <code>projects/01-wallet</code> — Recalculate a route after closure. Separately diagram a pending transfer and its reconciliation.</p>
+<h3 id="week-17--chapters-8185--mock-17">Week 17 · Chapters 81–85 · Mock 17</h3>
+<p>81 Assessments and learning progress · 82 Multi-channel notifications · 83 Search across public collections · 84 AI support with evidence and escalation · 85 A simulated limit order book</p>
+<p><code>projects/05-matching</code> — Trace price priority, arrival order and a partial fill. Record remaining quantities after each decision.</p>
+<h3 id="week-18--chapters-8690--mock-18">Week 18 · Chapters 86–90 · Mock 18</h3>
+<p>86 Real-time collaborative editing · 87 Live video and moderated chat · 88 Hotel stays and overlapping dates · 89 Auction bids and a firm closing time · 90 Recommendations for new listeners</p>
+<p><code>projects/02-seats</code> — Adapt seat holds on paper to hotel nights. Test adjacent stays and a genuine overlap.</p>
+<h3 id="week-19--chapters-9195--mock-19">Week 19 · Chapters 91–95 · Mock 19</h3>
+<p>91 Search autocomplete · 92 Distributed job scheduler · 93 Distributed unique IDs · 94 A metrics time series platform · 95 IoT telemetry ingestion</p>
+<p><code>projects/11-scheduler</code> — Trace expiry, reassignment and a stale worker result. Add a metric for delayed jobs.</p>
+<h3 id="week-20--chapters-96100--mock-20">Week 20 · Chapters 96–100 · Mock 20</h3>
+<p>96 Email inbox and search · 97 Calendar availability and recurrence · 98 Authoritative multiplayer simulation · 99 A feature flag service · 100 Multi-tenant usage billing</p>
+<p><code>projects/12-stream</code> + <code>projects/01-wallet</code> — Design tenant billing on paper. Deduplicate usage, correct a late event and reconcile the invoice.</p>
+<h2 id="how-to-assess-a-design">How to assess a design</h2>
+<p>Each mock lasts 60 minutes. Reserve 30 minutes for the 25 questions and 30 for the case. There are 10 concept questions and 15 numerical variants per paper. The timer uses the device clock and continues when you leave. Open one tab. The questions are for practice and can overlap the textbook checks. Use a calculator and draw on paper. Write the key decisions in the response box. Submit to see the worked answers.</p>
+<p>Count one point per correct choice. Give up to five points each for user needs and constraints, capacity with units, API and data ownership, recovery and trade-offs, and verification. The combined score is out of 50. A target of 35 is a study suggestion. This course does not award an accredited credential.</p>
+<p>Score 0 for a missing dimension, 1 for a name, 2 for partial reasoning, 3 for a viable choice, 4 for a justified choice and 5 when a check, calculation or counterexample also supports it. Accept alternative designs when the reasoning holds. Do not deduct twice for the same arithmetic slip.</p>
+<p><strong>Example.</strong> In a sale with 6,000 checkouts over 30 seconds, writing “use a queue” earns little credit for capacity. Showing 200 attempts/s, specifying that this is a window average, and planning to benchmark a burst of 400/s while measuring queue age is stronger. The burst factor is an assumption. Explain how it would be checked with traffic data.</p>
+<p>Keep the written response and record from Library before retaking an exam. Browser storage can be cleared, and moving folders can change where progress is saved. The record is a readable text copy. It cannot restore an attempt. The separate foundation reader has its own controls.</p>
+<h2 id="interview-paths">Interview paths</h2>
+<ul>
+<li><strong>Product engineering.</strong> Rehearse chapters 5, 12, 26, 28, 76 and 90. Defend the user-visible behavior of a stale read and choose a product metric to verify it.</li>
+<li><strong>Payments and commerce.</strong> Use chapters 8, 19, 47, 57, 78 and 100. Trace duplicate requests, a missing response and a correction without rewriting financial history.</li>
+<li><strong>Infrastructure.</strong> Use chapters 41, 55, 63, 66, 71 and 94. Set error budgets, provoke a slow dependency on paper and decide when to roll back.</li>
+<li><strong>Applied AI.</strong> Use chapters 52, 72–75 and 84. Measure retrieval quality and response latency separately. Show how a revoked document is excluded.</li>
+</ul>
+<p>For a 45-minute interview use 5 minutes for the goal and constraints, 5 for estimates, 10 for APIs and state, 10 for the main path, 10 for failure cases and 5 to summarize the decision and the measurement that could change it.</p>
+<h2 id="accessible-study">Accessible study</h2>
+<p>Every chapter has a short synthetic voice recap and readable text below the video. For the full explanation use the chapter itself. Zoom the browser to enlarge text and scroll wide diagrams horizontally. Read the description beneath each figure. Use Tab, Enter and the arrow keys for the forms. If HTML is restricted on your device, use the two PDF books and print the workbook. Technical source links require internet access.</p>
+<h2 id="a-correction-routine">A correction routine</h2>
+<p>After a mock, label each missed question as a reading error, a unit error or a gap in the design. Redo one example without the solution after one day. After seven days change a quantity or failure condition and explain what changes. After 21 days ask a peer to challenge your assumption.</p>
+<p>For example, if 1,000 requests/s at 200 ms mean response time became 200,000 concurrent requests in your notes, convert 200 ms into 0.2 s. The steady-state mean is 200. Test yourself again with 1,500/s at 300 ms. The answer is 450. Neither result gives peak concurrency.</p>
+<p class="space"><a class="btn" href="../Start.html">← Study desk</a></p></article></main></body></html>

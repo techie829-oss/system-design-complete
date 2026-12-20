@@ -1,0 +1,11 @@
+[
+  ["R1", "Station", "Market", 3],
+  ["R2", "Market", "Hospital", 4],
+  ["R3", "Station", "Lake", 5],
+  ["R4", "Lake", "Hospital", 4],
+  ["R5", "Station", "Bypass", 6],
+  ["R6", "Bypass", "Hospital", 6],
+  ["R7", "Market", "Lake", 3],
+  ["R8", "Lake", "Market", 2],
+  ["R9", "Hospital", "Station", 15]
+]

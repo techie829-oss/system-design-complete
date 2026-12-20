@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Local operations lab</title><style>
+:root{--ink:#132d42;--deep:#0b293e;--soft:#51677a;--mint:#b6efe0;--sea:#00675d;--blue:#145999;--line:#d5e0e4;--paper:#fff;--warm:#fff2d8;--light:#e7f5f0;--accent:#a14225}
+*{box-sizing:border-box}html{scroll-padding-top:18px}body{margin:0;background:#f5f7f7;color:var(--ink);font:17px/1.63 system-ui,Arial,sans-serif;overflow-wrap:anywhere}html:lang(hi) body{font:18px/1.72 Hindi,"Nirmala UI",Arial,"DejaVu Sans",sans-serif}
+a{color:var(--blue);text-underline-offset:4px}a:hover{text-decoration-thickness:2px}
+h1,h2,h3,p{margin:0 0 .7em}h1,h2,h3{line-height:1.3;text-wrap:balance;letter-spacing:-.025em}html:lang(hi) :is(h1,h2,h3){line-height:1.5;letter-spacing:0}
+h1{font-size:clamp(1.85rem,3.8vw,2.95rem);margin-bottom:.35em}h2{font-size:1.44em;margin-top:1.35em}h3{font-size:1.13em;margin-top:1em}
+p:last-child{margin-bottom:0}strong,b{font-weight:700}small,.muted{color:var(--soft);font-size:.9em}
+header{background:var(--deep);color:white}header>div,main,footer{width:min(1150px,93%);margin:auto}header>div{display:flex;gap:14px;align-items:center;padding:16px 0;flex-wrap:wrap}header a{color:white;text-decoration:none;line-height:1.3}nav{display:flex;gap:4px;flex-wrap:wrap}nav a{padding:10px;font-size:.91em;border-radius:6px}nav a:hover,nav .on{background:#214b5e;color:#bcffec}header .brand{font-size:1.19em;font-weight:750;margin-right:auto;display:flex;align-items:center;gap:12px}.brand svg{width:38px;height:38px}
+main{padding:32px 0 60px;min-height:72vh}footer{padding:18px 0 38px;color:var(--soft);border-top:1px solid var(--line);font-size:.84em}
+.hero,.card,article,.soft,.hint,.ex,.answer,.bad,fieldset{border-radius:14px;padding:clamp(17px,2.6vw,32px);min-width:0}
+.hero{background:#093d49;color:white;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;margin-bottom:24px}.hero p{max-width:70ch;color:#d6ede8}.hero .k{color:#9be3ce}.hero .ring{width:158px;height:158px;border-radius:50%;background:conic-gradient(#81ebc6 var(--progress),#376373 0);padding:10px;display:grid}.ring>div{background:#093d49;border-radius:50%;display:grid;place-content:center;text-align:center;color:#aff2db;font-size:.87em}.ring b{font-size:2em;line-height:1.25;color:white}
+.card,article,fieldset{background:white;border:1px solid var(--line)}.card h2:first-child,.card h3:first-child,article h2:first-child{margin-top:0}.card{padding:22px}.card>p{font-size:.96em}article{max-width:880px;margin:auto}.narrow{max-width:860px;margin:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:15px}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.spread{justify-content:space-between}.space{margin:18px 0}.k{color:var(--sea);font-weight:700;font-size:.81em;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:7px}html:lang(hi) .k{font-size:.9em;letter-spacing:0}
+button,.btn,select,input,textarea{color:var(--ink);font:inherit;border-radius:8px;padding:10px 15px;background:white;border:1px solid #aabfc5;max-width:100%}input[type=radio]{width:18px;height:18px;accent-color:var(--sea);margin:4px 0 0;flex-shrink:0}textarea{display:block;width:100%;resize:vertical}button,.btn{font-weight:650;line-height:1.4;cursor:pointer;text-decoration:none;display:inline-block;font-size:.94em}button:hover,.btn:hover{border-color:var(--sea);background:#e9f7f3}.prime{background:var(--sea);color:white;border-color:var(--sea)}.prime:hover{background:var(--deep)}.hero .prime{background:var(--mint);color:#052e32}.hero .prime:hover{background:#fff}.hero a:not(.btn){color:white}
+:focus-visible{outline:3px solid #de891d;outline-offset:3px}.hint{background:var(--warm);padding:17px 21px}.soft,.answer{background:var(--light);padding:17px 21px}.bad{background:#fff0e8;padding:17px 21px}.ex{background:#ecf2fc;padding:20px;border-left:4px solid #4271ad}.hint,.soft,.ex,.answer,.bad{margin:16px 0}.ex h3,.hint h3,.soft h3{margin-top:0}.idx{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;border-bottom:1px solid #e1e8ea;padding:12px 0;text-decoration:none;color:var(--ink);line-height:1.38}.idx:last-child{border:0}.idx:hover{color:var(--sea);text-decoration:underline}.idx b{font:600 14px ui-monospace,monospace;color:var(--sea)}.idx i{font-style:normal;color:var(--sea)}.topic{padding:17px 22px}.topic h3{font-size:1.06em;margin:0;color:var(--sea)}.topic a{font-size:.94em}.flow{display:flex;gap:9px;align-items:stretch;margin-top:24px}.flow div{background:#e3f2ed;flex:1;display:grid;place-content:center;text-align:center;padding:10px;font-weight:650;font-size:.89em;border-radius:10px}.flow div:last-child{background:var(--deep);color:white}.flow span{align-self:center;color:var(--sea)}
+details{border:1px solid var(--line);background:white;margin:10px 0;border-radius:10px;padding:13px 16px}summary{font-weight:650;cursor:pointer}details[open]>summary{color:var(--sea);margin-bottom:12px}details p{margin-top:8px}.diagram{width:100%;min-width:660px;display:block;background:#f3f8fa}.diagram text{font-family:Arial,Hindi,"DejaVu Sans",sans-serif}.scroll{overflow:auto}video{width:100%;display:block;margin:15px auto 8px;border-radius:10px;background:#102b3b;aspect-ratio:16/9}
+code,pre{font: .9em/1.6 ui-monospace,Consolas,monospace;background:#eff4f5;padding:.2em .35em;border-radius:5px;white-space:pre-wrap;overflow-wrap:anywhere}pre{padding:15px}fieldset{margin:16px 0;padding:20px}fieldset p{font-weight:600}fieldset label{display:flex;gap:12px;padding:8px 10px;border-radius:6px;cursor:pointer}fieldset label:hover,fieldset label:has(input:checked){background:#e7f4f1}.timer{position:sticky;top:0;background:var(--deep);color:white;padding:10px 14px;z-index:3;border-radius:9px;font-size:.93em;box-shadow:0 6px 14px #17384b18}.timer time{font-weight:bold;font-variant-numeric:tabular-nums}.timer a{color:#a4efda}.mark{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding:12px 0}.mark select{min-width:72px}.note{white-space:pre-wrap}.dash{display:grid;grid-template-columns:1fr 1fr;gap:16px} .focus{font-size:1.15em}.focus section{min-height:40vh;display:grid;align-content:center;max-width:70ch;margin:auto}
+[hidden]{display:none!important}
+@media(max-width:740px){.hero,.dash{grid-template-columns:1fr}.hero .ring{display:none}.hero{gap:5px}header>div{gap:8px}nav a{padding:7px 8px}nav{font-size:.95em;gap:0}main{padding-top:18px}.flow{flex-direction:column;gap:3px}.flow span{transform:rotate(90deg);height:24px}.card{padding:16px}.row{gap:9px}fieldset{padding:14px}.timer{gap:8px;font-size:.82em}.timer button{padding:8px}article{padding:15px}}
+@media print{header,footer,.noprint,button,.btn,video,.timer{display:none!important}main{width:100%;padding:0}body,html:lang(hi) body{font-size:11pt;background:white}article,.card{padding:8px;border:0}details,fieldset,.ex,.soft,.answer,.bad,.flow{break-inside:avoid}h2,h3{break-after:avoid}.diagram{min-width:0}.hero,.hero p,.hero .k{background:white;color:#132d42}.ring{display:none!important}.scroll{overflow:visible}.grid,.dash{display:block}}
+</style></head><body><main><article><a class="btn" href="../Start.html">← Study desk</a><hr style="border:0;margin:16px"><h1 id="local-operations-lab">Local operations lab</h1>
+<p>Run each block from the <strong>ops</strong> directory in a POSIX terminal. Keep <strong>projects/01-wallet</strong> beside <strong>ops</strong> under the same parent. The Python route is offline. Containers need Docker Engine or Desktop with Compose v2.24+ and network access for the first image pulls. No paid service is required. Use Python 3.10+ and fake data only.</p>
+<p>These exercises are intended for a trusted personal computer. The wallet has no authentication. Host ports bind to loopback, but local users, other processes and containers on a shared network can still reach services. Do not expose them through tunnels, public hosts or a shared cluster.</p>
+<h2 id="1-prove-the-wallet-contract">1. Prove the wallet contract</h2>
+<p>Start the wallet once, choosing either Python or Compose. Run the check in another terminal from <strong>ops</strong>. Stop one method before starting another on port 18080.</p>
+<h3 id="python-only">Python only</h3>
+<pre class="sh"><code>python3 ../projects/01-wallet/app.py --test
+DB_PATH=wallet-training.db HOST=127.0.0.1 PORT=18080 python3 ../projects/01-wallet/app.py --serve</code></pre>
+<p>Use Ctrl+C to stop. The local file wallet-training.db preserves the exercise history.</p>
+<h3 id="compose">Compose</h3>
+<pre class="sh"><code>docker compose config --quiet
+docker compose up -d --build --wait --wait-timeout 90
+docker compose ps</code></pre>
+<p>Compose builds the standard-library API as a non-root user. Only app.py and schema.sql enter the image. The container has a read-only root filesystem with writable storage for SQLite under /data. A named volume survives container replacement.</p>
+<h3 id="verification">Verification</h3>
+<pre class="sh"><code>python3 check_wallet.py
+python3 check_wallet.py</code></pre>
+<p>A fresh database returns 200 for health, 201 for the first transfer, 200 for the identical replay and 409 for changed input under the same key. The second run gets 200 on the first POST too. Both runs together debit Asha only 1 paisa. A 422 can indicate an exhausted practice balance. A 503 warrants checking database permissions and contention.</p>
+<pre class="sh"><code>docker compose logs --tail=25 wallet
+docker compose down</code></pre>
+<p>For a deliberate reset of <strong>only the training volume</strong>, run <code>docker compose down -v</code> in this directory. The Python-only database is separate.</p>
+<h2 id="2-measure-a-steady-arrival-rate">2. Measure a steady arrival rate</h2>
+<p>Run against the live wallet using k6 installed on the host.</p>
+<pre class="sh"><code>k6 run wallet.k6.js
+k6 run -e MODE=replay wallet.k6.js</code></pre>
+<p>The first test reads health. The second seeds one transfer of 1 paisa under a different fixed key and repeatedly checks the saved result. It exercises the duplicate path. Neither measures the capacity for new transfers. At 10 scheduled iterations per second for 30 seconds expect roughly 300 iterations per run. Thresholds require p95 below 300 ms, HTTP failures below 1%, successful checks above 99%, positive completed work and zero dropped starts. If iterations drop, inspect generator resources and available VUs before blaming SQLite. Report actual measurements, machine details and test mode.</p>
+<h2 id="3-try-a-disposable-kubernetes-cluster">3. Try a disposable Kubernetes cluster</h2>
+<p>Use Docker, kind and kubectl on a personal machine. Stop the wallet above. Choose a fresh cluster name as shown and stop if it already exists. Creating a kind cluster can change your current kubectl context. Note your previous context before starting. All kubectl commands below explicitly select the local cluster.</p>
+<pre class="sh"><code>docker compose build wallet
+kind create cluster --name sd-wallet-demo
+kind load docker-image wallet-training:1.0.0 --name sd-wallet-demo
+kubectl --context kind-sd-wallet-demo create namespace sd-wallet-training
+kubectl --context kind-sd-wallet-demo apply -f k8s/wallet.yaml
+kubectl --context kind-sd-wallet-demo -n sd-wallet-training rollout status deployment/wallet --timeout=120s
+kubectl --context kind-sd-wallet-demo -n sd-wallet-training port-forward --address 127.0.0.1 service/wallet 18080:80</code></pre>
+<p>Run <code>python3 check_wallet.py</code> in another terminal. Startup and readiness check HTTP /health, which reads SQLite. Liveness checks whether TCP accepts connections. It cannot detect every application deadlock. ClusterIP stays internal. A single replica with Recreate and emptyDir intentionally loses records when the Pod is replaced. A container restart in the same Pod can reuse that directory. Do not scale this database design across Pods.</p>
+<p>If rollout stalls, inspect Pod events and logs. ErrImageNeverPull means the local image name or cluster load needs checking. Stop port forwarding with Ctrl+C. Delete only the disposable cluster you created.</p>
+<pre class="sh"><code>kubectl --context kind-sd-wallet-demo -n sd-wallet-training describe pods
+kubectl --context kind-sd-wallet-demo -n sd-wallet-training logs deployment/wallet
+kind delete cluster --name sd-wallet-demo</code></pre>
+<h2 id="4-optional-service-labs">4. Optional service labs</h2>
+<p>Start one at a time. Each Python checker generates unique identifiers and prints the observed data. The final down command removes that lab's containers and volumes, including its practice data. Inspect logs before cleanup if a check fails. First pulls need extra disk space and time.</p>
+<h3 id="redis--cache-invalidation">Redis • cache invalidation</h3>
+<p>Budget 128 MiB for the container, with a 64 MB cache setting. The host port is 16379.</p>
+<pre class="sh"><code>docker compose -f labs/redis.yaml up -d --wait --wait-timeout 60
+python3 labs/check.py redis
+docker compose -f labs/redis.yaml down -v</code></pre>
+<p>Expect a miss, SET of 125 with a 60-second expiry, a hit, a refused conditional overwrite of 150 and a miss after deletion. TTL measures remaining lifetime. It does not guarantee that the source has stayed unchanged. If a command fails, check that the container is healthy and that the host port was free.</p>
+<h3 id="kafka--one-partition-two-consumer-groups">Kafka • one partition, two consumer groups</h3>
+<p>Allow 1.5 GiB for the container. The host listener uses 19092 and bundled CLI tools use kafka on 9092 inside Compose. This single KRaft broker has replication factor 1 and cannot demonstrate failover.</p>
+<pre class="sh"><code>docker compose -f labs/kafka.yaml up -d --wait --wait-timeout 180
+python3 labs/check.py kafka
+docker compose -f labs/kafka.yaml down -v</code></pre>
+<p>The checker creates a topic, publishes P7 with stock=10 then stock=8, and reads from the beginning in two independent groups. Billing and audit should both print the ordered pair. A startup timeout can indicate insufficient memory or slow JVM startup. Check the advertised listener when testing outside Compose.</p>
+<h3 id="elasticsearch--analyzed-text-and-exact-filters">Elasticsearch • analyzed text and exact filters</h3>
+<p>Budget 1.5 GiB for the container including a 512 MiB heap. HTTP on port 19200 uses no authentication or TLS in this local lab.</p>
+<pre class="sh"><code>docker compose -f labs/elasticsearch.yaml up -d --wait --wait-timeout 210
+python3 labs/check.py elasticsearch
+docker compose -f labs/elasticsearch.yaml down -v</code></pre>
+<p>Three documents enter a fresh index. The text query kafka matches A and B. Filtering the keyword lang to hi leaves A. The lab explicitly refreshes once for predictable visibility. Frequent manual refreshes increase indexing cost. If startup fails, inspect memory and the log's virtual memory map requirement. Consult your runtime's guidance before changing host settings.</p>
+<h3 id="rabbitmq--exchange-routing">RabbitMQ • exchange routing</h3>
+<p>Allow 768 MiB. The management API uses local port 15683 and AMQP uses 15684. Credentials in the Compose file are deliberately public exercise values.</p>
+<pre class="sh"><code>docker compose -f labs/rabbitmq.yaml up -d --wait --wait-timeout 150
+python3 labs/check.py rabbitmq
+docker compose -f labs/rabbitmq.yaml down -v</code></pre>
+<p>Expect invoice.paid to reach two queues and invoice.void to match neither. Each matching queue returns invoice-7 once. The management API demonstrates routing. AMQP publisher confirms and crash recovery require a separate client exercise. For HTTP 401, check credentials and any existing lab volume.</p>
+<p>For service logs substitute the relevant file name.</p>
+<pre class="sh"><code>docker compose -f labs/kafka.yaml logs --tail=60</code></pre>
+<h2 id="5-inspect-the-ci-example">5. Inspect the CI example</h2>
+<p>The file <code>.github/workflows/ci.yml</code> is an optional template. To activate it in your own repository, place a copy under the repository root's .github/workflows directory with <strong>ops</strong> and <strong>projects</strong> as root-level siblings. The workflow runs the isolated tests, validates Compose, builds the image, exercises the local API and removes its own disposable stack. It has read-only repository permissions and no deployment step. Hosted runners may consume an account's allowance. All checks can be practiced locally.</p>
+<h2 id="lab-verification">Lab verification</h2>
+<p>The wallet, Redis, Kafka and RabbitMQ checks passed in local Docker Compose runs. Both k6 modes passed against a local wallet. Results depend on the machine. The Elasticsearch checker passed against a local 8.19.0 server. The container image could not be extracted within the build machine’s disk quota. The Kubernetes and hosted CI examples were checked for syntax only. Use an isolated training environment.</p>
+<p class="space"><a class="btn" href="../Start.html">← Study desk</a></p></article></main></body></html>

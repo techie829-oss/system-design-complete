@@ -1,0 +1,7 @@
+{
+  "title": "वेबहुक फिर भेजने की व्यवस्था",
+  "lesson": 19,
+  "demo": "node app.js --demo",
+  "test": "node app.js --test",
+  "runtime": "Node.js 18+"
+}

@@ -1,0 +1,7 @@
+{
+  "title": "टिकाऊ जॉब और सीमित अधिकार",
+  "lesson": 92,
+  "demo": "python3 app.py --demo",
+  "test": "python3 app.py --test",
+  "runtime": "Python 3.10+"
+}

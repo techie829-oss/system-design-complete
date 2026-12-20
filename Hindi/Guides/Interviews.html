@@ -1,0 +1,126 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>आठ अभ्यास इंटरव्यू</title><link rel="stylesheet" href="../Guides/Font.css"><style>
+:root{--ink:#132d42;--deep:#0b293e;--soft:#51677a;--mint:#b6efe0;--sea:#00675d;--blue:#145999;--line:#d5e0e4;--paper:#fff;--warm:#fff2d8;--light:#e7f5f0;--accent:#a14225}
+*{box-sizing:border-box}html{scroll-padding-top:18px}body{margin:0;background:#f5f7f7;color:var(--ink);font:17px/1.63 system-ui,Arial,sans-serif;overflow-wrap:anywhere}html:lang(hi) body{font:18px/1.72 Hindi,"Nirmala UI",Arial,"DejaVu Sans",sans-serif}
+a{color:var(--blue);text-underline-offset:4px}a:hover{text-decoration-thickness:2px}
+h1,h2,h3,p{margin:0 0 .7em}h1,h2,h3{line-height:1.3;text-wrap:balance;letter-spacing:-.025em}html:lang(hi) :is(h1,h2,h3){line-height:1.5;letter-spacing:0}
+h1{font-size:clamp(1.85rem,3.8vw,2.95rem);margin-bottom:.35em}h2{font-size:1.44em;margin-top:1.35em}h3{font-size:1.13em;margin-top:1em}
+p:last-child{margin-bottom:0}strong,b{font-weight:700}small,.muted{color:var(--soft);font-size:.9em}
+header{background:var(--deep);color:white}header>div,main,footer{width:min(1150px,93%);margin:auto}header>div{display:flex;gap:14px;align-items:center;padding:16px 0;flex-wrap:wrap}header a{color:white;text-decoration:none;line-height:1.3}nav{display:flex;gap:4px;flex-wrap:wrap}nav a{padding:10px;font-size:.91em;border-radius:6px}nav a:hover,nav .on{background:#214b5e;color:#bcffec}header .brand{font-size:1.19em;font-weight:750;margin-right:auto;display:flex;align-items:center;gap:12px}.brand svg{width:38px;height:38px}
+main{padding:32px 0 60px;min-height:72vh}footer{padding:18px 0 38px;color:var(--soft);border-top:1px solid var(--line);font-size:.84em}
+.hero,.card,article,.soft,.hint,.ex,.answer,.bad,fieldset{border-radius:14px;padding:clamp(17px,2.6vw,32px);min-width:0}
+.hero{background:#093d49;color:white;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;margin-bottom:24px}.hero p{max-width:70ch;color:#d6ede8}.hero .k{color:#9be3ce}.hero .ring{width:158px;height:158px;border-radius:50%;background:conic-gradient(#81ebc6 var(--progress),#376373 0);padding:10px;display:grid}.ring>div{background:#093d49;border-radius:50%;display:grid;place-content:center;text-align:center;color:#aff2db;font-size:.87em}.ring b{font-size:2em;line-height:1.25;color:white}
+.card,article,fieldset{background:white;border:1px solid var(--line)}.card h2:first-child,.card h3:first-child,article h2:first-child{margin-top:0}.card{padding:22px}.card>p{font-size:.96em}article{max-width:880px;margin:auto}.narrow{max-width:860px;margin:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:15px}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.spread{justify-content:space-between}.space{margin:18px 0}.k{color:var(--sea);font-weight:700;font-size:.81em;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:7px}html:lang(hi) .k{font-size:.9em;letter-spacing:0}
+button,.btn,select,input,textarea{color:var(--ink);font:inherit;border-radius:8px;padding:10px 15px;background:white;border:1px solid #aabfc5;max-width:100%}input[type=radio]{width:18px;height:18px;accent-color:var(--sea);margin:4px 0 0;flex-shrink:0}textarea{display:block;width:100%;resize:vertical}button,.btn{font-weight:650;line-height:1.4;cursor:pointer;text-decoration:none;display:inline-block;font-size:.94em}button:hover,.btn:hover{border-color:var(--sea);background:#e9f7f3}.prime{background:var(--sea);color:white;border-color:var(--sea)}.prime:hover{background:var(--deep)}.hero .prime{background:var(--mint);color:#052e32}.hero .prime:hover{background:#fff}.hero a:not(.btn){color:white}
+:focus-visible{outline:3px solid #de891d;outline-offset:3px}.hint{background:var(--warm);padding:17px 21px}.soft,.answer{background:var(--light);padding:17px 21px}.bad{background:#fff0e8;padding:17px 21px}.ex{background:#ecf2fc;padding:20px;border-left:4px solid #4271ad}.hint,.soft,.ex,.answer,.bad{margin:16px 0}.ex h3,.hint h3,.soft h3{margin-top:0}.idx{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;border-bottom:1px solid #e1e8ea;padding:12px 0;text-decoration:none;color:var(--ink);line-height:1.38}.idx:last-child{border:0}.idx:hover{color:var(--sea);text-decoration:underline}.idx b{font:600 14px ui-monospace,monospace;color:var(--sea)}.idx i{font-style:normal;color:var(--sea)}.topic{padding:17px 22px}.topic h3{font-size:1.06em;margin:0;color:var(--sea)}.topic a{font-size:.94em}.flow{display:flex;gap:9px;align-items:stretch;margin-top:24px}.flow div{background:#e3f2ed;flex:1;display:grid;place-content:center;text-align:center;padding:10px;font-weight:650;font-size:.89em;border-radius:10px}.flow div:last-child{background:var(--deep);color:white}.flow span{align-self:center;color:var(--sea)}
+details{border:1px solid var(--line);background:white;margin:10px 0;border-radius:10px;padding:13px 16px}summary{font-weight:650;cursor:pointer}details[open]>summary{color:var(--sea);margin-bottom:12px}details p{margin-top:8px}.diagram{width:100%;min-width:660px;display:block;background:#f3f8fa}.diagram text{font-family:Arial,Hindi,"DejaVu Sans",sans-serif}.scroll{overflow:auto}video{width:100%;display:block;margin:15px auto 8px;border-radius:10px;background:#102b3b;aspect-ratio:16/9}
+code,pre{font: .9em/1.6 ui-monospace,Consolas,monospace;background:#eff4f5;padding:.2em .35em;border-radius:5px;white-space:pre-wrap;overflow-wrap:anywhere}pre{padding:15px}fieldset{margin:16px 0;padding:20px}fieldset p{font-weight:600}fieldset label{display:flex;gap:12px;padding:8px 10px;border-radius:6px;cursor:pointer}fieldset label:hover,fieldset label:has(input:checked){background:#e7f4f1}.timer{position:sticky;top:0;background:var(--deep);color:white;padding:10px 14px;z-index:3;border-radius:9px;font-size:.93em;box-shadow:0 6px 14px #17384b18}.timer time{font-weight:bold;font-variant-numeric:tabular-nums}.timer a{color:#a4efda}.mark{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding:12px 0}.mark select{min-width:72px}.note{white-space:pre-wrap}.dash{display:grid;grid-template-columns:1fr 1fr;gap:16px} .focus{font-size:1.15em}.focus section{min-height:40vh;display:grid;align-content:center;max-width:70ch;margin:auto}
+[hidden]{display:none!important}
+@media(max-width:740px){.hero,.dash{grid-template-columns:1fr}.hero .ring{display:none}.hero{gap:5px}header>div{gap:8px}nav a{padding:7px 8px}nav{font-size:.95em;gap:0}main{padding-top:18px}.flow{flex-direction:column;gap:3px}.flow span{transform:rotate(90deg);height:24px}.card{padding:16px}.row{gap:9px}fieldset{padding:14px}.timer{gap:8px;font-size:.82em}.timer button{padding:8px}article{padding:15px}}
+@media print{header,footer,.noprint,button,.btn,video,.timer{display:none!important}main{width:100%;padding:0}body,html:lang(hi) body{font-size:11pt;background:white}article,.card{padding:8px;border:0}details,fieldset,.ex,.soft,.answer,.bad,.flow{break-inside:avoid}h2,h3{break-after:avoid}.diagram{min-width:0}.hero,.hero p,.hero .k{background:white;color:#132d42}.ring{display:none!important}.scroll{overflow:visible}.grid,.dash{display:block}}
+</style></head><body><main><article><a class="btn" href="../Start.html">← अध्ययन कक्ष</a><hr style="border:0;margin:16px"><h1 id="आठ-अभ्यास-इंटरव्यू">आठ अभ्यास इंटरव्यू</h1>
+<p>हर उत्तर के लिए एक मिनट दें। जवाब छिपाएँ और एक-एक करके आगे के सवाल पूछें। फिर अपने तर्क मिलाएँ। हर विषय के बाद भूमिकाएँ बदलें।</p>
+<h2 id="1--एक-लोकप्रिय-कैश-कुंजी--अध्याय-12-50">1 · एक लोकप्रिय कैश कुंजी · अध्याय 12, 50</h2>
+<p><strong>इंटरव्यू लेने वाला</strong><br />
+स्कोरकार्ड को हर सेकंड 30,000 बार पढ़ते हैं। डेटाबेस के पास 600 रीड/सेकंड खाली हैं। क्या शर्त चाहिए?</p>
+<p><strong>उम्मीदवार</strong><br />
+हर मिस पर एक क्वेरी हो तो मिस 2% या कम हों। कम से कम 98% हिट चाहिए। अचानक भीड़ के लिए मैं इससे ऊपर लक्ष्य रखूँगा।</p>
+<p><strong>इंटरव्यू लेने वाला</strong><br />
+डैशबोर्ड में 99.9% हिट हैं, फिर भी हर मिनट डेटाबेस रुकता है। क्यों?</p>
+<p><strong>उम्मीदवार</strong><br />
+एक मिनट के औसत में कुंजी की मियाद पर एक साथ हुए सैकड़ों रिफ़्रेश छिप सकते हैं। प्रति सेकंड मिस और क्वेरी की बढ़त का समय मियाद से मिलाऊँगा।</p>
+<p><strong>इंटरव्यू लेने वाला</strong><br />
+एक बार में सिर्फ़ एक रिफ़्रेश चले और उसका सर्वर बंद हो जाए तो?</p>
+<p><strong>उम्मीदवार</strong><br />
+छोटे समय का अधिकार दें और लिखते समय संस्करण जाँचें। पुराना रिफ़्रेश नया स्कोर न मिटाए। नियम अनुमति दें तो समय समेत पिछला स्कोर अधिकतम दो सेकंड दिखाएँ। मियाद पर सर्वर बंद करके सबसे पुराने दिखे स्कोर की उम्र मापें।</p>
+<h2 id="2--सेवा-चालू-रखते-हुए-बदलाव--अध्याय-42-46">2 · सेवा चालू रखते हुए बदलाव · अध्याय 42, 46</h2>
+<p><strong>इंटरव्यू लेने वाला</strong><br />
+पैसे की पुरानी पूर्णांक फ़ील्ड को रकम और मुद्रा से बदलना है। पहले नया रीडर लगा सकते हैं?</p>
+<p><strong>उम्मीदवार</strong><br />
+तभी जब वह पुराने रिकॉर्ड पढ़ सकता हो। पहले खाली रह सकने वाली फ़ील्ड जोड़ें और भरोसेमंद स्रोत से पुरानी मुद्रा पहचानें। जिनकी मुद्रा पता न चले उन्हें अलग रखूँगा।</p>
+<p><strong>इंटरव्यू लेने वाला</strong><br />
+पृष्ठभूमि में नकल होते समय ग्राहक ऑर्डर बदलता है। ताज़ा रकम कैसे बचेगी?</p>
+<p><strong>उम्मीदवार</strong><br />
+जहाँ मुमकिन हो दोनों रूप एक लेनदेन में लिखें। पुरानी पंक्ति तभी भरें जब उसका संस्करण पढ़े हुए संस्करण से मिले। बदली पंक्ति मूल स्रोत से फिर लें। हर मुद्रा का कुल और अलग अंतर जाँचें।</p>
+<p><strong>इंटरव्यू लेने वाला</strong><br />
+नया रीडर चालू होकर विफल हो जाए तो?</p>
+<p><strong>उम्मीदवार</strong><br />
+जब तक पुराना रूप ताज़ा और उपयोगी है, पढ़ना वापस उस पर भेजें। इस अवधि में नई मुद्राएँ रोकें। मिलान साफ़ मिलने और वापसी की अवधि बीतने पर ही पुराना रास्ता हटाएँ।</p>
+<h2 id="3--गायब-इनवॉइस--अध्याय-19-57">3 · गायब इनवॉइस · अध्याय 19, 57</h2>
+<p><strong>इंटरव्यू लेने वाला</strong><br />
+Kafka का उपभोक्ता SQL में इनवॉइस लिखता है। लिखने से पहले ऑफ़सेट पक्का करता है। गड़बड़ी कहाँ होगी?</p>
+<p><strong>उम्मीदवार</strong><br />
+बीच में बंद हुआ तो दोबारा चलने पर इनवॉइस छूटेगा। पहले SQL लेनदेन पक्का करके फिर ऑफ़सेट दूँगा। अब दोहराव की संभावना रहेगी।</p>
+<p><strong>इंटरव्यू लेने वाला</strong><br />
+एक ऑर्डर के कई इवेंट हों तो दोहराव को सुरक्षित कैसे बनाएँगे?</p>
+<p><strong>उम्मीदवार</strong><br />
+इवेंट ID और इनवॉइस का बदलाव एक SQL लेनदेन में रखें। दोहराया इवेंट फिर बदलाव नहीं करेगा। इनवॉइस की अलग व्यावसायिक कुंजी रखें ताकि दो अलग इवेंट भी एक ही बिल दो बार न बनाएँ। सुधार की अपनी ID हो।</p>
+<p><strong>इंटरव्यू लेने वाला</strong><br />
+सिर्फ़ Kafka लेनदेन से काम हो जाएगा?</p>
+<p><strong>उम्मीदवार</strong><br />
+SQL की पुष्टि उस सीमा के बाहर है। SQL की पुष्टि के ठीक बाद वर्कर रोकूँगा। फिर जाँचूँगा कि एक इनवॉइस है और उपभोक्ता आगे बढ़ता है।</p>
+<h2 id="4--डेटाबेस-बंद-होने-पर-जाँच--अध्याय-6263">4 · डेटाबेस बंद होने पर जाँच · अध्याय 62–63</h2>
+<p><strong>इंटरव्यू लेने वाला</strong><br />
+डेटाबेस धीमा होते ही बारहों पॉड साथ रीस्टार्ट होते हैं। पहले कहाँ देखेंगे?</p>
+<p><strong>उम्मीदवार</strong><br />
+रीस्टार्ट का कारण और असफल जाँच देखूँगा। अगर liveness डेटाबेस बुलाती है तो एक साझा देरी ठीक चल रही प्रक्रियाएँ रोककर कनेक्शन की भीड़ बढ़ा सकती है।</p>
+<p><strong>इंटरव्यू लेने वाला</strong><br />
+क्या readiness डेटाबेस पर निर्भर हो?</p>
+<p><strong>उम्मीदवार</strong><br />
+देखना होगा कि पॉड कौन से अनुरोध सुरक्षित पूरे कर सकता है। कैश से सामान दिख सकता है तो उसे भुगतान से अलग रखें और अनुपलब्ध लेखन पर साफ़ जवाब दें। साझा विफलता में विकल्प के बिना सारी क्षमता न हटाएँ।</p>
+<p><strong>इंटरव्यू लेने वाला</strong><br />
+बदलाव की जाँच कैसे करेंगे?</p>
+<p><strong>उम्मीदवार</strong><br />
+अलग अभ्यास व्यवस्था में डेटाबेस की देरी बढ़ाएँ। रीस्टार्ट, तैयार पॉड, रोके गए लेखन और सामान दिखने की देरी देखें। डेटाबेस ठीक करके देखें कि दोबारा प्रयासों से फिर बोझ न बढ़े।</p>
+<h2 id="5--दो-क्षेत्र-खुद-को-मुख्य-मानते-हैं--अध्याय-71">5 · दो क्षेत्र खुद को मुख्य मानते हैं · अध्याय 71</h2>
+<p><strong>इंटरव्यू लेने वाला</strong><br />
+डैशबोर्ड से मुख्य क्षेत्र नहीं दिख रहा। दूसरे को तुरंत मुख्य बना दें?</p>
+<p><strong>उम्मीदवार</strong><br />
+पहले अलग रास्तों से जाँचूँगा। मुख्य क्षेत्र स्थानीय लोगों से अब भी बदलाव ले सकता है। एक निगरानी सेवा को टूटा नेटवर्क भी पूरी सेवा बंद होने जैसा दिख सकता है।</p>
+<p><strong>इंटरव्यू लेने वाला</strong><br />
+व्यापार को दो मिनट में सेवा वापस चाहिए और कोई पक्का बदलाव नहीं खोना चाहिए।</p>
+<p><strong>उम्मीदवार</strong><br />
+पूछूँगा कि सफलता बताने से पहले प्रतिलिपि का क्या प्रमाण है। मुख्य क्षेत्र खोने पर केवल बाद में प्रतिलिपि भेजना पर्याप्त नहीं है। साथ में कोरम तक लिखने पर देरी बढ़ सकती है या नेटवर्क टूटने पर लेखन रोकना पड़ सकता है।</p>
+<p><strong>इंटरव्यू लेने वाला</strong><br />
+पुराना मुख्य क्षेत्र वापस आता है तो?</p>
+<p><strong>उम्मीदवार</strong><br />
+स्टोरेज पर अधिकार का ताज़ा क्रमांक जाँचकर पुराने लेखक रोकें। इतिहास मिलाने के बाद पुराने नोड को प्रतिलिपि की तरह जोड़ें। सामान्य रास्ता खोलने से पहले पुराने क्रमांक वाले देर से आए लेखन जाँचें।</p>
+<h2 id="6--जवाब-में-निजी-फ़ाइल-का-संदर्भ--अध्याय-72-75-84">6 · जवाब में निजी फ़ाइल का संदर्भ · अध्याय 72, 75, 84</h2>
+<p><strong>इंटरव्यू लेने वाला</strong><br />
+कर्मचारी की टीम बदल गई लेकिन पुरानी टीम का जवाब कैश से दिखता है। पहले क्या रोकेंगे?</p>
+<p><strong>उम्मीदवार</strong><br />
+प्रभावित कैश का रास्ता रोकें। संदर्भ बनने से पहले ताज़ा अनुमति लागू करें। सीमित पहुँच में जाँच के लिए न्यूनतम जानकारी रखें। पता करें कि जवाब किसे दिखा होगा।</p>
+<p><strong>इंटरव्यू लेने वाला</strong><br />
+क्या कैश कुंजी में उपयोगकर्ता ID डालना काफ़ी है?</p>
+<p><strong>उम्मीदवार</strong><br />
+अनुमति बदलने पर ID वही रहती है। संगठन और अनुमति संस्करण जोड़ें। मूल दस्तावेज़ दर्ज करें और उत्तर से पहले अधिकार फिर जाँचें। निर्णय न हो पाए तो जवाब रोकें।</p>
+<p><strong>इंटरव्यू लेने वाला</strong><br />
+कैसे दिखाएँगे कि सही जानकारी मिलना कम नहीं हुआ?</p>
+<p><strong>उम्मीदवार</strong><br />
+पात्र दस्तावेज़ों के चिह्नित समूह पर सही अंश मिलने का अनुपात मापें। अलग से जाँचें कि अनधिकृत अंश मॉडल के संदर्भ, उत्तर या स्रोतों में न पहुँचे। चल रहे सत्र के बीच अनुमति हटाकर भी जाँचें।</p>
+<h2 id="7--खोज-में-कुछ-बहुत-धीमे-जवाब--अध्याय-4-53">7 · खोज में कुछ बहुत धीमे जवाब · अध्याय 4, 53</h2>
+<p><strong>इंटरव्यू लेने वाला</strong><br />
+एक खोज 20 शार्ड तक जाती है। हर शार्ड स्वतंत्र रूप से 99% बार 100 ms में पूरा करता है। पूरी खोज का क्या होगा?</p>
+<p><strong>उम्मीदवार</strong><br />
+सभी ज़रूरी हों तो 100 ms में सबके पूरा होने की संभावना 0.99 की घात 20 यानी लगभग 81.8% है। जोड़ने और तालमेल की देरी से पूरा अनुरोध समय पर मिलने की संभावना और घट सकती है।</p>
+<p><strong>इंटरव्यू लेने वाला</strong><br />
+हमारे शार्ड एक ही व्यवस्था इस्तेमाल करते हैं। क्या उत्तर बदलेगा?</p>
+<p><strong>उम्मीदवार</strong><br />
+स्वतंत्रता की मान्यता ग़लत हो सकती है। पूरे अनुरोधों के नमूने पर सभी शार्ड की देरी साथ मापूँगा। साझा रुकावट एक ही समय कई शार्ड पर असर डाल सकती है।</p>
+<p><strong>इंटरव्यू लेने वाला</strong><br />
+क्या अधूरे नतीजे देंगे?</p>
+<p><strong>उम्मीदवार</strong><br />
+सामान देखने के लिए अधूरा होने की साफ़ सूचना और फिर प्रयास का विकल्प दे सकता हूँ। सही गिनती वाले निर्यात में स्पष्ट विफलता बताऊँगा या बाद में पूरा करूँगा। एक शार्ड धीमा करके दोनों जाँचूँगा।</p>
+<h2 id="8--क्लाउड-का-बढ़ा-हुआ-बिल--अध्याय-70-100">8 · क्लाउड का बढ़ा हुआ बिल · अध्याय 70, 100</h2>
+<p><strong>इंटरव्यू लेने वाला</strong><br />
+महीने का खर्च ₹80,000 से ₹96,000 हुआ। क्या सिस्टम की कुशलता घटी?</p>
+<p><strong>उम्मीदवार</strong><br />
+समान प्रकार के पूरे काम की गिनती चाहिए। अगर सफल काम 4 लाख से 6 लाख हुए तो प्रति सफलता खर्च ₹0.20 से ₹0.16 हुआ। इकाई खर्च में 20% कमी और कुल बिल में 20% बढ़त साथ हो सकते हैं।</p>
+<p><strong>इंटरव्यू लेने वाला</strong><br />
+वित्त टीम की गिनती अलग क्यों है?</p>
+<p><strong>उम्मीदवार</strong><br />
+बिल अवधि, समय क्षेत्र और सफलता की परिभाषा मिलाएँ। देखें कि दोहराव, वापसी या देर से आए इवेंट अलग गिने गए हैं। केवल कुल के बजाय स्थायी काम ID से मिलान करें।</p>
+<p><strong>इंटरव्यू लेने वाला</strong><br />
+देर से हुए सुधार की जाँच बाद में कैसे होगी?</p>
+<p><strong>उम्मीदवार</strong><br />
+बंद बिल को सुरक्षित रखें। वजह और मूल इवेंट के साथ उससे जुड़ी सुधार प्रविष्टि जोड़ें। वही इवेंट फिर चलाकर जाँचें कि सुधार एक बार ही है।</p>
+<p class="space"><a class="btn" href="../Start.html">← अध्ययन कक्ष</a></p></article></main></body></html>

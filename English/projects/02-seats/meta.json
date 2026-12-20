@@ -1,0 +1,7 @@
+{
+  "title": "Concurrent seat holds",
+  "lesson": 8,
+  "demo": "python3 seats.py --demo",
+  "test": "python3 seats.py --test",
+  "runtime": "Python 3.10+"
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Sharding and hot keys",
+  "lesson": 10,
+  "demo": "python3 app.py --demo",
+  "test": "python3 app.py --test",
+  "runtime": "Python 3.10+"
+}

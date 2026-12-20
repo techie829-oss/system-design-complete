@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>शिक्षक पुस्तिका · 20 सप्ताह में सिस्टम डिज़ाइन</title><link rel="stylesheet" href="../Guides/Font.css"><style>
+:root{--ink:#132d42;--deep:#0b293e;--soft:#51677a;--mint:#b6efe0;--sea:#00675d;--blue:#145999;--line:#d5e0e4;--paper:#fff;--warm:#fff2d8;--light:#e7f5f0;--accent:#a14225}
+*{box-sizing:border-box}html{scroll-padding-top:18px}body{margin:0;background:#f5f7f7;color:var(--ink);font:17px/1.63 system-ui,Arial,sans-serif;overflow-wrap:anywhere}html:lang(hi) body{font:18px/1.72 Hindi,"Nirmala UI",Arial,"DejaVu Sans",sans-serif}
+a{color:var(--blue);text-underline-offset:4px}a:hover{text-decoration-thickness:2px}
+h1,h2,h3,p{margin:0 0 .7em}h1,h2,h3{line-height:1.3;text-wrap:balance;letter-spacing:-.025em}html:lang(hi) :is(h1,h2,h3){line-height:1.5;letter-spacing:0}
+h1{font-size:clamp(1.85rem,3.8vw,2.95rem);margin-bottom:.35em}h2{font-size:1.44em;margin-top:1.35em}h3{font-size:1.13em;margin-top:1em}
+p:last-child{margin-bottom:0}strong,b{font-weight:700}small,.muted{color:var(--soft);font-size:.9em}
+header{background:var(--deep);color:white}header>div,main,footer{width:min(1150px,93%);margin:auto}header>div{display:flex;gap:14px;align-items:center;padding:16px 0;flex-wrap:wrap}header a{color:white;text-decoration:none;line-height:1.3}nav{display:flex;gap:4px;flex-wrap:wrap}nav a{padding:10px;font-size:.91em;border-radius:6px}nav a:hover,nav .on{background:#214b5e;color:#bcffec}header .brand{font-size:1.19em;font-weight:750;margin-right:auto;display:flex;align-items:center;gap:12px}.brand svg{width:38px;height:38px}
+main{padding:32px 0 60px;min-height:72vh}footer{padding:18px 0 38px;color:var(--soft);border-top:1px solid var(--line);font-size:.84em}
+.hero,.card,article,.soft,.hint,.ex,.answer,.bad,fieldset{border-radius:14px;padding:clamp(17px,2.6vw,32px);min-width:0}
+.hero{background:#093d49;color:white;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;margin-bottom:24px}.hero p{max-width:70ch;color:#d6ede8}.hero .k{color:#9be3ce}.hero .ring{width:158px;height:158px;border-radius:50%;background:conic-gradient(#81ebc6 var(--progress),#376373 0);padding:10px;display:grid}.ring>div{background:#093d49;border-radius:50%;display:grid;place-content:center;text-align:center;color:#aff2db;font-size:.87em}.ring b{font-size:2em;line-height:1.25;color:white}
+.card,article,fieldset{background:white;border:1px solid var(--line)}.card h2:first-child,.card h3:first-child,article h2:first-child{margin-top:0}.card{padding:22px}.card>p{font-size:.96em}article{max-width:880px;margin:auto}.narrow{max-width:860px;margin:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:15px}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.spread{justify-content:space-between}.space{margin:18px 0}.k{color:var(--sea);font-weight:700;font-size:.81em;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:7px}html:lang(hi) .k{font-size:.9em;letter-spacing:0}
+button,.btn,select,input,textarea{color:var(--ink);font:inherit;border-radius:8px;padding:10px 15px;background:white;border:1px solid #aabfc5;max-width:100%}input[type=radio]{width:18px;height:18px;accent-color:var(--sea);margin:4px 0 0;flex-shrink:0}textarea{display:block;width:100%;resize:vertical}button,.btn{font-weight:650;line-height:1.4;cursor:pointer;text-decoration:none;display:inline-block;font-size:.94em}button:hover,.btn:hover{border-color:var(--sea);background:#e9f7f3}.prime{background:var(--sea);color:white;border-color:var(--sea)}.prime:hover{background:var(--deep)}.hero .prime{background:var(--mint);color:#052e32}.hero .prime:hover{background:#fff}.hero a:not(.btn){color:white}
+:focus-visible{outline:3px solid #de891d;outline-offset:3px}.hint{background:var(--warm);padding:17px 21px}.soft,.answer{background:var(--light);padding:17px 21px}.bad{background:#fff0e8;padding:17px 21px}.ex{background:#ecf2fc;padding:20px;border-left:4px solid #4271ad}.hint,.soft,.ex,.answer,.bad{margin:16px 0}.ex h3,.hint h3,.soft h3{margin-top:0}.idx{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;border-bottom:1px solid #e1e8ea;padding:12px 0;text-decoration:none;color:var(--ink);line-height:1.38}.idx:last-child{border:0}.idx:hover{color:var(--sea);text-decoration:underline}.idx b{font:600 14px ui-monospace,monospace;color:var(--sea)}.idx i{font-style:normal;color:var(--sea)}.topic{padding:17px 22px}.topic h3{font-size:1.06em;margin:0;color:var(--sea)}.topic a{font-size:.94em}.flow{display:flex;gap:9px;align-items:stretch;margin-top:24px}.flow div{background:#e3f2ed;flex:1;display:grid;place-content:center;text-align:center;padding:10px;font-weight:650;font-size:.89em;border-radius:10px}.flow div:last-child{background:var(--deep);color:white}.flow span{align-self:center;color:var(--sea)}
+details{border:1px solid var(--line);background:white;margin:10px 0;border-radius:10px;padding:13px 16px}summary{font-weight:650;cursor:pointer}details[open]>summary{color:var(--sea);margin-bottom:12px}details p{margin-top:8px}.diagram{width:100%;min-width:660px;display:block;background:#f3f8fa}.diagram text{font-family:Arial,Hindi,"DejaVu Sans",sans-serif}.scroll{overflow:auto}video{width:100%;display:block;margin:15px auto 8px;border-radius:10px;background:#102b3b;aspect-ratio:16/9}
+code,pre{font: .9em/1.6 ui-monospace,Consolas,monospace;background:#eff4f5;padding:.2em .35em;border-radius:5px;white-space:pre-wrap;overflow-wrap:anywhere}pre{padding:15px}fieldset{margin:16px 0;padding:20px}fieldset p{font-weight:600}fieldset label{display:flex;gap:12px;padding:8px 10px;border-radius:6px;cursor:pointer}fieldset label:hover,fieldset label:has(input:checked){background:#e7f4f1}.timer{position:sticky;top:0;background:var(--deep);color:white;padding:10px 14px;z-index:3;border-radius:9px;font-size:.93em;box-shadow:0 6px 14px #17384b18}.timer time{font-weight:bold;font-variant-numeric:tabular-nums}.timer a{color:#a4efda}.mark{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding:12px 0}.mark select{min-width:72px}.note{white-space:pre-wrap}.dash{display:grid;grid-template-columns:1fr 1fr;gap:16px} .focus{font-size:1.15em}.focus section{min-height:40vh;display:grid;align-content:center;max-width:70ch;margin:auto}
+[hidden]{display:none!important}
+@media(max-width:740px){.hero,.dash{grid-template-columns:1fr}.hero .ring{display:none}.hero{gap:5px}header>div{gap:8px}nav a{padding:7px 8px}nav{font-size:.95em;gap:0}main{padding-top:18px}.flow{flex-direction:column;gap:3px}.flow span{transform:rotate(90deg);height:24px}.card{padding:16px}.row{gap:9px}fieldset{padding:14px}.timer{gap:8px;font-size:.82em}.timer button{padding:8px}article{padding:15px}}
+@media print{header,footer,.noprint,button,.btn,video,.timer{display:none!important}main{width:100%;padding:0}body,html:lang(hi) body{font-size:11pt;background:white}article,.card{padding:8px;border:0}details,fieldset,.ex,.soft,.answer,.bad,.flow{break-inside:avoid}h2,h3{break-after:avoid}.diagram{min-width:0}.hero,.hero p,.hero .k{background:white;color:#132d42}.ring{display:none!important}.scroll{overflow:visible}.grid,.dash{display:block}}
+</style></head><body><main><article><a class="btn" href="../Start.html">← अध्ययन कक्ष</a><hr style="border:0;margin:16px"><h1 id="शिक्षक-पुस्तिका--20-सप्ताह-में-सिस्टम-डिज़ाइन">शिक्षक पुस्तिका · 20 सप्ताह में सिस्टम डिज़ाइन</h1>
+<p>विद्यार्थियों के अलग से अध्याय पढ़ने के बाद हर सप्ताह 60 मिनट की एक कक्षा रखें। इसके अलावा 60 मिनट की अलग अभ्यास परीक्षा है। विद्यार्थी अपना पहला डिज़ाइन समझा दें तब नीचे दिया साप्ताहिक सवाल रखकर परिस्थिति बदलें। अपना पसंदीदा तरीका बताने से पहले उनसे दूसरा व्यावहारिक विकल्प माँगें।</p>
+<p>सभी रास्ते पैकेज खोलने पर मिले मूल फ़ोल्डर से शुरू हैं। पहले <code>Start.html</code> खोलें। पढ़ने के लिए <code>Books/</code>, दोहराने के लिए <code>Videos/</code> और स्वतंत्र अभ्यास के लिए अध्याय का सवाल लें। कक्षा से पहले संबंधित <code>projects/</code> फ़ोल्डर देखें। जिनके पास प्रोग्राम चलाने की सुविधा नहीं है उनके लिए कागज़ पर चरण दिखाने की तैयारी करें।</p>
+<h2 id="साप्ताहिक-शिक्षण-योजना">साप्ताहिक शिक्षण योजना</h2>
+<p>हर सप्ताह बिना समय सीमा वाला अभ्यास पहले करें और फिर उसी क्रमांक की अभ्यास परीक्षा दें। हर परीक्षा पूरे पाठ्यक्रम से है, इसलिए आगे के अध्याय भी आ सकते हैं। अनदेखे सवाल अलग चिह्नित करें और संबंधित अध्याय पढ़ने के बाद फिर हल करें। शुरुआती अंक आगे की तैयारी तय करने के लिए हैं।</p>
+<h3 id="सप्ताह-01--अध्याय-15--अभ्यास-परीक्षा-01">सप्ताह 01 · अध्याय 1–5 · अभ्यास परीक्षा 01</h3>
+<p>1 समस्या से सिस्टम डिज़ाइन तक · 2 वेब अनुरोध का सफ़र · 3 क्षमता का अनुमान · 4 गति और भरोसे के लक्ष्य · 5 वेब API का डिज़ाइन</p>
+<p><code>projects/07-links</code> — लोकप्रिय लिंक क्लिक करते समय उसकी अवधि पूरी हुई। समय कब जाँचेंगे?</p>
+<h3 id="सप्ताह-02--अध्याय-610--अभ्यास-परीक्षा-02">सप्ताह 02 · अध्याय 6–10 · अभ्यास परीक्षा 02</h3>
+<p>6 डेटा मॉडल कैसे चुनें · 7 इंडेक्स और तेज़ पेजिंग · 8 लेनदेन और एक साथ होने वाले बदलाव · 9 डेटा की प्रतियाँ और फ़ेलओवर · 10 शार्डिंग और हॉट की</p>
+<p><code>projects/02-seats</code> + <code>projects/03-index</code> — पुष्टि से पहले आरक्षण की अवधि बीत गई। कौन सा बदलाव विफल होना चाहिए?</p>
+<h3 id="सप्ताह-03--अध्याय-1115--अभ्यास-परीक्षा-03">सप्ताह 03 · अध्याय 11–15 · अभ्यास परीक्षा 03</h3>
+<p>11 स्केलिंग और लोड बैलेंसिंग · 12 कैश में डेटा ताज़ा कैसे रखें · 13 फ़ाइल अपलोड और CDN · 14 कतारें, लॉग और काम का दबाव · 15 दर की सीमा और टोकन बकेट</p>
+<p><code>projects/14-limiter</code> — एक निर्यात की लागत 10 रीड जितनी है। सीधे उपयोगकर्ताओं का ट्रैफ़िक कैसे बचाएँगे?</p>
+<h3 id="सप्ताह-04--अध्याय-1620--अभ्यास-परीक्षा-04">सप्ताह 04 · अध्याय 16–20 · अभ्यास परीक्षा 04</h3>
+<p>16 Consistency और CAP प्रमेय · 17 सहमति, कोरम और फ़ेंसिंग · 18 टाइमआउट और ख़राबी को सीमित रखना · 19 Idempotency, आउटबॉक्स और सागा · 20 सेवा की सीमाएँ और तैनाती</p>
+<p><code>projects/06-breaker</code> + <code>projects/01-wallet</code> — किस सेवा के लिए वैकल्पिक नतीजा चलेगा और किस फ़ैसले को रोकना होगा?</p>
+<h3 id="सप्ताह-05--अध्याय-2125--अभ्यास-परीक्षा-05">सप्ताह 05 · अध्याय 21–25 · अभ्यास परीक्षा 05</h3>
+<p>21 पहचान, अनुमति और गोपनीयता · 22 निगरानी और घटना का समाधान · 23 सुरक्षित रिलीज़ और डेटा की बहाली · 24 पार्किंग का ऑब्जेक्ट डिज़ाइन · 25 लाइव अपडेट और दोबारा कनेक्शन</p>
+<p><code>projects/04-parking</code> — जगह दूसरे ड्राइवर को मिलने के बाद पुराना निकासी अनुरोध लौटा। नए ड्राइवर को क्या बचाता है?</p>
+<h3 id="सप्ताह-06--अध्याय-2630--अभ्यास-परीक्षा-06">सप्ताह 06 · अध्याय 26–30 · अभ्यास परीक्षा 06</h3>
+<p>26 छोटे लिंक बनाने की सेवा · 27 चैट सेवा का डिज़ाइन · 28 सोशल फ़ीड तैयार करें · 29 माँग पर वीडियो चलाना · 30 यात्री के लिए ड्राइवर चुनें</p>
+<p><code>projects/07-links</code> + <code>projects/09-feed</code> — दो पन्नों के बीच किसी को ब्लॉक किया। मान्य कर्सर किस बात की गारंटी देता है?</p>
+<h3 id="सप्ताह-07--अध्याय-3135--अभ्यास-परीक्षा-07">सप्ताह 07 · अध्याय 31–35 · अभ्यास परीक्षा 07</h3>
+<p>31 ज़रूरतें और काम की सीमाएँ · 32 SOLID से चेकआउट सुधारें · 33 कुरियर की दर के लिए चार डिज़ाइन पैटर्न · 34 UML में क्लास और स्वामित्व · 35 संदेशों का क्रम और स्थिति के नियम</p>
+<p><code>projects/04-parking</code> — सप्ताहांत की नई दर आई। किन परीक्षणों में बदलाव नहीं आना चाहिए?</p>
+<h3 id="सप्ताह-08--अध्याय-3640--अभ्यास-परीक्षा-08">सप्ताह 08 · अध्याय 36–40 · अभ्यास परीक्षा 08</h3>
+<p>36 डोमेन मॉडल और एग्रीगेट · 37 REST, GraphQL और gRPC · 38 OAuth 2.0, OpenID Connect और सेशन · 39 API गेटवे और सेवा की खोज · 40 वेबहुक के संस्करण और दोबारा डिलीवरी</p>
+<p><code>projects/08-webhooks</code> — बदलाव पक्का होने के बाद कॉलबैक का समय बीता। किसकी कुंजी दूसरी कटौती रोकेगी?</p>
+<h3 id="सप्ताह-09--अध्याय-4145--अभ्यास-परीक्षा-09">सप्ताह 09 · अध्याय 41–45 · अभ्यास परीक्षा 09</h3>
+<p>41 थ्रेड पूल, async और काम की सीमा · 42 व्यवहार और सेवा अनुबंध की जाँच · 43 डेटाबेस के पेज और क्रैश से बहाली · 44 B+ ट्री, LSM ट्री और कम्पैक्शन · 45 MVCC, स्नैपशॉट और राइट स्क्यू</p>
+<p><code>projects/03-index</code> + <code>projects/02-seats</code> — क्या सिर्फ़ तेज़ खोज दो दावे रोक सकती है? टकराने वाले कामों का क्रम दिखाएँ।</p>
+<h3 id="सप्ताह-10--अध्याय-4650--अभ्यास-परीक्षा-10">सप्ताह 10 · अध्याय 46–50 · अभ्यास परीक्षा 10</h3>
+<p>46 ऑनलाइन बदलाव और CDC · 47 दो चरणों का कमिट और सागा · 48 डायनमो कोरम और संस्करणों का टकराव · 49 ब्लूम फ़िल्टर और अनुमानित गिनती · 50 Redis की संरचनाएँ और सुरक्षित बदलाव</p>
+<p><code>projects/10-sharding</code> — कैश मिट जाए तो कौन सा मूल रिकॉर्ड सही स्थिति बताएगा?</p>
+<h3 id="सप्ताह-11--अध्याय-5155--अभ्यास-परीक्षा-11">सप्ताह 11 · अध्याय 51–55 · अभ्यास परीक्षा 11</h3>
+<p>51 Redis में डेटा बचाना और क्लस्टर बहाली · 52 Elasticsearch में खोज और प्रासंगिकता · 53 Elasticsearch शार्ड और नया इंडेक्स · 54 कॉलम आधारित विश्लेषण और स्टार स्कीमा · 55 Kafka में विभाजन और टिकाऊ लेखन</p>
+<p><code>projects/10-sharding</code> — नया इंडेक्स बनाते समय आए बदलाव कैसे बचेंगे?</p>
+<h3 id="सप्ताह-12--अध्याय-5660--अभ्यास-परीक्षा-12">सप्ताह 12 · अध्याय 56–60 · अभ्यास परीक्षा 12</h3>
+<p>56 Consumer समूह और काम का बँटवारा · 57 Kafka लेनदेन और एक बार असर की सीमा · 58 RabbitMQ में रूटिंग और पुष्टि · 59 घटना का समय और देर से आए रिकॉर्ड · 60 स्कीमा रजिस्ट्री और पुराने इवेंट</p>
+<p><code>projects/12-stream</code> — रिपोर्ट जा चुकी है। बिना दोहरी गिनती के सुधार कैसे भेजेंगे?</p>
+<h3 id="सप्ताह-13--अध्याय-6165--अभ्यास-परीक्षा-13">सप्ताह 13 · अध्याय 61–65 · अभ्यास परीक्षा 13</h3>
+<p>61 Docker इमेज और Compose · 62 Kubernetes में ऐप और HTTP रूटिंग · 63 सेहत की जाँच, क्षमता और व्यवधान की सीमा · 64 CI/CD और सॉफ़्टवेयर का स्रोत · 65 Terraform की स्थिति और अनचाहे बदलाव</p>
+<p><code>projects/01-wallet</code> — क्या इस SQLite उदाहरण को 5 स्वतंत्र Pod पर चलाना चाहिए? कारण दें।</p>
+<h3 id="सप्ताह-14--अध्याय-6670--अभ्यास-परीक्षा-14">सप्ताह 14 · अध्याय 66–70 · अभ्यास परीक्षा 14</h3>
+<p>66 k6 से लोड परीक्षण · 67 AWS में कई ज़ोन का उपयोग · 68 Azure पर वेब ऐप और संदेश · 69 Google Cloud पर Cloud Run और Pub/Sub · 70 FinOps और हर लेनदेन का खर्च</p>
+<p><code>projects/14-limiter</code> — दर स्थिर है और कतार बढ़ रही है। सेवा और लोड बनाने वाली मशीन में कमी कैसे पहचानेंगे?</p>
+<h3 id="सप्ताह-15--अध्याय-7175--अभ्यास-परीक्षा-15">सप्ताह 15 · अध्याय 71–75 · अभ्यास परीक्षा 15</h3>
+<p>71 रीजन की बहाली और दोहरे नेतृत्व का खतरा · 72 गोपनीयता, कुंजियाँ और गुप्त जानकारी · 73 एम्बेडिंग और अनुमानित वेक्टर खोज · 74 भारी माँग में भाषा मॉडल चलाना · 75 दस्तावेज़ों के आधार पर उत्तर</p>
+<p><code>projects/13-retrieval</code> — दूसरे क्षेत्र में सेवा बदलने के बाद निजी दस्तावेज़ को जवाब में आने से क्या रोकेगा?</p>
+<h3 id="सप्ताह-16--अध्याय-7680--अभ्यास-परीक्षा-16">सप्ताह 16 · अध्याय 76–80 · अभ्यास परीक्षा 16</h3>
+<p>76 केस स्टडी • कार्ट से खरीद तक · 77 केस स्टडी • भोजन की डिलीवरी · 78 केस स्टडी • UPI जैसे भुगतान का मिलान · 79 क्लाउड ड्राइव और फ़ाइलों का तालमेल · 80 यातायात के अनुसार रास्ता चुनना</p>
+<p><code>projects/15-routing</code> + <code>projects/01-wallet</code> — कौन से बदलाव देर से आ सकते हैं और किसके बिना अपरिवर्तनीय काम रोकेंगे?</p>
+<h3 id="सप्ताह-17--अध्याय-8185--अभ्यास-परीक्षा-17">सप्ताह 17 · अध्याय 81–85 · अभ्यास परीक्षा 17</h3>
+<p>81 परीक्षाएँ और सीखने की प्रगति · 82 कई माध्यमों से सूचनाएँ · 83 सार्वजनिक संग्रहों में खोज · 84 प्रमाण और मानवीय मदद वाला AI सहायक · 85 सीमित भाव के आदेशों का अभ्यास</p>
+<p><code>projects/05-matching</code> — सस्ता आदेश बाद में आया। प्राथमिकता कौन सा नियम तय करेगा और उसे कैसे परखेंगे?</p>
+<h3 id="सप्ताह-18--अध्याय-8690--अभ्यास-परीक्षा-18">सप्ताह 18 · अध्याय 86–90 · अभ्यास परीक्षा 18</h3>
+<p>86 मिलकर दस्तावेज़ संपादित करना · 87 लाइव वीडियो और संदेशों की निगरानी · 88 होटल बुकिंग और तारीख़ों का टकराव · 89 नीलामी की बोलियाँ और तय समापन · 90 नए श्रोताओं के लिए सुझाव</p>
+<p><code>projects/02-seats</code> — एक अतिथि दूसरे के आने की तारीख़ पर जाता है। अवधि की सीमाएँ कैसे तय करेंगे?</p>
+<h3 id="सप्ताह-19--अध्याय-9195--अभ्यास-परीक्षा-19">सप्ताह 19 · अध्याय 91–95 · अभ्यास परीक्षा 19</h3>
+<p>91 अधूरी खोज पर सुझाव · 92 कई सर्वरों पर तय समय के काम · 93 कई सर्वरों पर अनोखी ID · 94 समय के साथ बदलते मापों का मंच · 95 सेंसर के माप जुटाना</p>
+<p><code>projects/11-scheduler</code> — ज़िम्मेदारी बदलने के बाद पुराना वर्कर नतीजा लाया। उसे कौन प्रकाशित कर सकता है?</p>
+<h3 id="सप्ताह-20--अध्याय-96100--अभ्यास-परीक्षा-20">सप्ताह 20 · अध्याय 96–100 · अभ्यास परीक्षा 20</h3>
+<p>96 ईमेल इनबॉक्स और खोज · 97 कैलेंडर में खाली समय और दोहराव · 98 मल्टीप्लेयर खेल की निर्णायक स्थिति · 99 फ़ीचर चालू और बंद करने की सेवा · 100 कई संगठनों के उपयोग का बिल</p>
+<p><code>projects/12-stream</code> + <code>projects/01-wallet</code> — उपयोग की घटना बिल अवधि के बाद मिली। क्या बदलेगा और जाँच के लिए क्या रिकॉर्ड बचेगा?</p>
+<h2 id="डिज़ाइन-के-अंक-कैसे-दें">डिज़ाइन के अंक कैसे दें</h2>
+<p>हर अभ्यास परीक्षा में 60 मिनट हैं। पहले 30 मिनट में 25 सवाल करें और अगले 30 में एक केस हल करें। हर पेपर में 10 अवधारणा के सवाल और 15 गणना के सवाल हैं। घड़ी आपके उपकरण का समय लेती है और टैब बंद करने पर भी चलती है। एक ही टैब इस्तेमाल करें। कुछ सवाल किताब में भी मिलेंगे। कैलकुलेटर और कागज़ लें। चित्र कागज़ पर बनाएँ और मुख्य फ़ैसले उत्तर में लिखें। जमा करने पर हल दिखेंगे।</p>
+<p>हर सही विकल्प का एक अंक है। डिज़ाइन के पाँच पहलुओं पर पाँच-पाँच अंक दें। इनमें उपयोगकर्ता की ज़रूरत व सीमाएँ, इकाई के साथ क्षमता, API और डेटा की ज़िम्मेदारी, विफलता से बहाली व विकल्प की कीमत और जाँच शामिल हैं। कुल 50 में से 35 का लक्ष्य अभ्यास के लिए है। यह मान्यता देने वाली परीक्षा नहीं है।</p>
+<p>विषय छूटे तो 0, केवल नाम पर 1, अधूरे तर्क पर 2, काम करने वाले तरीके पर 3, कारण बताने पर 4 और जाँच, गणना या सीमा का उदाहरण देने पर 5 अंक दें। दूसरे सही डिज़ाइन भी स्वीकार करें। एक गणना की ग़लती के लिए दो जगह अंक न काटें।</p>
+<p><strong>उदाहरण।</strong> 30 सेकंड में 6,000 खरीद अनुरोध आए। सिर्फ़ “कतार लगाएँगे” लिखने पर क्षमता के बहुत कम अंक मिलेंगे। औसत 200 प्रयास प्रति सेकंड बताकर समझाएँ कि यह उस अवधि का औसत है। 400 प्रति सेकंड पर जाँचने और सबसे पुराने काम की प्रतीक्षा मापने का सुझाव दे सकते हैं। दोगुनी दर यहाँ अनुमान है। असली ट्रैफ़िक से इसे जाँचने का तरीका भी बताएँ।</p>
+<p>दोबारा परीक्षा देने से पहले पुस्तकालय से अपने उत्तर और अंक डाउनलोड करें। ब्राउज़र का डेटा मिट सकता है। फ़ोल्डर बदलने से पुरानी प्रगति दिखना बंद हो सकती है। डाउनलोड की गई टेक्स्ट फ़ाइल पढ़ने के लिए है। उससे पुरानी परीक्षा वापस नहीं खुलेगी। बुनियादी अभ्यासशाला की प्रगति अलग है।</p>
+<h2 id="नौकरी-के-हिसाब-से-इंटरव्यू-की-तैयारी">नौकरी के हिसाब से इंटरव्यू की तैयारी</h2>
+<ul>
+<li><strong>प्रोडक्ट इंजीनियरिंग।</strong> अध्याय 5, 12, 26, 28, 76 और 90। उपयोगकर्ता को पुराना डेटा दिखे तो क्या असर पड़ेगा? ऐसा एक माप चुनें जिससे असर पता चले।</li>
+<li><strong>भुगतान और व्यापार।</strong> अध्याय 8, 19, 47, 57, 78 और 100। दोहराया अनुरोध और खोया जवाब समझाएँ। पुराने हिसाब को मिटाए बिना सुधार दर्ज करें।</li>
+<li><strong>इन्फ़्रास्ट्रक्चर।</strong> अध्याय 41, 55, 63, 66, 71 और 94। कितनी त्रुटियाँ चलेंगी, यह निकालें। कागज़ पर किसी सेवा में देरी दिखाएँ और पिछले संस्करण पर लौटने का समय तय करें।</li>
+<li><strong>एआई सिस्टम।</strong> अध्याय 52, 72–75 और 84। सही जानकारी खोजने की क्षमता और जवाब की देरी अलग मापें। अनुमति हटते ही दस्तावेज़ बाहर कैसे होगा, यह दिखाएँ।</li>
+</ul>
+<p>45 मिनट के इंटरव्यू में ज़रूरत और सीमाओं पर 5 मिनट, अनुमान पर 5, API और स्थिति पर 10, मुख्य रास्ते पर 10, विफलताओं पर 10 और अंत में फ़ैसला व उसे बदल सकने वाला माप बताने पर 5 मिनट दें।</p>
+<h2 id="अपनी-सुविधा-से-पढ़ें">अपनी सुविधा से पढ़ें</h2>
+<p>हर अध्याय में कृत्रिम आवाज़ में छोटा सार है। वीडियो के नीचे उसका पाठ भी मिलेगा। विस्तार के लिए पूरा अध्याय पढ़ें। ब्राउज़र में अक्षर बड़े कर सकते हैं। चौड़े चित्र बगल में खिसकाकर देखें और नीचे दिया विवरण पढ़ें। फ़ॉर्म में Tab, Enter और तीर के बटन चलेंगे। HTML न खुले तो दोनों PDF पढ़ें और अभ्यास पुस्तिका प्रिंट करें। बाहरी तकनीकी संदर्भ खोलने के लिए इंटरनेट चाहिए।</p>
+<h2 id="एक-घंटे-की-कक्षा--आखिरी-सीट">एक घंटे की कक्षा · आखिरी सीट</h2>
+<p>पहले 5 मिनट पूछें कि आखिरी सीट पर किसका अधिकार है। अगले 10 मिनट में जोड़ी बनाकर सीट रोकने और पुष्टि का चित्र बनवाएँ। फिर 15 मिनट प्रोजेक्ट 02 चलाएँ या कागज़ पर घटनाओं का क्रम दिखाएँ। आधे घंटे पर बताइए कि पहले ग्राहक के भुगतान के बीच सीट रोकने का समय बीत गया। सुधार के लिए समूहों को 15 मिनट दें। अगली 10 मिनट की चर्चा में दो अलग हल सुनें। आखिरी 5 मिनट में हर विद्यार्थी से एक छोटा उत्तर लें।</p>
+<p><strong>शिक्षक।</strong> दूसरे ग्राहक ने भुगतान कर दिया। अब पुराने वर्कर ने पहले ग्राहक की पुष्टि भेजी तो क्या होगा?</p>
+<p><strong>विद्यार्थी।</strong> एक ही लेनदेन में मौजूदा आरक्षण, समय, मालिक और संस्करण जाँचकर पुष्टि करूँगा। पुरानी क्रिया सीट की स्थिति नहीं बदल सकती।</p>
+<p><strong>शिक्षक।</strong> पहले ग्राहक के पैसे कट गए। ऐप में क्या दिखेगा?</p>
+<p><strong>विद्यार्थी।</strong> प्रदाता से कटौती पक्की होने तक भुगतान को जाँच में दिखाएँ। सीट न मिले तो रिफ़ंड दर्ज करें। संदर्भ से मिलान करके ग्राहक को सूचना दें। दूसरी सीट का वादा नहीं करें।</p>
+<p>आखिर में दोनों ग्राहकों की घटनाएँ बनवाएँ। उस बदलाव पर निशान लगवाएँ जो दोहरी बुकिंग रोकता है। बुकिंग नियम और पैसे लौटाने की नीति के अंक अलग दें।</p>
+<h2 id="सामग्री-का-उपयोग">सामग्री का उपयोग</h2>
+<p>हर अध्याय में सात हिस्सों की स्लाइड हैं। एक बार में एक हिस्सा दिखाएँ। Resources फ़ोल्डर में 500 सवाल-जवाब की UTF-8 CSV और 20 श्रेणियों में 500 बहुविकल्पीय सवाल की Moodle GIFT फ़ाइल है। पहले किसी अभ्यास कोर्स में आयात करके पहला और आखिरी सवाल देखें। डिज़ाइन केस, घड़ी और स्वमूल्यांकन ऑफ़लाइन पाठक में हैं। बंद परीक्षा के दौरान उत्तरों की फ़ाइल साझा न करें।</p>
+<p class="space"><a class="btn" href="../Start.html">← अध्ययन कक्ष</a></p></article></main></body></html>

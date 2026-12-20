@@ -1,0 +1,7 @@
+{
+  "title": "ट्रैफ़िक और बंद रास्तों में दिशा",
+  "lesson": 80,
+  "demo": "python3 app.py --demo",
+  "test": "python3 app.py --test",
+  "runtime": "Python 3.10+"
+}

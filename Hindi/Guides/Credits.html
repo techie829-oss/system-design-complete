@@ -1,0 +1,128 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>श्रेय और आगे की पढ़ाई</title><link rel="stylesheet" href="../Guides/Font.css"><style>
+:root{--ink:#132d42;--deep:#0b293e;--soft:#51677a;--mint:#b6efe0;--sea:#00675d;--blue:#145999;--line:#d5e0e4;--paper:#fff;--warm:#fff2d8;--light:#e7f5f0;--accent:#a14225}
+*{box-sizing:border-box}html{scroll-padding-top:18px}body{margin:0;background:#f5f7f7;color:var(--ink);font:17px/1.63 system-ui,Arial,sans-serif;overflow-wrap:anywhere}html:lang(hi) body{font:18px/1.72 Hindi,"Nirmala UI",Arial,"DejaVu Sans",sans-serif}
+a{color:var(--blue);text-underline-offset:4px}a:hover{text-decoration-thickness:2px}
+h1,h2,h3,p{margin:0 0 .7em}h1,h2,h3{line-height:1.3;text-wrap:balance;letter-spacing:-.025em}html:lang(hi) :is(h1,h2,h3){line-height:1.5;letter-spacing:0}
+h1{font-size:clamp(1.85rem,3.8vw,2.95rem);margin-bottom:.35em}h2{font-size:1.44em;margin-top:1.35em}h3{font-size:1.13em;margin-top:1em}
+p:last-child{margin-bottom:0}strong,b{font-weight:700}small,.muted{color:var(--soft);font-size:.9em}
+header{background:var(--deep);color:white}header>div,main,footer{width:min(1150px,93%);margin:auto}header>div{display:flex;gap:14px;align-items:center;padding:16px 0;flex-wrap:wrap}header a{color:white;text-decoration:none;line-height:1.3}nav{display:flex;gap:4px;flex-wrap:wrap}nav a{padding:10px;font-size:.91em;border-radius:6px}nav a:hover,nav .on{background:#214b5e;color:#bcffec}header .brand{font-size:1.19em;font-weight:750;margin-right:auto;display:flex;align-items:center;gap:12px}.brand svg{width:38px;height:38px}
+main{padding:32px 0 60px;min-height:72vh}footer{padding:18px 0 38px;color:var(--soft);border-top:1px solid var(--line);font-size:.84em}
+.hero,.card,article,.soft,.hint,.ex,.answer,.bad,fieldset{border-radius:14px;padding:clamp(17px,2.6vw,32px);min-width:0}
+.hero{background:#093d49;color:white;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;margin-bottom:24px}.hero p{max-width:70ch;color:#d6ede8}.hero .k{color:#9be3ce}.hero .ring{width:158px;height:158px;border-radius:50%;background:conic-gradient(#81ebc6 var(--progress),#376373 0);padding:10px;display:grid}.ring>div{background:#093d49;border-radius:50%;display:grid;place-content:center;text-align:center;color:#aff2db;font-size:.87em}.ring b{font-size:2em;line-height:1.25;color:white}
+.card,article,fieldset{background:white;border:1px solid var(--line)}.card h2:first-child,.card h3:first-child,article h2:first-child{margin-top:0}.card{padding:22px}.card>p{font-size:.96em}article{max-width:880px;margin:auto}.narrow{max-width:860px;margin:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:15px}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.spread{justify-content:space-between}.space{margin:18px 0}.k{color:var(--sea);font-weight:700;font-size:.81em;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:7px}html:lang(hi) .k{font-size:.9em;letter-spacing:0}
+button,.btn,select,input,textarea{color:var(--ink);font:inherit;border-radius:8px;padding:10px 15px;background:white;border:1px solid #aabfc5;max-width:100%}input[type=radio]{width:18px;height:18px;accent-color:var(--sea);margin:4px 0 0;flex-shrink:0}textarea{display:block;width:100%;resize:vertical}button,.btn{font-weight:650;line-height:1.4;cursor:pointer;text-decoration:none;display:inline-block;font-size:.94em}button:hover,.btn:hover{border-color:var(--sea);background:#e9f7f3}.prime{background:var(--sea);color:white;border-color:var(--sea)}.prime:hover{background:var(--deep)}.hero .prime{background:var(--mint);color:#052e32}.hero .prime:hover{background:#fff}.hero a:not(.btn){color:white}
+:focus-visible{outline:3px solid #de891d;outline-offset:3px}.hint{background:var(--warm);padding:17px 21px}.soft,.answer{background:var(--light);padding:17px 21px}.bad{background:#fff0e8;padding:17px 21px}.ex{background:#ecf2fc;padding:20px;border-left:4px solid #4271ad}.hint,.soft,.ex,.answer,.bad{margin:16px 0}.ex h3,.hint h3,.soft h3{margin-top:0}.idx{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;border-bottom:1px solid #e1e8ea;padding:12px 0;text-decoration:none;color:var(--ink);line-height:1.38}.idx:last-child{border:0}.idx:hover{color:var(--sea);text-decoration:underline}.idx b{font:600 14px ui-monospace,monospace;color:var(--sea)}.idx i{font-style:normal;color:var(--sea)}.topic{padding:17px 22px}.topic h3{font-size:1.06em;margin:0;color:var(--sea)}.topic a{font-size:.94em}.flow{display:flex;gap:9px;align-items:stretch;margin-top:24px}.flow div{background:#e3f2ed;flex:1;display:grid;place-content:center;text-align:center;padding:10px;font-weight:650;font-size:.89em;border-radius:10px}.flow div:last-child{background:var(--deep);color:white}.flow span{align-self:center;color:var(--sea)}
+details{border:1px solid var(--line);background:white;margin:10px 0;border-radius:10px;padding:13px 16px}summary{font-weight:650;cursor:pointer}details[open]>summary{color:var(--sea);margin-bottom:12px}details p{margin-top:8px}.diagram{width:100%;min-width:660px;display:block;background:#f3f8fa}.diagram text{font-family:Arial,Hindi,"DejaVu Sans",sans-serif}.scroll{overflow:auto}video{width:100%;display:block;margin:15px auto 8px;border-radius:10px;background:#102b3b;aspect-ratio:16/9}
+code,pre{font: .9em/1.6 ui-monospace,Consolas,monospace;background:#eff4f5;padding:.2em .35em;border-radius:5px;white-space:pre-wrap;overflow-wrap:anywhere}pre{padding:15px}fieldset{margin:16px 0;padding:20px}fieldset p{font-weight:600}fieldset label{display:flex;gap:12px;padding:8px 10px;border-radius:6px;cursor:pointer}fieldset label:hover,fieldset label:has(input:checked){background:#e7f4f1}.timer{position:sticky;top:0;background:var(--deep);color:white;padding:10px 14px;z-index:3;border-radius:9px;font-size:.93em;box-shadow:0 6px 14px #17384b18}.timer time{font-weight:bold;font-variant-numeric:tabular-nums}.timer a{color:#a4efda}.mark{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding:12px 0}.mark select{min-width:72px}.note{white-space:pre-wrap}.dash{display:grid;grid-template-columns:1fr 1fr;gap:16px} .focus{font-size:1.15em}.focus section{min-height:40vh;display:grid;align-content:center;max-width:70ch;margin:auto}
+[hidden]{display:none!important}
+@media(max-width:740px){.hero,.dash{grid-template-columns:1fr}.hero .ring{display:none}.hero{gap:5px}header>div{gap:8px}nav a{padding:7px 8px}nav{font-size:.95em;gap:0}main{padding-top:18px}.flow{flex-direction:column;gap:3px}.flow span{transform:rotate(90deg);height:24px}.card{padding:16px}.row{gap:9px}fieldset{padding:14px}.timer{gap:8px;font-size:.82em}.timer button{padding:8px}article{padding:15px}}
+@media print{header,footer,.noprint,button,.btn,video,.timer{display:none!important}main{width:100%;padding:0}body,html:lang(hi) body{font-size:11pt;background:white}article,.card{padding:8px;border:0}details,fieldset,.ex,.soft,.answer,.bad,.flow{break-inside:avoid}h2,h3{break-after:avoid}.diagram{min-width:0}.hero,.hero p,.hero .k{background:white;color:#132d42}.ring{display:none!important}.scroll{overflow:visible}.grid,.dash{display:block}}
+</style></head><body><main><article><a class="btn" href="../Start.html">← अध्ययन कक्ष</a><hr style="border:0;margin:16px"><h1 id="श्रेय-और-आगे-की-पढ़ाई">श्रेय और आगे की पढ़ाई</h1>
+<p>वीडियो में Piper की कृत्रिम आवाज़ hi_IN-pratham-medium है। प्रशिक्षण का श्रेय PravalX को है। मॉडल कार्ड AI4Bharat के डेटा का लाइसेंस CC BY-NC-SA 4.0 बताता है। इस संस्करण में हिंदी आवाज़ वाले पुनरावृत्ति वीडियो इसी शर्त पर दिए जा रहे हैं। श्रेय दें, व्यावसायिक उपयोग न करें और रूपांतर इसी लाइसेंस पर साझा करें। यह शर्त हिंदी वीडियो के लिए है। सशुल्क उपयोग के लिए अलग अनुमति या उचित अधिकार वाली दूसरी आवाज़ लें।</p>
+<p><a href="https://huggingface.co/rhasspy/piper-voices/tree/main/hi/hi_IN/pratham/medium">मॉडल कार्ड</a> · <a href="https://github.com/PravalX">PravalX</a> · <a href="https://github.com/AI4Bharat/indicnlp_corpus">AI4Bharat</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
+<p>हिंदी पाठ के लिए शामिल फ़ॉन्ट का लाइसेंस Guides/Font.css में है।</p>
+<h2 id="अध्याय-के-संदर्भ">अध्याय के संदर्भ</h2>
+<p>ये लिंक आगे की पढ़ाई के लिए हैं। उदाहरण, ट्रैफ़िक के अनुमान और इंटरव्यू संवाद सीखने के लिए बनाए गए हैं। इन्हें किसी कंपनी की वास्तविक बनावट या इंटरव्यू का विवरण न मानें।</p>
+<ol type="1">
+<li>समस्या से सिस्टम डिज़ाइन तक · <a href="https://sre.google/sre-book/embracing-risk/">Google SRE · Embracing risk</a></li>
+<li>वेब अनुरोध का सफ़र · <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works">MDN · How the web works</a></li>
+<li>क्षमता का अनुमान · <a href="https://sre.google/sre-book/software-engineering-in-sre/">Google SRE · Capacity planning and automation</a></li>
+<li>गति और भरोसे के लक्ष्य · <a href="https://sre.google/sre-book/service-level-objectives/">Google SRE · Service level objectives</a></li>
+<li>वेब API का डिज़ाइन · <a href="https://www.rfc-editor.org/rfc/rfc9110">RFC 9110 · HTTP semantics</a></li>
+<li>डेटा मॉडल कैसे चुनें · <a href="https://www.postgresql.org/docs/current/ddl-constraints.html">PostgreSQL · Constraints</a></li>
+<li>इंडेक्स और तेज़ पेजिंग · <a href="https://www.postgresql.org/docs/current/indexes-multicolumn.html">PostgreSQL · Multicolumn indexes</a></li>
+<li>लेनदेन और एक साथ होने वाले बदलाव · <a href="https://www.postgresql.org/docs/current/transaction-iso.html">PostgreSQL · Transaction isolation</a></li>
+<li>डेटा की प्रतियाँ और फ़ेलओवर · <a href="https://www.postgresql.org/docs/current/warm-standby.html">PostgreSQL · Warm standby</a></li>
+<li>शार्डिंग और हॉट की · <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding">Azure Architecture Center · Sharding</a></li>
+<li>स्केलिंग और लोड बैलेंसिंग · <a href="https://sre.google/sre-book/load-balancing-datacenter/">Google SRE · Load balancing in the datacenter</a></li>
+<li>कैश में डेटा ताज़ा कैसे रखें · <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside">Azure Architecture Center · Cache-aside</a></li>
+<li>फ़ाइल अपलोड और CDN · <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html">Amazon CloudFront · Content delivery</a></li>
+<li>कतारें, लॉग और काम का दबाव · <a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html">Amazon SQS · Standard queues</a></li>
+<li>दर की सीमा और टोकन बकेट · <a href="https://www.rfc-editor.org/rfc/rfc2697">RFC 2697 · Token buckets</a></li>
+<li>Consistency और CAP प्रमेय · <a href="https://jepsen.io/consistency">Jepsen · Consistency models</a></li>
+<li>सहमति, कोरम और फ़ेंसिंग · <a href="https://raft.github.io/">Raft · Consensus algorithm</a></li>
+<li>टाइमआउट और ख़राबी को सीमित रखना · <a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/">AWS Builders’ Library · Timeouts, retries and backoff</a></li>
+<li>Idempotency, आउटबॉक्स और सागा · <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html">AWS · Transactional outbox</a></li>
+<li>सेवा की सीमाएँ और तैनाती · <a href="https://martinfowler.com/articles/microservices.html">Martin Fowler · Microservices</a></li>
+<li>पहचान, अनुमति और गोपनीयता · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html">OWASP · Authorization</a></li>
+<li>निगरानी और घटना का समाधान · <a href="https://opentelemetry.io/docs/concepts/signals/">OpenTelemetry · Signals</a></li>
+<li>सुरक्षित रिलीज़ और डेटा की बहाली · <a href="https://sre.google/workbook/canarying-releases/">Google SRE Workbook · Canarying releases</a></li>
+<li>पार्किंग का ऑब्जेक्ट डिज़ाइन · <a href="https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/architectural-principles">Microsoft · Architecture principles</a></li>
+<li>लाइव अपडेट और दोबारा कनेक्शन · <a href="https://html.spec.whatwg.org/multipage/server-sent-events.html">WHATWG · Server-sent events</a></li>
+<li>छोटे लिंक बनाने की सेवा · <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Redirections">MDN · HTTP redirections</a></li>
+<li>चैट सेवा का डिज़ाइन · <a href="https://www.rfc-editor.org/rfc/rfc6455">RFC 6455 · WebSocket</a></li>
+<li>सोशल फ़ीड तैयार करें · <a href="https://redis.io/docs/latest/develop/data-types/sorted-sets/">Redis · Sorted sets</a></li>
+<li>माँग पर वीडियो चलाना · <a href="https://www.rfc-editor.org/rfc/rfc8216">RFC 8216 · HTTP Live Streaming</a></li>
+<li>यात्री के लिए ड्राइवर चुनें · <a href="https://h3geo.org/docs/">H3 · Indexing geospatial data</a></li>
+<li>ज़रूरतें और काम की सीमाएँ · <a href="https://learn.microsoft.com/en-us/azure/architecture/microservices/model/domain-analysis">Microsoft · Domain analysis</a></li>
+<li>SOLID से चेकआउट सुधारें · <a href="https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/architectural-principles">Microsoft · Dependency inversion</a></li>
+<li>कुरियर की दर के लिए चार डिज़ाइन पैटर्न · <a href="https://refactoring.guru/design-patterns/catalog">Refactoring Guru · Patterns catalog</a></li>
+<li>UML में क्लास और स्वामित्व · <a href="https://plantuml.com/class-diagram">PlantUML · Class diagrams</a></li>
+<li>संदेशों का क्रम और स्थिति के नियम · <a href="https://plantuml.com/sequence-diagram">PlantUML · Sequence diagrams</a></li>
+<li>डोमेन मॉडल और एग्रीगेट · <a href="https://learn.microsoft.com/en-us/azure/architecture/microservices/model/tactical-domain-driven-design">Microsoft · Domain-driven design</a></li>
+<li>REST, GraphQL और gRPC · <a href="https://grpc.io/docs/what-is-grpc/core-concepts/">gRPC · Core concepts</a></li>
+<li>OAuth 2.0, OpenID Connect और सेशन · <a href="https://www.rfc-editor.org/rfc/rfc9700.html">RFC 9700 · OAuth security best current practice</a></li>
+<li>API गेटवे और सेवा की खोज · <a href="https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway">Microsoft · API gateways</a></li>
+<li>वेबहुक के संस्करण और दोबारा डिलीवरी · <a href="https://docs.stripe.com/webhooks">Stripe · Webhooks</a></li>
+<li>थ्रेड पूल, async और काम की सीमा · <a href="https://docs.python.org/3/library/asyncio-queue.html">Python · asyncio queues</a></li>
+<li>व्यवहार और सेवा अनुबंध की जाँच · <a href="https://docs.pact.io/">Pact · Contract testing</a></li>
+<li>डेटाबेस के पेज और क्रैश से बहाली · <a href="https://www.postgresql.org/docs/17/wal-intro.html">PostgreSQL · WAL</a></li>
+<li>B+ ट्री, LSM ट्री और कम्पैक्शन · <a href="https://github.com/facebook/rocksdb/wiki/Compaction">RocksDB · Compaction</a></li>
+<li>MVCC, स्नैपशॉट और राइट स्क्यू · <a href="https://www.postgresql.org/docs/current/mvcc.html">PostgreSQL · MVCC</a></li>
+<li>ऑनलाइन बदलाव और CDC · <a href="https://debezium.io/documentation/reference/stable/connectors/postgresql.html">Debezium · PostgreSQL connector</a></li>
+<li>दो चरणों का कमिट और सागा · <a href="https://www.postgresql.org/docs/current/two-phase.html">PostgreSQL · Two-phase transactions</a></li>
+<li>डायनमो कोरम और संस्करणों का टकराव · <a href="https://www.amazon.science/publications/dynamo-amazons-highly-available-key-value-store">Amazon Science · Dynamo</a></li>
+<li>ब्लूम फ़िल्टर और अनुमानित गिनती · <a href="https://redis.io/docs/latest/develop/data-types/probabilistic/bloom-filter/">Redis · Bloom filter</a></li>
+<li>Redis की संरचनाएँ और सुरक्षित बदलाव · <a href="https://redis.io/docs/latest/develop/using-commands/transactions/">Redis · Transactions</a></li>
+<li>Redis में डेटा बचाना और क्लस्टर बहाली · <a href="https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/">Redis · Persistence</a></li>
+<li>Elasticsearch में खोज और प्रासंगिकता · <a href="https://www.elastic.co/guide/en/elasticsearch/reference/current/analysis.html">Elastic · Text analysis</a></li>
+<li>Elasticsearch शार्ड और नया इंडेक्स · <a href="https://www.elastic.co/docs/manage-data/data-store/aliases">Elastic · Aliases</a></li>
+<li>कॉलम आधारित विश्लेषण और स्टार स्कीमा · <a href="https://learn.microsoft.com/en-us/power-bi/guidance/star-schema">Microsoft · Star schema</a></li>
+<li>Kafka में विभाजन और टिकाऊ लेखन · <a href="https://kafka.apache.org/41/design/design/">Apache Kafka · Design</a></li>
+<li>Consumer समूह और काम का बँटवारा · <a href="https://kafka.apache.org/41/configuration/consumer-configs/">Apache Kafka · Consumer configuration</a></li>
+<li>Kafka लेनदेन और एक बार असर की सीमा · <a href="https://kafka.apache.org/41/design/design/">Apache Kafka · Semantics</a></li>
+<li>RabbitMQ में रूटिंग और पुष्टि · <a href="https://raw.githubusercontent.com/rabbitmq/rabbitmq-website/main/docs/confirms.md">RabbitMQ · Acknowledgements and publisher confirms</a></li>
+<li>घटना का समय और देर से आए रिकॉर्ड · <a href="https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/time/">Apache Flink · Watermarks</a></li>
+<li>स्कीमा रजिस्ट्री और पुराने इवेंट · <a href="https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html">Confluent · Schema evolution</a></li>
+<li>Docker इमेज और Compose · <a href="https://docs.docker.com/build/building/multi-stage/">Docker · Multi-stage builds</a></li>
+<li>Kubernetes में ऐप और HTTP रूटिंग · <a href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/">Kubernetes · Deployments</a></li>
+<li>सेहत की जाँच, क्षमता और व्यवधान की सीमा · <a href="https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/">Kubernetes · Liveness, readiness and startup probes</a></li>
+<li>CI/CD और सॉफ़्टवेयर का स्रोत · <a href="https://docs.github.com/en/actions/concepts/security/artifact-attestations">GitHub Actions · Artifact attestations</a></li>
+<li>Terraform की स्थिति और अनचाहे बदलाव · <a href="https://developer.hashicorp.com/terraform/language/state">Terraform · State</a></li>
+<li>k6 से लोड परीक्षण · <a href="https://raw.githubusercontent.com/grafana/k6-docs/main/docs/sources/k6/v0.49.x/using-k6/scenarios/concepts/open-vs-closed.md">Grafana k6 · Open and closed workloads</a></li>
+<li>AWS में कई ज़ोन का उपयोग · <a href="https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html">AWS · Reliability pillar</a></li>
+<li>Azure पर वेब ऐप और संदेश · <a href="https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-messaging-overview">Microsoft Azure · Service Bus</a></li>
+<li>Google Cloud पर Cloud Run और Pub/Sub · <a href="https://cloud.google.com/run/docs/tutorials/pubsub">Google Cloud · Cloud Run with Pub/Sub</a></li>
+<li>FinOps और हर लेनदेन का खर्च · <a href="https://www.finops.org/framework/capabilities/unit-economics/">FinOps Foundation · Unit economics</a></li>
+<li>रीजन की बहाली और दोहरे नेतृत्व का खतरा · <a href="https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html">AWS · Disaster recovery</a></li>
+<li>गोपनीयता, कुंजियाँ और गुप्त जानकारी · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html">OWASP · Secrets management</a></li>
+<li>एम्बेडिंग और अनुमानित वेक्टर खोज · <a href="https://github.com/pgvector/pgvector">pgvector · Indexing</a></li>
+<li>भारी माँग में भाषा मॉडल चलाना · <a href="https://arxiv.org/abs/2309.06180">vLLM · PagedAttention</a></li>
+<li>दस्तावेज़ों के आधार पर उत्तर · <a href="https://arxiv.org/abs/2005.11401">Lewis et al. · Retrieval-augmented generation</a></li>
+<li>केस स्टडी • कार्ट से खरीद तक · <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html">AWS · Saga orchestration</a></li>
+<li>केस स्टडी • भोजन की डिलीवरी · <a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction">Azure · Compensating transactions</a></li>
+<li>केस स्टडी • UPI जैसे भुगतान का मिलान · <a href="https://docs.stripe.com/api/idempotent_requests">Stripe · Payment reconciliation and idempotent requests</a></li>
+<li>क्लाउड ड्राइव और फ़ाइलों का तालमेल · <a href="https://developers.google.com/workspace/drive/api/guides/manage-changes">Google Drive · Track changes</a></li>
+<li>यातायात के अनुसार रास्ता चुनना · <a href="https://project-osrm.org/docs/v5.24.0/api/">OSRM · Routing API</a></li>
+<li>परीक्षाएँ और सीखने की प्रगति · <a href="https://www.1edtech.org/standards/qti">1EdTech · Question and Test Interoperability</a></li>
+<li>कई माध्यमों से सूचनाएँ · <a href="https://firebase.google.com/docs/cloud-messaging/customize-messages/setting-message-lifespan">Firebase · Message lifetime</a></li>
+<li>सार्वजनिक संग्रहों में खोज · <a href="https://www.rfc-editor.org/rfc/rfc9309.html">RFC 9309 · Robots exclusion protocol</a></li>
+<li>प्रमाण और मानवीय मदद वाला AI सहायक · <a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence">NIST · Generative AI profile</a></li>
+<li>सीमित भाव के आदेशों का अभ्यास · <a href="https://www.investor.gov/introduction-investing/investing-basics/glossary/limit-orders">Investor.gov · Limit orders</a></li>
+<li>मिलकर दस्तावेज़ संपादित करना · <a href="https://docs.yjs.dev/">Yjs · Shared editing</a></li>
+<li>लाइव वीडियो और संदेशों की निगरानी · <a href="https://developer.apple.com/streaming/">Apple · HTTP Live Streaming</a></li>
+<li>होटल बुकिंग और तारीख़ों का टकराव · <a href="https://www.postgresql.org/docs/current/rangetypes.html">PostgreSQL · Range constraints</a></li>
+<li>नीलामी की बोलियाँ और तय समापन · <a href="https://www.postgresql.org/docs/current/explicit-locking.html">PostgreSQL · Explicit locking</a></li>
+<li>नए श्रोताओं के लिए सुझाव · <a href="https://developers.google.com/machine-learning/recommendation/overview/types">Google · Recommendation systems</a></li>
+<li>अधूरी खोज पर सुझाव · <a href="https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/search-as-you-type">Elastic · Search as you type</a></li>
+<li>कई सर्वरों पर तय समय के काम · <a href="https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/">Kubernetes · CronJob</a></li>
+<li>कई सर्वरों पर अनोखी ID · <a href="https://www.rfc-editor.org/rfc/rfc9562.html">RFC 9562 · UUIDs</a></li>
+<li>समय के साथ बदलते मापों का मंच · <a href="https://prometheus.io/docs/practices/instrumentation/">Prometheus · Instrumentation practices</a></li>
+<li>सेंसर के माप जुटाना · <a href="https://mqtt.org/mqtt-specification/">OASIS · MQTT</a></li>
+<li>ईमेल इनबॉक्स और खोज · <a href="https://www.rfc-editor.org/rfc/rfc9051.html">RFC 9051 · IMAP4rev2</a></li>
+<li>कैलेंडर में खाली समय और दोहराव · <a href="https://www.rfc-editor.org/rfc/rfc5545.html">RFC 5545 · iCalendar</a></li>
+<li>मल्टीप्लेयर खेल की निर्णायक स्थिति · <a href="https://mp-docs.dl.it.unity3d.com/netcode/current/learn/dealing-with-latency/">Unity · Dealing with latency</a></li>
+<li>फ़ीचर चालू और बंद करने की सेवा · <a href="https://openfeature.dev/specification/sections/flag-evaluation/">OpenFeature · Evaluation API</a></li>
+<li>कई संगठनों के उपयोग का बिल · <a href="https://docs.stripe.com/billing/subscriptions/usage-based/recording-usage-api">Stripe · Usage-based billing</a></li>
+</ol>
+<p class="space"><a class="btn" href="../Start.html">← अध्ययन कक्ष</a></p></article></main></body></html>

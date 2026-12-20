@@ -1,0 +1,17 @@
+name: sd-lab-rabbit
+services:
+  rabbitmq:
+    image: rabbitmq:4.1-management
+    ports:
+      - "127.0.0.1:15684:5672"
+      - "127.0.0.1:15683:15672"
+    mem_limit: 768m
+    environment:
+      RABBITMQ_DEFAULT_USER: student
+      RABBITMQ_DEFAULT_PASS: local-training-only
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 8s
+      retries: 10
+      start_period: 15s

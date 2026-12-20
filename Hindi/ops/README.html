@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>अपने कंप्यूटर पर तैनाती और संचालन का अभ्यास</title><link rel="stylesheet" href="../Guides/Font.css"><style>
+:root{--ink:#132d42;--deep:#0b293e;--soft:#51677a;--mint:#b6efe0;--sea:#00675d;--blue:#145999;--line:#d5e0e4;--paper:#fff;--warm:#fff2d8;--light:#e7f5f0;--accent:#a14225}
+*{box-sizing:border-box}html{scroll-padding-top:18px}body{margin:0;background:#f5f7f7;color:var(--ink);font:17px/1.63 system-ui,Arial,sans-serif;overflow-wrap:anywhere}html:lang(hi) body{font:18px/1.72 Hindi,"Nirmala UI",Arial,"DejaVu Sans",sans-serif}
+a{color:var(--blue);text-underline-offset:4px}a:hover{text-decoration-thickness:2px}
+h1,h2,h3,p{margin:0 0 .7em}h1,h2,h3{line-height:1.3;text-wrap:balance;letter-spacing:-.025em}html:lang(hi) :is(h1,h2,h3){line-height:1.5;letter-spacing:0}
+h1{font-size:clamp(1.85rem,3.8vw,2.95rem);margin-bottom:.35em}h2{font-size:1.44em;margin-top:1.35em}h3{font-size:1.13em;margin-top:1em}
+p:last-child{margin-bottom:0}strong,b{font-weight:700}small,.muted{color:var(--soft);font-size:.9em}
+header{background:var(--deep);color:white}header>div,main,footer{width:min(1150px,93%);margin:auto}header>div{display:flex;gap:14px;align-items:center;padding:16px 0;flex-wrap:wrap}header a{color:white;text-decoration:none;line-height:1.3}nav{display:flex;gap:4px;flex-wrap:wrap}nav a{padding:10px;font-size:.91em;border-radius:6px}nav a:hover,nav .on{background:#214b5e;color:#bcffec}header .brand{font-size:1.19em;font-weight:750;margin-right:auto;display:flex;align-items:center;gap:12px}.brand svg{width:38px;height:38px}
+main{padding:32px 0 60px;min-height:72vh}footer{padding:18px 0 38px;color:var(--soft);border-top:1px solid var(--line);font-size:.84em}
+.hero,.card,article,.soft,.hint,.ex,.answer,.bad,fieldset{border-radius:14px;padding:clamp(17px,2.6vw,32px);min-width:0}
+.hero{background:#093d49;color:white;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;margin-bottom:24px}.hero p{max-width:70ch;color:#d6ede8}.hero .k{color:#9be3ce}.hero .ring{width:158px;height:158px;border-radius:50%;background:conic-gradient(#81ebc6 var(--progress),#376373 0);padding:10px;display:grid}.ring>div{background:#093d49;border-radius:50%;display:grid;place-content:center;text-align:center;color:#aff2db;font-size:.87em}.ring b{font-size:2em;line-height:1.25;color:white}
+.card,article,fieldset{background:white;border:1px solid var(--line)}.card h2:first-child,.card h3:first-child,article h2:first-child{margin-top:0}.card{padding:22px}.card>p{font-size:.96em}article{max-width:880px;margin:auto}.narrow{max-width:860px;margin:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:15px}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.spread{justify-content:space-between}.space{margin:18px 0}.k{color:var(--sea);font-weight:700;font-size:.81em;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:7px}html:lang(hi) .k{font-size:.9em;letter-spacing:0}
+button,.btn,select,input,textarea{color:var(--ink);font:inherit;border-radius:8px;padding:10px 15px;background:white;border:1px solid #aabfc5;max-width:100%}input[type=radio]{width:18px;height:18px;accent-color:var(--sea);margin:4px 0 0;flex-shrink:0}textarea{display:block;width:100%;resize:vertical}button,.btn{font-weight:650;line-height:1.4;cursor:pointer;text-decoration:none;display:inline-block;font-size:.94em}button:hover,.btn:hover{border-color:var(--sea);background:#e9f7f3}.prime{background:var(--sea);color:white;border-color:var(--sea)}.prime:hover{background:var(--deep)}.hero .prime{background:var(--mint);color:#052e32}.hero .prime:hover{background:#fff}.hero a:not(.btn){color:white}
+:focus-visible{outline:3px solid #de891d;outline-offset:3px}.hint{background:var(--warm);padding:17px 21px}.soft,.answer{background:var(--light);padding:17px 21px}.bad{background:#fff0e8;padding:17px 21px}.ex{background:#ecf2fc;padding:20px;border-left:4px solid #4271ad}.hint,.soft,.ex,.answer,.bad{margin:16px 0}.ex h3,.hint h3,.soft h3{margin-top:0}.idx{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;border-bottom:1px solid #e1e8ea;padding:12px 0;text-decoration:none;color:var(--ink);line-height:1.38}.idx:last-child{border:0}.idx:hover{color:var(--sea);text-decoration:underline}.idx b{font:600 14px ui-monospace,monospace;color:var(--sea)}.idx i{font-style:normal;color:var(--sea)}.topic{padding:17px 22px}.topic h3{font-size:1.06em;margin:0;color:var(--sea)}.topic a{font-size:.94em}.flow{display:flex;gap:9px;align-items:stretch;margin-top:24px}.flow div{background:#e3f2ed;flex:1;display:grid;place-content:center;text-align:center;padding:10px;font-weight:650;font-size:.89em;border-radius:10px}.flow div:last-child{background:var(--deep);color:white}.flow span{align-self:center;color:var(--sea)}
+details{border:1px solid var(--line);background:white;margin:10px 0;border-radius:10px;padding:13px 16px}summary{font-weight:650;cursor:pointer}details[open]>summary{color:var(--sea);margin-bottom:12px}details p{margin-top:8px}.diagram{width:100%;min-width:660px;display:block;background:#f3f8fa}.diagram text{font-family:Arial,Hindi,"DejaVu Sans",sans-serif}.scroll{overflow:auto}video{width:100%;display:block;margin:15px auto 8px;border-radius:10px;background:#102b3b;aspect-ratio:16/9}
+code,pre{font: .9em/1.6 ui-monospace,Consolas,monospace;background:#eff4f5;padding:.2em .35em;border-radius:5px;white-space:pre-wrap;overflow-wrap:anywhere}pre{padding:15px}fieldset{margin:16px 0;padding:20px}fieldset p{font-weight:600}fieldset label{display:flex;gap:12px;padding:8px 10px;border-radius:6px;cursor:pointer}fieldset label:hover,fieldset label:has(input:checked){background:#e7f4f1}.timer{position:sticky;top:0;background:var(--deep);color:white;padding:10px 14px;z-index:3;border-radius:9px;font-size:.93em;box-shadow:0 6px 14px #17384b18}.timer time{font-weight:bold;font-variant-numeric:tabular-nums}.timer a{color:#a4efda}.mark{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding:12px 0}.mark select{min-width:72px}.note{white-space:pre-wrap}.dash{display:grid;grid-template-columns:1fr 1fr;gap:16px} .focus{font-size:1.15em}.focus section{min-height:40vh;display:grid;align-content:center;max-width:70ch;margin:auto}
+[hidden]{display:none!important}
+@media(max-width:740px){.hero,.dash{grid-template-columns:1fr}.hero .ring{display:none}.hero{gap:5px}header>div{gap:8px}nav a{padding:7px 8px}nav{font-size:.95em;gap:0}main{padding-top:18px}.flow{flex-direction:column;gap:3px}.flow span{transform:rotate(90deg);height:24px}.card{padding:16px}.row{gap:9px}fieldset{padding:14px}.timer{gap:8px;font-size:.82em}.timer button{padding:8px}article{padding:15px}}
+@media print{header,footer,.noprint,button,.btn,video,.timer{display:none!important}main{width:100%;padding:0}body,html:lang(hi) body{font-size:11pt;background:white}article,.card{padding:8px;border:0}details,fieldset,.ex,.soft,.answer,.bad,.flow{break-inside:avoid}h2,h3{break-after:avoid}.diagram{min-width:0}.hero,.hero p,.hero .k{background:white;color:#132d42}.ring{display:none!important}.scroll{overflow:visible}.grid,.dash{display:block}}
+</style></head><body><main><article><a class="btn" href="../Start.html">← अध्ययन कक्ष</a><hr style="border:0;margin:16px"><h1 id="अपने-कंप्यूटर-पर-तैनाती-और-संचालन-का-अभ्यास">अपने कंप्यूटर पर तैनाती और संचालन का अभ्यास</h1>
+<p>सभी कमांड <strong>ops</strong> फ़ोल्डर में POSIX टर्मिनल से चलाएँ। <strong>ops</strong> और <strong>projects</strong> एक ही मूल फ़ोल्डर में रहें। <strong>projects/01-wallet</strong> में API का कोड है। केवल Python वाला तरीका ऑफ़लाइन चलता है। कंटेनर के लिए Docker Engine या Desktop, Compose v2.24 या नया और पहली बार इमेज लाने के लिए इंटरनेट चाहिए। किसी भुगतान वाली सेवा की ज़रूरत नहीं है। Python 3.10 या नया लें और सिर्फ़ काल्पनिक डेटा रखें।</p>
+<p>भरोसेमंद निजी कंप्यूटर पर अभ्यास करें। वॉलेट लॉगिन नहीं माँगता। होस्ट के पोर्ट स्थानीय पते पर खुले हैं, फिर भी कंप्यूटर के दूसरे उपयोगकर्ता, प्रोग्राम या साझा नेटवर्क के कंटेनर सेवाओं तक पहुँच सकते हैं। इन्हें सुरंग, सार्वजनिक होस्ट या साझा क्लस्टर से बाहर न खोलें।</p>
+<h2 id="1-वॉलेट-के-नियम-जाँचें">1. वॉलेट के नियम जाँचें</h2>
+<p>वॉलेट शुरू करने के लिए Python और Compose में से एक तरीका चुनें। जाँच दूसरी टर्मिनल में <strong>ops</strong> से चलाएँ। पोर्ट 18080 पर दूसरा तरीका शुरू करने से पहले पहला बंद करें।</p>
+<h3 id="केवल-python">केवल Python</h3>
+<pre class="sh"><code>python3 ../projects/01-wallet/app.py --test
+DB_PATH=wallet-training.db HOST=127.0.0.1 PORT=18080 python3 ../projects/01-wallet/app.py --serve</code></pre>
+<p>रोकने के लिए Ctrl+C दबाएँ। अभ्यास का डेटा स्थानीय wallet-training.db फ़ाइल में बचा रहेगा।</p>
+<h3 id="compose">Compose</h3>
+<pre class="sh"><code>docker compose config --quiet
+docker compose up -d --build --wait --wait-timeout 90
+docker compose ps</code></pre>
+<p>Compose से बनी इमेज में केवल app.py और schema.sql जाते हैं। कंटेनर में API सीमित अधिकार वाले उपयोगकर्ता के रूप में चलती है। मुख्य फ़ाइल सिस्टम पर लिखना बंद है। SQLite को /data में लिखने योग्य जगह मिलती है। कंटेनर बदलने पर भी नाम वाले वॉल्यूम का डेटा बचता है।</p>
+<h3 id="नतीजे-मिलाएँ">नतीजे मिलाएँ</h3>
+<pre class="sh"><code>python3 check_wallet.py
+python3 check_wallet.py</code></pre>
+<p>खाली डेटाबेस पर सेहत जाँच का जवाब 200, पहले ट्रांसफ़र का 201, वही अनुरोध दोहराने पर 200 और उसी कुंजी से अलग राशि भेजने पर 409 मिलेगा। दूसरी बार पहली POST का भी 200 आएगा। दोनों बार मिलाकर आशा के खाते से सिर्फ़ 1 पैसा कटेगा। 422 मिले तो अभ्यास की बची राशि देखें। 503 पर डेटाबेस की अनुमति और एक साथ कई कामों की होड़ जाँचें।</p>
+<pre class="sh"><code>docker compose logs --tail=25 wallet
+docker compose down</code></pre>
+<p>सिर्फ़ अभ्यास वाले वॉल्यूम का डेटा जानबूझकर मिटाना हो तभी इस फ़ोल्डर में <code>docker compose down -v</code> चलाएँ। सीधे Python से बनी डेटाबेस फ़ाइल अलग रहती है।</p>
+<h2 id="2-एक-समान-दर-पर-लोड-जाँचें">2. एक समान दर पर लोड जाँचें</h2>
+<p>वॉलेट चालू रखें और अपने कंप्यूटर पर लगे k6 से परीक्षण करें।</p>
+<pre class="sh"><code>k6 run wallet.k6.js
+k6 run -e MODE=replay wallet.k6.js</code></pre>
+<p>पहली जाँच सेहत पढ़ती है। दूसरी में एक अलग तय कुंजी से 1 पैसे का ट्रांसफ़र दर्ज करके उसका सहेजा नतीजा बार-बार माँगते हैं। यह दोहराए हुए अनुरोधों की जाँच है। नए ट्रांसफ़र की क्षमता अलग से मापनी होगी। 30 सेकंड तक प्रति सेकंड 10 चक्र की दर पर हर परीक्षण में करीब 300 चक्र अपेक्षित हैं। p95 समय 300 ms से कम, HTTP विफलता 1% से कम और सफल जाँच 99% से अधिक चाहिए। कुछ चक्र पूरे होने चाहिए और कोई तय चक्र छूटना नहीं चाहिए। चक्र छूटें तो SQLite को कारण मानने से पहले लोड बनाने वाली मशीन और खाली VU जाँचें। असली माप, मशीन की क्षमता और जाँच का प्रकार लिखें।</p>
+<h2 id="3-अस्थायी-kubernetes-क्लस्टर-चलाएँ">3. अस्थायी Kubernetes क्लस्टर चलाएँ</h2>
+<p>निजी कंप्यूटर पर Docker, kind और kubectl चाहिए। पहले वाला वॉलेट रोकें। नीचे दिया नाम पहले से किसी क्लस्टर का हो तो आगे न बढ़ें। kind नया क्लस्टर बनाते समय kubectl का मौजूदा संदर्भ बदल सकता है। पहले पुराना संदर्भ नोट कर लें। नीचे हर kubectl कमांड में स्थानीय क्लस्टर साफ़ चुना गया है।</p>
+<pre class="sh"><code>docker compose build wallet
+kind create cluster --name sd-wallet-demo
+kind load docker-image wallet-training:1.0.0 --name sd-wallet-demo
+kubectl --context kind-sd-wallet-demo create namespace sd-wallet-training
+kubectl --context kind-sd-wallet-demo apply -f k8s/wallet.yaml
+kubectl --context kind-sd-wallet-demo -n sd-wallet-training rollout status deployment/wallet --timeout=120s
+kubectl --context kind-sd-wallet-demo -n sd-wallet-training port-forward --address 127.0.0.1 service/wallet 18080:80</code></pre>
+<p>दूसरी टर्मिनल से <code>python3 check_wallet.py</code> चलाएँ। Startup और readiness जाँच HTTP /health पर जाती हैं जो SQLite पढ़ता है। Liveness जाँच TCP कनेक्शन स्वीकार होना देखती है। इससे ऐप के अंदर की हर रुकावट पहचानना संभव नहीं है। ClusterIP बाहर नहीं खुलता। यहाँ एक ही प्रति, Recreate और emptyDir हैं। पूरा Pod बदलने पर पुराने रिकॉर्ड मिटेंगे। उसी Pod के अंदर कंटेनर फिर चले तो वही फ़ोल्डर मिल सकता है। इस डेटाबेस को कई Pod पर एक साथ न चलाएँ।</p>
+<p>तैनाती अटके तो Pod की घटनाएँ और लॉग देखें। ErrImageNeverPull पर स्थानीय इमेज का नाम जाँचें और देखें कि वह सही क्लस्टर में लोड हुई है। Ctrl+C से पोर्ट फ़ॉरवर्डिंग रोकें। आख़िरी कमांड से केवल अपना नया बनाया अभ्यास क्लस्टर ही हटाएँ।</p>
+<pre class="sh"><code>kubectl --context kind-sd-wallet-demo -n sd-wallet-training describe pods
+kubectl --context kind-sd-wallet-demo -n sd-wallet-training logs deployment/wallet
+kind delete cluster --name sd-wallet-demo</code></pre>
+<h2 id="4-चार-वैकल्पिक-सेवा-अभ्यास">4. चार वैकल्पिक सेवा अभ्यास</h2>
+<p>एक बार में एक सेवा शुरू करें। हर Python जाँच अलग पहचान बनाकर मिले नतीजे दिखाती है। हर समूह की आख़िरी down कमांड उस अभ्यास के कंटेनर और वॉल्यूम समेत अभ्यास डेटा हटाती है। जाँच विफल हो तो हटाने से पहले लॉग देखें। पहली बार इमेज आने में अतिरिक्त समय और डिस्क की जगह लगेगी।</p>
+<h3 id="redis--कैश-से-पुरानी-जानकारी-हटाना">Redis • कैश से पुरानी जानकारी हटाना</h3>
+<p>कंटेनर के लिए 128 MiB और उसमें कैश की सेटिंग 64 MB है। स्थानीय पोर्ट 16379 है।</p>
+<pre class="sh"><code>docker compose -f labs/redis.yaml up -d --wait --wait-timeout 60
+python3 labs/check.py redis
+docker compose -f labs/redis.yaml down -v</code></pre>
+<p>पहले कुंजी नहीं मिलेगी। फिर SET से मान 125 को 60 सेकंड के लिए रखें। अगली बार वह मिलेगा। उसी कुंजी पर शर्त के साथ 150 लिखना अस्वीकार होगा। हटाने के बाद फिर कुछ नहीं मिलेगा। TTL बचा समय बताता है। मूल रिकॉर्ड बदला या नहीं, यह अलग से जाँचना होता है। कमांड विफल हो तो कंटेनर की स्थिति और स्थानीय पोर्ट खाली था या नहीं, देखें।</p>
+<h3 id="kafka--एक-हिस्सा-और-दो-स्वतंत्र-समूह">Kafka • एक हिस्सा और दो स्वतंत्र समूह</h3>
+<p>कंटेनर के लिए 1.5 GiB रखें। होस्ट पर पोर्ट 19092 है। Compose में दिए औज़ार kafka नाम पर 9092 इस्तेमाल करते हैं। एक ही KRaft ब्रोकर और replication factor 1 से फ़ेलओवर नहीं दिखाया जा सकता।</p>
+<pre class="sh"><code>docker compose -f labs/kafka.yaml up -d --wait --wait-timeout 180
+python3 labs/check.py kafka
+docker compose -f labs/kafka.yaml down -v</code></pre>
+<p>जाँच नया टॉपिक बनाएगी। P7 कुंजी के लिए पहले stock=10 और फिर stock=8 भेजेगी। बिल और जाँच के समूह शुरुआत से अपने-अपने रिकॉर्ड पढ़ेंगे। दोनों में वही जोड़ी उसी क्रम में आनी चाहिए। शुरुआत में समय सीमा पार हो तो मेमोरी और JVM शुरू होने की देरी देखें। Compose के बाहर से जोड़ते समय ब्रोकर का घोषित पता जाँचें।</p>
+<h3 id="elasticsearch--शब्द-खोज-और-सटीक-फ़िल्टर">Elasticsearch • शब्द खोज और सटीक फ़िल्टर</h3>
+<p>कंटेनर के लिए 1.5 GiB रखें जिसमें 512 MiB का हीप है। स्थानीय अभ्यास में पोर्ट 19200 पर HTTP के लिए लॉगिन और TLS बंद हैं।</p>
+<pre class="sh"><code>docker compose -f labs/elasticsearch.yaml up -d --wait --wait-timeout 210
+python3 labs/check.py elasticsearch
+docker compose -f labs/elasticsearch.yaml down -v</code></pre>
+<p>नए इंडेक्स में 3 दस्तावेज़ जुड़ेंगे। kafka की शब्द खोज में A और B मिलेंगे। lang वाले keyword को hi तक सीमित करने पर केवल A बचेगा। रिकॉर्ड तुरंत दिखाने के लिए एक बार refresh कराया है। बार-बार हाथ से refresh करने से लिखने का खर्च बढ़ता है। सेवा शुरू न हो तो मेमोरी और लॉग में बताई वर्चुअल मेमोरी मैप की ज़रूरत देखें। होस्ट की सेटिंग बदलने से पहले अपने वातावरण के निर्देश पढ़ें।</p>
+<h3 id="rabbitmq--संदेश-का-रास्ता-चुनना">RabbitMQ • संदेश का रास्ता चुनना</h3>
+<p>कंटेनर के लिए 768 MiB रखें। प्रबंधन API का स्थानीय पोर्ट 15683 और AMQP का 15684 है। Compose फ़ाइल में दिए लॉगिन विवरण सिर्फ़ अभ्यास के सार्वजनिक मान हैं।</p>
+<pre class="sh"><code>docker compose -f labs/rabbitmq.yaml up -d --wait --wait-timeout 150
+python3 labs/check.py rabbitmq
+docker compose -f labs/rabbitmq.yaml down -v</code></pre>
+<p>invoice.paid दोनों कतारों तक जाएगा और invoice.void किसी से मेल नहीं खाएगा। दोनों कतारों में invoice-7 एक बार मिलेगा। प्रबंधन API के इस प्रयोग में संदेश का रास्ता जाँचते हैं। AMQP पर भेजने की पुष्टि और क्रैश के बाद बहाली के लिए अलग क्लाइंट अभ्यास चाहिए। HTTP 401 पर लॉगिन विवरण और पहले से बचा वॉल्यूम जाँचें।</p>
+<p>लॉग देखने के लिए अपनी सेवा की फ़ाइल का नाम लगाएँ।</p>
+<pre class="sh"><code>docker compose -f labs/kafka.yaml logs --tail=60</code></pre>
+<h2 id="5-ci-का-उदाहरण-पढ़ें">5. CI का उदाहरण पढ़ें</h2>
+<p><code>.github/workflows/ci.yml</code> एक वैकल्पिक नमूना है। अपनी रिपॉज़िटरी में चलाना हो तो उसकी मूल जगह के .github/workflows फ़ोल्डर में इस फ़ाइल की प्रति रखें। <strong>ops</strong> और <strong>projects</strong> दोनों मूल जगह पर रहें। यह वर्कफ़्लो अलग परीक्षण चलाता है, Compose जाँचता है, इमेज बनाता है, स्थानीय API पर अनुरोध आज़माता है और अस्थायी व्यवस्था हटा देता है। रिपॉज़िटरी के लिए सिर्फ़ पढ़ने की अनुमति है। किसी सर्वर पर तैनाती नहीं होती। होस्ट किए गए रनर खाते की उपलब्ध सीमा खर्च कर सकते हैं। ये जाँच अपने कंप्यूटर पर भी कर सकते हैं।</p>
+<h2 id="अभ्यास-की-जाँच">अभ्यास की जाँच</h2>
+<p>वॉलेट, Redis, Kafka और RabbitMQ के स्थानीय Docker Compose अभ्यास सफल रहे। स्थानीय वॉलेट पर k6 के दोनों अभ्यास सफल रहे। नतीजे कंप्यूटर पर निर्भर हैं। स्थानीय Elasticsearch 8.19.0 सर्वर पर खोज की जाँच सफल रही। उपलब्ध डिस्क पर उसकी कंटेनर इमेज खुल नहीं पाई। Kubernetes और होस्ट किए CI के उदाहरणों का केवल प्रारूप जाँचा गया है। इन्हें अभ्यास के अलग वातावरण में चलाएँ।</p>
+<p class="space"><a class="btn" href="../Start.html">← अध्ययन कक्ष</a></p></article></main></body></html>

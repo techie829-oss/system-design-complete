@@ -1,0 +1,7 @@
+{
+  "title": "दोबारा प्रयास पर सुरक्षित वॉलेट API",
+  "lesson": 8,
+  "demo": "python3 app.py --demo",
+  "test": "python3 app.py --test",
+  "runtime": "Python 3.10+"
+}

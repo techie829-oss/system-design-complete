@@ -1,0 +1,7 @@
+{
+  "title": "Circuit breaker and bulkheads",
+  "lesson": 18,
+  "demo": "java Main.java --demo",
+  "test": "java Main.java --test",
+  "runtime": "Java 17+"
+}

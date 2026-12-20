@@ -1,0 +1,7 @@
+{
+  "title": "Hybrid social feed",
+  "lesson": 28,
+  "demo": "node app.js --demo",
+  "test": "node app.js --test",
+  "runtime": "Node.js 18+"
+}

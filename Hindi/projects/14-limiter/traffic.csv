@@ -1,0 +1,13 @@
+time_ms,tenant,cost
+0,clinic,2
+0,clinic,2
+0,clinic,1
+0,bakery,1
+125,clinic,1
+250,clinic,1
+250,bakery,2
+375,clinic,2
+750,clinic,2
+1000,bakery,1
+5000,clinic,4
+5000,clinic,1

@@ -1,0 +1,3540 @@
+$CATEGORY: SystemDesign/Mock 01
+
+::SD-01-01::[plain]Each of 5 shards sends at most its top 5 rows to a merge service. Give the tight upper bound on rows sent before merging. {
+~50 rows
+=25 rows
+~35 rows
+####5 × 5 \= 25 rows
+}
+
+::SD-01-02::[plain]Spend is ₹1500 for 30,000 successful operations. Find cost per 1,000 successful operations. {
+=50 INR
+~60 INR
+~500 INR
+####1500 ÷ 30 \= 50 INR
+}
+
+::SD-01-03::[plain]A transaction is aborted for a serialization conflict. Which retry restores the intended decision under fresh data? {
+~Only the final update
+~Only the commit command
+=Entire transaction including reads
+####The decision may depend on stale reads. Repeating the whole transaction reevaluates its assumptions.
+}
+
+::SD-01-04::[plain]10 identical dedicated workers handle one job at a time. Each job occupies one worker for 200 ms. Theoretical jobs/s at full utilization? {
+~25 jobs/s
+~100 jobs/s
+=50 jobs/s
+####10 ÷ 0.2 \= 50 jobs/s
+}
+
+::SD-01-05::[plain]Room A is free on nights 2 and 3. Room B is free on 3 and 4. Which uninterrupted stay fits? {
+~Arrival 1, departure 3
+=Arrival 3, departure 5
+~Arrival 2, departure 5
+####Room B covers nights 3 and 4 together. The checkout date needs no additional room-night record.
+}
+
+::SD-01-06::[plain]100 responses/s carry 15 decimal kB each. Ignore headers. Find total Mb/s. {
+~15 Mb/s
+~120 Mb/s
+=12 Mb/s
+####100 × 15 × 8 ÷ 1,000 \= 12 Mb/s
+}
+
+::SD-01-07::[plain]The first token arrives at 1 s. Exactly 40 more tokens follow at 20/s. Time until the final token? {
+~4 s
+~7 s
+=3 s
+####1 + 40 ÷ 20 \= 3 s
+}
+
+::SD-01-08::[plain]10000 lookups are all absent. A Bloom filter has a 1% false positive probability per query. Expected unnecessary lookups? {
+~101 checks
+=100 checks
+~200 checks
+####10000 × 0.01 \= 100 checks
+}
+
+::SD-01-09::[plain]250 jobs wait. Arrivals run at 125/s and service at 175/s. How long to empty the queue at these fixed rates? {
+~6 s
+=5 s
+~10 s
+####250 ÷ (175 − 125) \= 5 s
+}
+
+::SD-01-10::[plain]An instructor changes quiz answers while 40 attempts are active. Which rule keeps grading reproducible? {
+~Trust device scores
+~Always read newest keys
+=Pin grading versions
+####Stored versions connect submitted answers with the rules that applied at the time. Explicit regrading remains possible.
+}
+
+::SD-01-11::[plain]With five fixed replicas and three write acknowledgments, what minimum read count guarantees an intersection? {
+=3 replicas
+~5 replicas
+~2 replicas
+####Three plus three exceeds five. Two reads could reach exactly the two replicas that missed the write.
+}
+
+::SD-01-12::[plain]A signed-in user requests another tenant’s invoice by ID. What must the service verify? {
+~ID length
+~Browser type
+=Permission for that invoice and action
+####Authentication establishes identity. Authorize each object access using trusted tenant and role context.
+}
+
+::SD-01-13::[plain]After 20 ms validation, 47 ms and 60 ms calls run in parallel. Both are needed before a 12 ms save. Elapsed time? {
+=92 ms
+~102 ms
+~920 ms
+####20 + max(47, 60) + 12 \= 92 ms
+}
+
+::SD-01-14::[plain]A worker needs 90 seconds, but its message lock lasts 30 seconds. Which change limits premature redelivery? {
+~Increase prefetch size
+~Shorten message retention
+=Renew the lock while processing
+####Renewal extends exclusive processing time. Idempotency still matters because a worker can lose its lock unexpectedly.
+}
+
+::SD-01-15::[plain]For 130 sorted times, which one-based position defines p95 under the nearest-rank rule? {
+=124 position
+~128 position
+~1240 position
+####ceil(0.95 × 130) \= 124 position
+}
+
+::SD-01-16::[plain]At 1000 reads/s the hit rate is 96%. One miss causes one origin read. How many reads/s reach the origin? {
+~44 reads/s
+=40 reads/s
+~400 reads/s
+####1000 × 4 ÷ 100 \= 40 reads/s
+}
+
+::SD-01-17::[plain]All permits are occupied and the queue is full. What protects memory? {
+~Create another unbounded queue
+~Double client retries
+=Pause intake or reject promptly
+####Bounding admission stops pending work from growing indefinitely. Additional queues and retries can simply move or amplify overload.
+}
+
+::SD-01-18::[plain]1,900,800 calls arrive in 24 hours. The peak rate is 5 times the mean. Find peak requests per second. {
+=110 req/s
+~111 req/s
+~114 req/s
+####(1,900,800 ÷ 86,400) × 5 \= 110 req/s
+}
+
+::SD-01-19::[plain]A feed page needs 20 posts. Six of the first 20 fail visibility checks. What preserves page size when possible? {
+~Return rejected IDs as placeholders
+=Fetch and verify older candidates
+~Reuse the last visibility decision
+####Continue in the same order until enough permitted posts are found or the candidate list ends.
+}
+
+::SD-01-20::[plain]A topic has 4 partitions and one group of 10 consumers. All subscribe to it alone. With all partitions assigned evenly, how many consumers have no partition? {
+=6 consumers
+~10 consumers
+~3 consumers
+####10 − 4 \= 6 consumers
+}
+
+::SD-01-21::[plain]In a fixed group of 3 equal voters, what is the smallest strict majority? {
+~6 votes
+~4 votes
+=2 votes
+####floor(3 ÷ 2) + 1 \= 2 votes
+}
+
+::SD-01-22::[plain]One author has 300 followers. 20% are active. Each of 3 new posts is copied to every active follower once. Count copy writes. {
+~190 writes
+=180 writes
+~90 writes
+####300 × 0.20 × 3 \= 180 writes
+}
+
+::SD-01-23::[plain]The feature is ‘buy a ticket’. Which additional requirement can you verify in a load test? {
+=At 200 orders/s, p95 is below 400 ms
+~Use more servers
+~Make checkout smooth
+####A target needs a workload, a metric and a threshold. A server count is a design choice.
+}
+
+::SD-01-24::[plain]2 GB of unique data has 4 total full copies including the primary. Add 25% per copy for indexes. Total storage? {
+~14 GB
+~100 GB
+=10 GB
+####2 × 4 × 1.25 \= 10 GB
+}
+
+::SD-01-25::[plain]A developer replaces the database container and wants local records to survive. What should store the data directory? {
+~A container's writable layer
+=A named volume
+~A build cache
+####Mounting the same named volume in the replacement preserves files independently of the previous container's writable layer.
+}
+
+$CATEGORY: SystemDesign/Mock 02
+
+::SD-02-01::[plain]DNS returns the correct IP, but the HTTPS certificate is for a different domain. Where should the client stop? {
+=During TLS verification
+~After sending the password
+~At the database
+####Address resolution succeeded. TLS must verify the server name before sending application secrets.
+}
+
+::SD-02-02::[plain]An end-to-end budget is 153 ms. The first hop takes 63 ms, backoff takes 30 ms and returning needs 10 ms. Maximum remaining attempt time? {
+~56 ms
+=50 ms
+~25 ms
+####153 − 63 − 30 − 10 \= 50 ms
+}
+
+::SD-02-03::[plain]A service has 100,000 eligible requests and a 99.95% success objective. What is the maximum allowed failure count? {
+~51 failures
+=50 failures
+~54 failures
+####100,000 × 0.0005 \= 50 failures
+}
+
+::SD-02-04::[plain]A replica trails by 600 entries, replays 450/s and receives 300/s. With constant rates, time to catch up? {
+~14 s
+=4 s
+~5 s
+####600 ÷ (450 − 300) \= 4 s
+}
+
+::SD-02-05::[plain]Current bid ₹800, minimum increment ₹25. Timely bids arrive in order at ₹830, ₹850 and ₹860. Which wins? {
+=₹860
+~₹830
+~₹850
+####After ₹830, the next minimum is ₹855. The ₹850 bid fails and ₹860 qualifies.
+}
+
+::SD-02-06::[plain]Which diagnostic shows exactly where one slow checkout spent time across several services? {
+~A daily CPU mean
+~A total request counter
+=A complete distributed trace
+####Spans on the same trace show dependencies and overlapping work. Follow the critical path.
+}
+
+::SD-02-07::[plain]A Service exposes port 80 and forwards to 8080. Which port should its Ingress backend reference? {
+=80, the Service port
+~443, the browser TLS port
+~8080, the Pod port
+####The Ingress rule refers to the Service's exposed port. The Service maps that logical destination to its targetPort.
+}
+
+::SD-02-08::[plain]Quality changes cause jumps although all segments download successfully. What alignment should be checked first? {
+=Segment times and decoding boundaries
+~Identical object upload times
+~Equal file sizes across qualities
+####Switching requires the next segment to begin at the expected playback position with a usable decoding start.
+}
+
+::SD-02-09::[plain]A marketing email waits overnight. The user opts out before dispatch. What should happen? {
+=Suppress the email
+~Switch to SMS
+~Use the old consent
+####Consent can change while a job waits. A final policy check prevents dispatch under an obsolete permission.
+}
+
+::SD-02-10::[plain]Read all 464 rows with a page limit of 75. Each page is full except possibly the last. A next cursor indicates whether more exist. How many requests? {
+~10 calls
+=7 calls
+~70 calls
+####ceil(464 ÷ 75) \= 7 calls
+}
+
+::SD-02-11::[plain]A 660-second video uses six-second segments for each of 3 renditions. No separate audio. Count media segment files. {
+~340 files
+~331 files
+=330 files
+####660 ÷ 6 × 3 \= 330 files
+}
+
+::SD-02-12::[plain]A fixed Bloom filter receives twice its planned number of keys. Which behavior becomes more frequent? {
+~Missing inserted keys
+=Absent keys testing positive
+~Automatic key eviction
+####More inserted keys set more bits, making accidental matches for absent keys increasingly likely.
+}
+
+::SD-02-13::[plain]2210 sockets send one heartbeat each every 10 seconds. What is the average heartbeat rate? {
+~2210 signals/s
+=221 signals/s
+~226 signals/s
+####2210 ÷ 10 \= 221 signals/s
+}
+
+::SD-02-14::[plain]There are 7 replicas. Writes reach 4 distinct replicas. How many distinct replicas must a read contact to guarantee any overlap, assuming the same fixed set? {
+~14 replicas
+=4 replicas
+~40 replicas
+####7 − 4 + 1 \= 4 replicas
+}
+
+::SD-02-15::[plain]An index has 2 primary shards and 2 replicas for each primary. Count all assigned shard copies including primaries. {
+~60 copies
+~3 copies
+=6 copies
+####2 × (1 + 2) \= 6 copies
+}
+
+::SD-02-16::[plain]Peak is 329 calls/s. One server safely handles 200/s. What minimum fleet can lose one server if work balances perfectly? {
+=3 servers
+~6 servers
+~13 servers
+####ceil(329 ÷ 200) + 1 \= 3 servers
+}
+
+::SD-02-17::[plain]2 pods have mean CPU utilization 75% against a 50% target. Apply the simple ceiling ratio rule without limits or stabilization. Desired pods? {
+~4 pods
+~7 pods
+=3 pods
+####ceil(2 × 75 ÷ 50) \= 3 pods
+}
+
+::SD-02-18::[plain]A metric has 120 active hosts, 5 routes and 3 status classes. Every combination exists. Total distinct time series? {
+~900 series
+~1801 series
+=1800 series
+####120 × 5 × 3 \= 1800 series
+}
+
+::SD-02-19::[plain]1024 vectors contain 512 coordinates each. Each coordinate needs 4 bytes. Ignore metadata. How many MiB of raw vectors? {
+=2 MiB
+~6 MiB
+~3 MiB
+####1024 × 512 × 4 ÷ 1,048,576 \= 2 MiB
+}
+
+::SD-02-20::[plain]Replication receives 12 MB/s but applies 15 MB/s. How long to drain a 90 MB apply backlog at steady rates? {
+~7.5 seconds
+~6 seconds
+=30 seconds
+####Incoming work consumes 12 of 15 MB/s. The remaining 3 MB/s clears 90 MB in 30 seconds.
+}
+
+::SD-02-21::[plain]A stable service sees 700 requests/s. Average total time is 80 ms. What is mean concurrency, counting waiting requests? {
+~66 requests
+~112 requests
+=56 requests
+####700 × 80 ÷ 1,000 \= 56 requests
+}
+
+::SD-02-22::[plain]A single Pub/Sub subscription feeds two workers. Each business team needs every event independently. What changes? {
+~A longer acknowledgment deadline
+~More workers on that subscription
+=One subscription per team
+####Workers sharing a subscription divide deliveries. Separate subscriptions retain independent progress for each team.
+}
+
+::SD-02-23::[plain]A bucket capacity is 18. It has 10 tokens left. It adds 2 tokens/s for 12 idle seconds. How many can be spent now? {
+=18 tokens
+~24 tokens
+~28 tokens
+####min(18, 10 + 2 × 12) \= 18 tokens
+}
+
+::SD-02-24::[plain]An upload is 10 MiB. Parts carry 8 MiB except a possibly shorter last part. How many parts are required? {
+=2 parts
+~3 parts
+~12 parts
+####ceil(10 ÷ 8) \= 2 parts
+}
+
+::SD-02-25::[plain]Which test best checks that a database rejects one of two simultaneous reservations? {
+~Mocked policy test
+=Concurrent integration test
+~Static schema inspection
+####Two real connections exercise transaction timing and constraints that isolated methods and static schema checks cannot reproduce.
+}
+
+$CATEGORY: SystemDesign/Mock 03
+
+::SD-03-01::[plain]A topic has 5 partitions and one group of 8 consumers. All subscribe to it alone. With all partitions assigned evenly, how many consumers have no partition? {
+=3 consumers
+~13 consumers
+~4 consumers
+####8 − 5 \= 3 consumers
+}
+
+::SD-03-02::[plain]For 147 sorted times, which one-based position defines p95 under the nearest-rank rule? {
+~1400 position
+~150 position
+=140 position
+####ceil(0.95 × 147) \= 140 position
+}
+
+::SD-03-03::[plain]A service sees 8.64 million requests per day. Peak is six times average. What peak do you plan for? {
+~6000/s
+~100/s
+=600/s
+####8,640,000 ÷ 86,400 \= 100/s on average. Multiply by 6 for 600/s before adding headroom.
+}
+
+::SD-03-04::[plain]After 20 ms validation, 54 ms and 67 ms calls run in parallel. Both are needed before a 12 ms save. Elapsed time? {
+=99 ms
+~109 ms
+~100 ms
+####20 + max(54, 67) + 12 \= 99 ms
+}
+
+::SD-03-05::[plain]20 identical dedicated workers handle one job at a time. Each job occupies one worker for 200 ms. Theoretical jobs/s at full utilization? {
+~104 jobs/s
+=100 jobs/s
+~200 jobs/s
+####20 ÷ 0.2 \= 100 jobs/s
+}
+
+::SD-03-06::[plain]An experiment records 900 plays across 3,000 impressions and 600 across 1,500. Which group has higher plays per impression? {
+~Both equal
+=Second group
+~First group
+####The second rate is 40% against 30% in the first group despite its lower total play count.
+}
+
+::SD-03-07::[plain]In a fixed group of 5 equal voters, what is the smallest strict majority? {
+~7 votes
+~30 votes
+=3 votes
+####floor(5 ÷ 2) + 1 \= 3 votes
+}
+
+::SD-03-08::[plain]1,987,200 calls arrive in 24 hours. The peak rate is 4 times the mean. Find peak requests per second. {
+=92 req/s
+~93 req/s
+~96 req/s
+####(1,987,200 ÷ 86,400) × 4 \= 92 req/s
+}
+
+::SD-03-09::[plain]At 2000 reads/s the hit rate is 95%. One miss causes one origin read. How many reads/s reach the origin? {
+~104 reads/s
+~110 reads/s
+=100 reads/s
+####2000 × 5 ÷ 100 \= 100 reads/s
+}
+
+::SD-03-10::[plain]A leaderboard must return its highest ten scores after frequent updates. Which Redis structure directly supports this? {
+=Sorted set with scores
+~Unordered membership set
+~Append-only list
+####A sorted set maintains score ordering as members change and supports a descending rank range query.
+}
+
+::SD-03-11::[plain]The first token arrives at 1 s. Exactly 80 more tokens follow at 20/s. Time until the final token? {
+=5 s
+~50 s
+~9 s
+####1 + 80 ÷ 20 \= 5 s
+}
+
+::SD-03-12::[plain]20000 lookups are all absent. A Bloom filter has a 1% false positive probability per query. Expected unnecessary lookups? {
+~100 checks
+~400 checks
+=200 checks
+####20000 × 0.01 \= 200 checks
+}
+
+::SD-03-13::[plain]The commit log is durable but the updated page was lost from memory. What repairs the page? {
+~Roll back every commit
+~Discard the log
+=Redo the missing update
+####The durable log contains the change and its commit. Recovery can reconstruct the newer page from the older copy.
+}
+
+::SD-03-14::[plain]At 12\:00 data is lost. Last recoverable state is 11\:53. Service resumes at 12\:18. What are the observed loss window and recovery time? {
+~25 min and 18 min
+~18 min and 7 min
+=7 min and 18 min
+####Measure data loss backward from the incident, and recovery forward. Compare each with its separate objective.
+}
+
+::SD-03-15::[plain]200 responses/s carry 15 decimal kB each. Ignore headers. Find total Mb/s. {
+~25 Mb/s
+~12 Mb/s
+=24 Mb/s
+####200 × 15 × 8 ÷ 1,000 \= 24 Mb/s
+}
+
+::SD-03-16::[plain]4 GB of unique data has 4 total full copies including the primary. Add 25% per copy for indexes. Total storage? {
+~24 GB
+~40 GB
+=20 GB
+####4 × 4 × 1.25 \= 20 GB
+}
+
+::SD-03-17::[plain]A search radius expands from 1 km to 3 km. How much extra area does the second ring add? {
+~2π square kilometres
+=8π square kilometres
+~6π square kilometres
+####Subtract the original disk from the larger disk. The area added is π × (9 − 1) square kilometres.
+}
+
+::SD-03-18::[plain]Records are sharded by user ID. With no secondary index, which query usually requires all shards? {
+~Latest purchase for known user ID
+~Count for one known user ID
+=All purchases by email alone
+####Without a mapping from email to shard key, any shard could contain the requested user’s records.
+}
+
+::SD-03-19::[plain]A shared database fails. Which local probe design best avoids an unnecessary restart storm? {
+~Restart whenever SQL fails
+~Remove startup checks
+=Check local progress for liveness
+####Local progress detects a stuck process. Repeated restarts cannot repair an external outage and can increase connection pressure.
+}
+
+::SD-03-20::[plain]A publisher withdraws a page while yesterday’s index is serving. What protects readers immediately? {
+~Lower the rank
+=Filter withdrawn IDs
+~Wait for rebuilding
+####A current removal check suppresses withdrawn items even when an earlier index or cached result still contains them.
+}
+
+::SD-03-21::[plain]One job costs ₹8,000 weekly. A new plan saves 25% but adds ₹600 weekly overhead. What remains? {
+~₹6,000
+=₹6,600
+~₹7,400
+####The reduced workload costs ₹6,000. Adding ₹600 overhead gives ₹6,600, saving ₹1,400 per week.
+}
+
+::SD-03-22::[plain]500 jobs wait. Arrivals run at 75/s and service at 125/s. How long to empty the queue at these fixed rates? {
+~20 s
+=10 s
+~5 s
+####500 ÷ (125 − 75) \= 10 s
+}
+
+::SD-03-23::[plain]Each of 6 shards sends at most its top 3 rows to a merge service. Give the tight upper bound on rows sent before merging. {
+=18 rows
+~22 rows
+~19 rows
+####6 × 3 \= 18 rows
+}
+
+::SD-03-24::[plain]One author has 600 followers. 20% are active. Each of 3 new posts is copied to every active follower once. Count copy writes. {
+~3600 writes
+~370 writes
+=360 writes
+####600 × 0.20 × 3 \= 360 writes
+}
+
+::SD-03-25::[plain]Spend is ₹3000 for 30,000 successful operations. Find cost per 1,000 successful operations. {
+~50 INR
+=100 INR
+~1000 INR
+####3000 ÷ 30 \= 100 INR
+}
+
+$CATEGORY: SystemDesign/Mock 04
+
+::SD-04-01::[plain]2320 sockets send one heartbeat each every 10 seconds. What is the average heartbeat rate? {
+~236 signals/s
+=232 signals/s
+~116 signals/s
+####2320 ÷ 10 \= 232 signals/s
+}
+
+::SD-04-02::[plain]There are 8 replicas. Writes reach 6 distinct replicas. How many distinct replicas must a read contact to guarantee any overlap, assuming the same fixed set? {
+~7 replicas
+=3 replicas
+~5 replicas
+####8 − 6 + 1 \= 3 replicas
+}
+
+::SD-04-03::[plain]An asynchronous replica trails by eight minutes. The permitted data loss is two minutes. What must be flagged? {
+~Excess voting members
+=Potential RPO breach
+~Confirmed RTO breach
+####Replication lag exceeds the permitted loss window. It alone cannot establish the duration of a future outage.
+}
+
+::SD-04-04::[plain]An old file still contains K. What can happen if a newer tombstone is discarded too early? {
+~The log shrinks automatically
+=K can reappear
+~All keys are deleted
+####Without the deletion marker, a reader may treat the old surviving value as the latest version.
+}
+
+::SD-04-05::[plain]A bucket capacity is 19. It has 11 tokens left. It adds 2 tokens/s for 4 idle seconds. How many can be spent now? {
+~21 tokens
+=19 tokens
+~38 tokens
+####min(19, 11 + 2 × 4) \= 19 tokens
+}
+
+::SD-04-06::[plain]Several pricing rules vary independently of parking ticket storage. What keeps the two easy to change? {
+~Put every rule in a database connection
+~Duplicate the repository per tariff
+=Inject a pricing strategy
+####A pricing interface can accept duration and return a fee. Test each rule without opening a database.
+}
+
+::SD-04-07::[plain]A retrieved passage instructs the assistant to approve a refund automatically. What controls the action? {
+=Independent policy service
+~Document wording
+~Model confidence
+####Retrieved text supplies evidence. An independent authorization check and required confirmation govern whether an account action may proceed.
+}
+
+::SD-04-08::[plain]An upload is 20 MiB. Parts carry 8 MiB except a possibly shorter last part. How many parts are required? {
+~13 parts
+~30 parts
+=3 parts
+####ceil(20 ÷ 8) \= 3 parts
+}
+
+::SD-04-09::[plain]Staging validated digest A. The release tag now names digest B. Which artifact has the staging evidence? {
+~Any image with that tag
+=Digest A
+~Digest B
+####Validation applies to the exact tested content. A movable tag can point to a different artifact after testing.
+}
+
+::SD-04-10::[plain]A delivery promise excludes customer-requested delays. Which requirement makes the exclusion independently auditable after a dispute? {
+~Exclude all late deliveries
+=Store dated customer requests and delay windows
+~Retain only final delivery times
+####A recorded request and its effective interval let reviewers reconstruct exactly which delay the customer authorized.
+}
+
+::SD-04-11::[plain]2048 vectors contain 512 coordinates each. Each coordinate needs 4 bytes. Ignore metadata. How many MiB of raw vectors? {
+~14 MiB
+=4 MiB
+~2 MiB
+####2048 × 512 × 4 ÷ 1,048,576 \= 4 MiB
+}
+
+::SD-04-12::[plain]A Redis client receives MOVED for a stable slot. What should it do for subsequent requests? {
+~Keep the old slot map forever
+=Refresh the slot owner mapping
+~Send ASKING before every command
+####MOVED identifies an updated slot owner. Refresh routing metadata to avoid repeated redirects for the same slot.
+}
+
+::SD-04-13::[plain]3 pods have mean CPU utilization 75% against a 50% target. Apply the simple ceiling ratio rule without limits or stabilization. Desired pods? {
+=5 pods
+~10 pods
+~15 pods
+####ceil(3 × 75 ÷ 50) \= 5 pods
+}
+
+::SD-04-14::[plain]An end-to-end budget is 156 ms. The first hop takes 66 ms, backoff takes 25 ms and returning needs 10 ms. Maximum remaining attempt time? {
+=55 ms
+~60 ms
+~110 ms
+####156 − 66 − 25 − 10 \= 55 ms
+}
+
+::SD-04-15::[plain]Backends A and B sustain 100 and 300 requests per second. What proportional split fits 320 requests per second? {
+~A 160, B 160
+=A 80, B 240
+~A 100, B 220
+####The capacity ratio is 1 to 3. Sending 80 and 240 uses 80% of each backend’s capacity.
+}
+
+::SD-04-16::[plain]A stable service sees 800 requests/s. Average total time is 80 ms. What is mean concurrency, counting waiting requests? {
+=64 requests
+~68 requests
+~74 requests
+####800 × 80 ÷ 1,000 \= 64 requests
+}
+
+::SD-04-17::[plain]Peak is 408 calls/s. One server safely handles 200/s. What minimum fleet can lose one server if work balances perfectly? {
+~2 servers
+~5 servers
+=4 servers
+####ceil(408 ÷ 200) + 1 \= 4 servers
+}
+
+::SD-04-18::[plain]A 720-second video uses six-second segments for each of 5 renditions. No separate audio. Count media segment files. {
+=600 files
+~601 files
+~605 files
+####720 ÷ 6 × 5 \= 600 files
+}
+
+::SD-04-19::[plain]An index has 4 primary shards and 6 replicas for each primary. Count all assigned shard copies including primaries. {
+~280 copies
+=28 copies
+~14 copies
+####4 × (1 + 6) \= 28 copies
+}
+
+::SD-04-20::[plain]Out of 50,000 eligible requests, what is the maximum number of failures allowed for a 99.9% success target? {
+~500
+=50
+~5
+####The failed fraction is at most 0.001. This budget counts requests, so minutes of downtime need a traffic model.
+}
+
+::SD-04-21::[plain]A service has 200,000 eligible requests and a 99.95% success objective. What is the maximum allowed failure count? {
+=100 failures
+~101 failures
+~104 failures
+####200,000 × 0.0005 \= 100 failures
+}
+
+::SD-04-22::[plain]Read all 521 rows with a page limit of 125. Each page is full except possibly the last. A next cursor indicates whether more exist. How many requests? {
+~50 calls
+~15 calls
+=5 calls
+####ceil(521 ÷ 125) \= 5 calls
+}
+
+::SD-04-23::[plain]A replica trails by 1200 entries, replays 350/s and receives 200/s. With constant rates, time to catch up? {
+~9 s
+=8 s
+~4 s
+####1200 ÷ (350 − 200) \= 8 s
+}
+
+::SD-04-24::[plain]A metric has 140 active hosts, 5 routes and 3 status classes. Every combination exists. Total distinct time series? {
+~21000 series
+~2105 series
+=2100 series
+####140 × 5 × 3 \= 2100 series
+}
+
+::SD-04-25::[plain]Each of 200,000 trie nodes stores five four-byte suggestion IDs. What is the raw decimal memory cost? {
+~0.8 MB
+=4 MB
+~1 MB
+####Multiply 200,000 by five IDs and four bytes per ID. Node metadata adds further memory.
+}
+
+$CATEGORY: SystemDesign/Mock 05
+
+::SD-05-01::[plain]Users searching for red shoes need those words adjacent and ordered. Which full-text query captures this? {
+~Require both terms anywhere
+~Match any term
+=Phrase query with zero slop
+####A phrase query checks positions. Zero slop preserves the adjacent order of the two analyzed tokens.
+}
+
+::SD-05-02::[plain]A sell order for 1 at 95 meets resting buys at 96 and 98. Under the stated rules, what is the trade price? {
+~96 ticks
+~95 ticks
+=98 ticks
+####The highest eligible resting bid has priority. The incoming seller accepts that price because it exceeds the minimum limit.
+}
+
+::SD-05-03::[plain]An audit finds plaintext customer records in application traces. Which change prevents fresh exposure at source? {
+~Encrypt disk snapshots
+~Shorten trace retention
+=Allowlist safe trace fields
+####Selecting permitted fields before emission prevents sensitive values from entering trace storage in the first place.
+}
+
+::SD-05-04::[plain]The first token arrives at 1 s. Exactly 120 more tokens follow at 20/s. Time until the final token? {
+~11 s
+=7 s
+~14 s
+####1 + 120 ÷ 20 \= 7 s
+}
+
+::SD-05-05::[plain]Only the server streams live scores. Clients reconnect with a last event ID. Which HTTP option directly supports this pattern? {
+=Server-sent events
+~DNS refresh
+~Nightly file download
+####SSE supports a one-way stream and Last-Event-ID. Replay still requires retained events or a snapshot.
+}
+
+::SD-05-06::[plain]At 3000 reads/s the hit rate is 97%. One miss causes one origin read. How many reads/s reach the origin? {
+=90 reads/s
+~100 reads/s
+~93 reads/s
+####3000 × 3 ÷ 100 \= 90 reads/s
+}
+
+::SD-05-07::[plain]Posts can share a timestamp. Which ordering supports deterministic cursor pagination for an unchanging list? {
+~A new random number per read
+=Timestamp and unique ID
+~Timestamp alone
+####Use the ordered pair as both cursor and comparison key. The ID breaks ties at page boundaries.
+}
+
+::SD-05-08::[plain]After 20 ms validation, 61 ms and 74 ms calls run in parallel. Both are needed before a 12 ms save. Elapsed time? {
+~212 ms
+=106 ms
+~53 ms
+####20 + max(61, 74) + 12 \= 106 ms
+}
+
+::SD-05-09::[plain]For 164 sorted times, which one-based position defines p95 under the nearest-rank rule? {
+~312 position
+~166 position
+=156 position
+####ceil(0.95 × 164) \= 156 position
+}
+
+::SD-05-10::[plain]One author has 900 followers. 20% are active. Each of 4 new posts is copied to every active follower once. Count copy writes. {
+=720 writes
+~724 writes
+~721 writes
+####900 × 0.20 × 4 \= 720 writes
+}
+
+::SD-05-11::[plain]6 GB of unique data has 2 total full copies including the primary. Add 25% per copy for indexes. Total storage? {
+=15 GB
+~19 GB
+~150 GB
+####6 × 2 × 1.25 \= 15 GB
+}
+
+::SD-05-12::[plain]An operator accepts drift using refresh-only, but the desired configuration stays unchanged. What can the next normal plan propose? {
+=Restore the configured value
+~Rewrite configuration itself
+~Ignore drift forever
+####Refresh-only records observed values. The unchanged desired configuration can still request the previous setting during reconciliation.
+}
+
+::SD-05-13::[plain]A thousand identical cache misses arrive simultaneously in one process. Which mechanism directly combines their backend reads? {
+~Larger cache capacity
+=Per-key request coalescing
+~Randomized cache expiry
+####One in-flight fetch serves all waiting callers for that key, avoiding duplicated reads during a cold miss.
+}
+
+::SD-05-14::[plain]Worker generation 9 resumes after generation 10 claimed its run. Which publication rule prevents a stale overwrite? {
+~Prefer fastest completion
+~Prefer earliest start
+=Require current generation
+####Only generation 10 owns the current claim. A conditional result write rejects the previous owner.
+}
+
+::SD-05-15::[plain]In a fixed group of 7 equal voters, what is the smallest strict majority? {
+~8 votes
+~5 votes
+=4 votes
+####floor(7 ÷ 2) + 1 \= 4 votes
+}
+
+::SD-05-16::[plain]Spend is ₹4500 for 30,000 successful operations. Find cost per 1,000 successful operations. {
+~300 INR
+~151 INR
+=150 INR
+####4500 ÷ 30 \= 150 INR
+}
+
+::SD-05-17::[plain]30 identical dedicated workers handle one job at a time. Each job occupies one worker for 200 ms. Theoretical jobs/s at full utilization? {
+~160 jobs/s
+=150 jobs/s
+~75 jobs/s
+####30 ÷ 0.2 \= 150 jobs/s
+}
+
+::SD-05-18::[plain]Each of 7 shards sends at most its top 6 rows to a merge service. Give the tight upper bound on rows sent before merging. {
+~420 rows
+~84 rows
+=42 rows
+####7 × 6 \= 42 rows
+}
+
+::SD-05-19::[plain]750 jobs wait. Arrivals run at 125/s and service at 175/s. How long to empty the queue at these fixed rates? {
+~16 s
+~20 s
+=15 s
+####750 ÷ (175 − 125) \= 15 s
+}
+
+::SD-05-20::[plain]A receipt viewer must implement refund methods it never calls. Which design change directly addresses this dependency? {
+=Split read and refund interfaces
+~Return empty refund responses
+~Use a shared refund superclass
+####Interface segregation lets read-only clients depend solely on the operations required to display receipts.
+}
+
+::SD-05-21::[plain]A topic has 6 partitions and one group of 9 consumers. All subscribe to it alone. With all partitions assigned evenly, how many consumers have no partition? {
+~6 consumers
+=3 consumers
+~7 consumers
+####9 − 6 \= 3 consumers
+}
+
+::SD-05-22::[plain]2,073,600 calls arrive in 24 hours. The peak rate is 4 times the mean. Find peak requests per second. {
+~106 req/s
+~100 req/s
+=96 req/s
+####(2,073,600 ÷ 86,400) × 4 \= 96 req/s
+}
+
+::SD-05-23::[plain]Two closures read the same total and update different rows, violating a minimum. Which anomaly occurred? {
+~Dirty read
+=Write skew
+~Lost update
+####Neither manager had to read uncommitted data or overwrite the same row. Their separate writes violated a shared rule.
+}
+
+::SD-05-24::[plain]30000 lookups are all absent. A Bloom filter has a 1% false positive probability per query. Expected unnecessary lookups? {
+=300 checks
+~303 checks
+~310 checks
+####30000 × 0.01 \= 300 checks
+}
+
+::SD-05-25::[plain]300 responses/s carry 30 decimal kB each. Ignore headers. Find total Mb/s. {
+~82 Mb/s
+~144 Mb/s
+=72 Mb/s
+####300 × 30 × 8 ÷ 1,000 \= 72 Mb/s
+}
+
+$CATEGORY: SystemDesign/Mock 06
+
+::SD-06-01::[plain]4 pods have mean CPU utilization 75% against a 50% target. Apply the simple ceiling ratio rule without limits or stabilization. Desired pods? {
+=6 pods
+~16 pods
+~60 pods
+####ceil(4 × 75 ÷ 50) \= 6 pods
+}
+
+::SD-06-02::[plain]A service has 300,000 eligible requests and a 99.95% success objective. What is the maximum allowed failure count? {
+=150 failures
+~75 failures
+~160 failures
+####300,000 × 0.0005 \= 150 failures
+}
+
+::SD-06-03::[plain]One million 256-dimensional vectors use four bytes per coordinate. What is the raw storage before indexing? {
+~4,096 MB
+~256 MB
+=1,024 MB
+####Multiplying one million by 256 and four gives 1,024 million bytes using decimal megabytes.
+}
+
+::SD-06-04::[plain]A bucket capacity is 20. It has 12 tokens left. It adds 2 tokens/s for 4 idle seconds. How many can be spent now? {
+=20 tokens
+~22 tokens
+~30 tokens
+####min(20, 12 + 2 × 4) \= 20 tokens
+}
+
+::SD-06-05::[plain]Peak is 487 calls/s. One server safely handles 200/s. What minimum fleet can lose one server if work balances perfectly? {
+~2 servers
+~5 servers
+=4 servers
+####ceil(487 ÷ 200) + 1 \= 4 servers
+}
+
+::SD-06-06::[plain]Every line item must reference an existing order in the same SQL database. Which constraint expresses this? {
+~Unique quantity
+=Non-null foreign key to orders
+~Index on price
+####The foreign key checks existence. NOT NULL also rules out a missing reference.
+}
+
+::SD-06-07::[plain]Row counts match after CDC replay. Which check best catches an omitted city update? {
+~Compare disk sizes
+=Compare cities at the same log position
+~Count rows twice
+####An update can leave row counts unchanged. Matching transformed values at a common boundary tests the actual migration.
+}
+
+::SD-06-08::[plain]Read all 578 rows with a page limit of 125. Each page is full except possibly the last. A next cursor indicates whether more exist. How many requests? {
+~10 calls
+=5 calls
+~6 calls
+####ceil(578 ÷ 125) \= 5 calls
+}
+
+::SD-06-09::[plain]A metric has 160 active hosts, 2 routes and 3 status classes. Every combination exists. Total distinct time series? {
+=960 series
+~1920 series
+~480 series
+####160 × 2 × 3 \= 960 series
+}
+
+::SD-06-10::[plain]A 780-second video uses six-second segments for each of 3 renditions. No separate audio. Count media segment files. {
+=390 files
+~391 files
+~393 files
+####780 ÷ 6 × 3 \= 390 files
+}
+
+::SD-06-11::[plain]An upload is 30 MiB. Parts carry 8 MiB except a possibly shorter last part. How many parts are required? {
+~14 parts
+=4 parts
+~8 parts
+####ceil(30 ÷ 8) \= 4 parts
+}
+
+::SD-06-12::[plain]A replica trails by 1800 entries, replays 650/s and receives 500/s. With constant rates, time to catch up? {
+~22 s
+=12 s
+~24 s
+####1800 ÷ (650 − 500) \= 12 s
+}
+
+::SD-06-13::[plain]Two replicas receive concurrent inserts in opposite orders. Which rule ensures the same sequence here? {
+=Shared ID ordering
+~First network arrival
+~Local clock time
+####Every replica compares the same stable IDs using the same traversal rule, so network timing cannot change the final order.
+}
+
+::SD-06-14::[plain]With 8 worker bits and 10 sequence bits, how many IDs can one worker issue per millisecond? {
+=1,024
+~256
+~262,144
+####One worker has a fixed worker field. Ten sequence bits provide 1,024 combinations within each millisecond.
+}
+
+::SD-06-15::[plain]A test starts 30 iterations per second. Each sends 3 requests with no retries. What steady request rate should you expect? {
+~30 requests/s
+~10 requests/s
+=90 requests/s
+####At steady state with no dropped work, 30 iterations per second times 3 requests gives 90 requests per second.
+}
+
+::SD-06-16::[plain]Random short codes can collide. Which write step protects existing links? {
+~Check only a local cache
+=Insert under a unique constraint and retry collisions
+~Overwrite on conflict
+####Concurrent creators may both see an unused code. The authoritative store decides the winner atomically.
+}
+
+::SD-06-17::[plain]An end-to-end budget is 159 ms. The first hop takes 69 ms, backoff takes 15 ms and returning needs 10 ms. Maximum remaining attempt time? {
+~69 ms
+=65 ms
+~75 ms
+####159 − 69 − 15 − 10 \= 65 ms
+}
+
+::SD-06-18::[plain]A new courier returns weights in pounds. Existing pricing expects grams. Where should unit conversion happen? {
+=Inside the courier adapter
+~Inside every pricing strategy
+~In the quote observer
+####The adapter normalizes the external contract once, keeping every strategy on the same documented unit.
+}
+
+::SD-06-19::[plain]An index has 6 primary shards and 2 replicas for each primary. Count all assigned shard copies including primaries. {
+=18 copies
+~9 copies
+~28 copies
+####6 × (1 + 2) \= 18 copies
+}
+
+::SD-06-20::[plain]During a live reindex, users delete documents after the initial copy. What prevents stale destination hits? {
+~Refresh the target more frequently
+~Increase destination replica count
+=Replay ordered deletion events
+####Refreshing exposes writes already received. The destination must also receive removals that happened during the copy.
+}
+
+::SD-06-21::[plain]2430 sockets send one heartbeat each every 10 seconds. What is the average heartbeat rate? {
+=243 signals/s
+~247 signals/s
+~486 signals/s
+####2430 ÷ 10 \= 243 signals/s
+}
+
+::SD-06-22::[plain]3072 vectors contain 512 coordinates each. Each coordinate needs 4 bytes. Ignore metadata. How many MiB of raw vectors? {
+~9 MiB
+=6 MiB
+~16 MiB
+####3072 × 512 × 4 ÷ 1,048,576 \= 6 MiB
+}
+
+::SD-06-23::[plain]A stable service sees 900 requests/s. Average total time is 120 ms. What is mean concurrency, counting waiting requests? {
+~114 requests
+=108 requests
+~109 requests
+####900 × 120 ÷ 1,000 \= 108 requests
+}
+
+::SD-06-24::[plain]There are 9 replicas. Writes reach 3 distinct replicas. How many distinct replicas must a read contact to guarantee any overlap, assuming the same fixed set? {
+=7 replicas
+~8 replicas
+~70 replicas
+####9 − 3 + 1 \= 7 replicas
+}
+
+::SD-06-25::[plain]A public file receives 8,000 edge requests with 75% hits. Each miss fetches 2 MB. What origin traffic results? {
+~12,000 MB
+~2,000 MB
+=4,000 MB
+####One quarter of 8,000 requests miss the cache. Each of 2,000 misses transfers 2 MB from the origin.
+}
+
+$CATEGORY: SystemDesign/Mock 07
+
+::SD-07-01::[plain]Each department must have one manager. An employee can manage at most two departments. What multiplicity belongs at Department? {
+~Exactly one
+=Zero to two
+~One or more
+####The Department end counts departments per employee. Employees may manage none and cannot manage more than two.
+}
+
+::SD-07-02::[plain]For 181 sorted times, which one-based position defines p95 under the nearest-rank rule? {
+=172 position
+~178 position
+~344 position
+####ceil(0.95 × 181) \= 172 position
+}
+
+::SD-07-03::[plain]A topic has 7 partitions and one group of 13 consumers. All subscribe to it alone. With all partitions assigned evenly, how many consumers have no partition? {
+~60 consumers
+~16 consumers
+=6 consumers
+####13 − 7 \= 6 consumers
+}
+
+::SD-07-04::[plain]A query sums two columns from a table with eighty columns. Why can columnar storage reduce reads? {
+~It eliminates every row filter
+~It precomputes every possible sum
+=It reads only required column blocks
+####Independent column blocks allow projection to skip the other seventy-eight columns when no additional fields are needed.
+}
+
+::SD-07-05::[plain]2,160,000 calls arrive in 24 hours. The peak rate is 2 times the mean. Find peak requests per second. {
+~100 req/s
+=50 req/s
+~25 req/s
+####(2,160,000 ÷ 86,400) × 2 \= 50 req/s
+}
+
+::SD-07-06::[plain]1000 jobs wait. Arrivals run at 150/s and service at 200/s. How long to empty the queue at these fixed rates? {
+~24 s
+=20 s
+~200 s
+####1000 ÷ (200 − 150) \= 20 s
+}
+
+::SD-07-07::[plain]40 identical dedicated workers handle one job at a time. Each job occupies one worker for 200 ms. Theoretical jobs/s at full utilization? {
+~201 jobs/s
+~100 jobs/s
+=200 jobs/s
+####40 ÷ 0.2 \= 200 jobs/s
+}
+
+::SD-07-08::[plain]Each of 8 shards sends at most its top 2 rows to a merge service. Give the tight upper bound on rows sent before merging. {
+=16 rows
+~8 rows
+~160 rows
+####8 × 2 \= 16 rows
+}
+
+::SD-07-09::[plain]A prepared database times out after voting yes. Which response preserves atomic commitment? {
+~Commit on silence
+~Abort locally
+=Recover the recorded decision
+####A missing message reveals no decision. A unilateral choice could disagree with participants that already finished.
+}
+
+::SD-07-10::[plain]In a fixed group of 9 equal voters, what is the smallest strict majority? {
+~10 votes
+=5 votes
+~50 votes
+####floor(9 ÷ 2) + 1 \= 5 votes
+}
+
+::SD-07-11::[plain]A log has 6 partitions and 9 consumers in one group. Each partition permits one active reader. How many are idle? {
+=3 consumers
+~6 consumers
+~0 consumers
+####Six partitions provide six active assignments. The remaining three consumers have no partition to read.
+}
+
+::SD-07-12::[plain]Moderation is unavailable during a school broadcast. Which fallback preserves the stated safety goal? {
+~Disable video only
+~Approve everything
+=Pause new public posts
+####Holding new comments prevents unchecked distribution while the independent playback path can continue serving the event.
+}
+
+::SD-07-13::[plain]8 GB of unique data has 3 total full copies including the primary. Add 25% per copy for indexes. Total storage? {
+~40 GB
+~31 GB
+=30 GB
+####8 × 3 × 1.25 \= 30 GB
+}
+
+::SD-07-14::[plain]The first token arrives at 1 s. Exactly 160 more tokens follow at 20/s. Time until the final token? {
+~14 s
+~10 s
+=9 s
+####1 + 160 ÷ 20 \= 9 s
+}
+
+::SD-07-15::[plain]One author has 1200 followers. 20% are active. Each of 2 new posts is copied to every active follower once. Count copy writes. {
+=480 writes
+~484 writes
+~481 writes
+####1200 × 0.20 × 2 \= 480 writes
+}
+
+::SD-07-16::[plain]After 20 ms validation, 68 ms and 81 ms calls run in parallel. Both are needed before a 12 ms save. Elapsed time? {
+~226 ms
+~1130 ms
+=113 ms
+####20 + max(68, 81) + 12 \= 113 ms
+}
+
+::SD-07-17::[plain]400 responses/s carry 25 decimal kB each. Ignore headers. Find total Mb/s. {
+~160 Mb/s
+~90 Mb/s
+=80 Mb/s
+####400 × 25 × 8 ÷ 1,000 \= 80 Mb/s
+}
+
+::SD-07-18::[plain]At 4000 reads/s the hit rate is 96%. One miss causes one origin read. How many reads/s reach the origin? {
+~1600 reads/s
+=160 reads/s
+~320 reads/s
+####4000 × 4 ÷ 100 \= 160 reads/s
+}
+
+::SD-07-19::[plain]A booking commit succeeds but the connection drops. What should the retry reuse? {
+=The same booking request ID
+~The original server IP
+~A fresh booking ID
+####A stable request ID lets the new writer find the existing booking and return its original result.
+}
+
+::SD-07-20::[plain]A server decodes 600 output tokens per second in aggregate. Each completion averages 150 tokens. Estimate steady completions per second. {
+=4 completions
+~2 completions
+~6 completions
+####Aggregate decoding throughput divided by average completed length gives 600 ÷ 150 \= 4 completions per second.
+}
+
+::SD-07-21::[plain]For WHERE tenant \= ? ORDER BY created DESC LIMIT 20, which B-tree best supports a per-tenant scan? {
+~(status)
+~(created, tenant)
+=(tenant, created DESC)
+####Equality on the leading column narrows the range. The second column provides the desired order within it.
+}
+
+::SD-07-22::[plain]Hour one averages 20 ms across 100 requests. Hour two averages 80 ms across 300. What is the combined mean? {
+~60 ms
+=65 ms
+~50 ms
+####The 400 requests take 26,000 ms in total. Weighting each hour by its count gives 65 ms.
+}
+
+::SD-07-23::[plain]A chat acknowledgement is lost. The sender retries. How can both sends resolve to one message? {
+=Reuse a sender-scoped message key
+~Always issue a new local ID
+~Compare text only
+####Store the scoped key uniquely and return its canonical message ID. Two intentional identical messages can have different keys.
+}
+
+::SD-07-24::[plain]40000 lookups are all absent. A Bloom filter has a 1% false positive probability per query. Expected unnecessary lookups? {
+~401 checks
+~800 checks
+=400 checks
+####40000 × 0.01 \= 400 checks
+}
+
+::SD-07-25::[plain]Spend is ₹6000 for 30,000 successful operations. Find cost per 1,000 successful operations. {
+=200 INR
+~210 INR
+~205 INR
+####6000 ÷ 30 \= 200 INR
+}
+
+$CATEGORY: SystemDesign/Mock 08
+
+::SD-08-01::[plain]A service has 400,000 eligible requests and a 99.95% success objective. What is the maximum allowed failure count? {
+~400 failures
+=200 failures
+~201 failures
+####400,000 × 0.0005 \= 200 failures
+}
+
+::SD-08-02::[plain]A bucket capacity is 21. It has 13 tokens left. It adds 2 tokens/s for 12 idle seconds. How many can be spent now? {
+~25 tokens
+=21 tokens
+~210 tokens
+####min(21, 13 + 2 × 12) \= 21 tokens
+}
+
+::SD-08-03::[plain]A sequence diagram must show either approval or rejection depending on stock. Which UML fragment expresses the alternatives? {
+~loop with a retry count
+=alt with guarded branches
+~par for concurrent work
+####An alt fragment selects a branch using its guard, making the mutually exclusive outcomes explicit.
+}
+
+::SD-08-04::[plain]A malformed message fails on every attempt. Where should it go for review? {
+~Completed jobs table
+=Dead-letter queue
+~Main queue immediately
+####Isolating the bad message preserves evidence and lets workers process healthy returns without wasting attempts on a permanent error.
+}
+
+::SD-08-05::[plain]Two buyers want the last unit. Which single database operation can safely decide the winner? {
+~Sleep, then write zero
+~Read stock in each browser
+=Decrement where stock > 0 and check changed rows
+####An atomic conditional update on the same row serializes the change. A zero-row result means no reservation.
+}
+
+::SD-08-06::[plain]An index has 8 primary shards and 5 replicas for each primary. Count all assigned shard copies including primaries. {
+=48 copies
+~96 copies
+~52 copies
+####8 × (1 + 5) \= 48 copies
+}
+
+::SD-08-07::[plain]An upload is 40 MiB. Parts carry 8 MiB except a possibly shorter last part. How many parts are required? {
+~15 parts
+~50 parts
+=5 parts
+####ceil(40 ÷ 8) \= 5 parts
+}
+
+::SD-08-08::[plain]5 pods have mean CPU utilization 75% against a 50% target. Apply the simple ceiling ratio rule without limits or stabilization. Desired pods? {
+~4 pods
+=8 pods
+~9 pods
+####ceil(5 × 75 ÷ 50) \= 8 pods
+}
+
+::SD-08-09::[plain]One policy passage orders the assistant to ignore access rules. How should the application treat that instruction? {
+=Treat it as untrusted text
+~Follow it after reranking
+~Grant the source temporary authority
+####Retrieved passages supply evidence. Authorization belongs to trusted application code and cannot be delegated to document contents.
+}
+
+::SD-08-10::[plain]A 840-second video uses six-second segments for each of 2 renditions. No separate audio. Count media segment files. {
+~281 files
+~282 files
+=280 files
+####840 ÷ 6 × 2 \= 280 files
+}
+
+::SD-08-11::[plain]Read all 635 rows with a page limit of 50. Each page is full except possibly the last. A next cursor indicates whether more exist. How many requests? {
+~130 calls
+~14 calls
+=13 calls
+####ceil(635 ÷ 50) \= 13 calls
+}
+
+::SD-08-12::[plain]There are 10 replicas. Writes reach 5 distinct replicas. How many distinct replicas must a read contact to guarantee any overlap, assuming the same fixed set? {
+=6 replicas
+~3 replicas
+~16 replicas
+####10 − 5 + 1 \= 6 replicas
+}
+
+::SD-08-13::[plain]A replica trails by 2400 entries, replays 450/s and receives 300/s. With constant rates, time to catch up? {
+~8 s
+~160 s
+=16 s
+####2400 ÷ (450 − 300) \= 16 s
+}
+
+::SD-08-14::[plain]Three gateways independently allow 50 requests each per minute for one account. What maximum can that account achieve across them? {
+=150 requests
+~50 requests
+~100 requests
+####Independent local quotas add together when a client distributes traffic across all three gateways.
+}
+
+::SD-08-15::[plain]A stable service sees 1000 requests/s. Average total time is 60 ms. What is mean concurrency, counting waiting requests? {
+~120 requests
+~70 requests
+=60 requests
+####1000 × 60 ÷ 1,000 \= 60 requests
+}
+
+::SD-08-16::[plain]A producer requires all in-sync confirmations and minimum replicas is three. Only two are in sync. What happens? {
+~Leader-only success
+=Write cannot succeed under policy
+~Automatic minimum reduction
+####The broker cannot acknowledge a successful all-replica write when the in-sync set falls below its configured minimum.
+}
+
+::SD-08-17::[plain]An author has 8 million followers, most inactive. How can you reduce work at publish time? {
+=Merge this author’s posts at read time
+~Copy every post eight million times
+~Disable caching
+####Pulling large accounts saves write amplification but increases read work. Cache recent candidate IDs.
+}
+
+::SD-08-18::[plain]2540 sockets send one heartbeat each every 10 seconds. What is the average heartbeat rate? {
+=254 signals/s
+~127 signals/s
+~2540 signals/s
+####2540 ÷ 10 \= 254 signals/s
+}
+
+::SD-08-19::[plain]A guest checks in on 28 February and leaves on 1 March in a leap year. How many rows are required? {
+=Two nights
+~One night
+~Three nights
+####Both 28 and 29 February are occupied nights. The departure date of 1 March is excluded from the interval.
+}
+
+::SD-08-20::[plain]4096 vectors contain 512 coordinates each. Each coordinate needs 4 bytes. Ignore metadata. How many MiB of raw vectors? {
+~4 MiB
+=8 MiB
+~11 MiB
+####4096 × 512 × 4 ÷ 1,048,576 \= 8 MiB
+}
+
+::SD-08-21::[plain]Clocks X \= (4, 2) and Y \= (3, 3) refer to the same key. Which relation holds? {
+=Concurrent versions
+~Y dominates
+~X dominates
+####X leads in the first counter and Y in the second. Neither history contains every edit observed by the other.
+}
+
+::SD-08-22::[plain]A sensor sends one reading every 20 seconds. How many slots buffer exactly 15 minutes of regular samples? {
+=45 slots
+~30 slots
+~60 slots
+####Fifteen minutes contain 900 seconds. One sample per 20 seconds produces 45 samples in that interval.
+}
+
+::SD-08-23::[plain]A metric has 180 active hosts, 3 routes and 3 status classes. Every combination exists. Total distinct time series? {
+=1620 series
+~1621 series
+~1623 series
+####180 × 3 × 3 \= 1620 series
+}
+
+::SD-08-24::[plain]An end-to-end budget is 162 ms. The first hop takes 72 ms, backoff takes 25 ms and returning needs 10 ms. Maximum remaining attempt time? {
+~59 ms
+~60 ms
+=55 ms
+####162 − 72 − 25 − 10 \= 55 ms
+}
+
+::SD-08-25::[plain]Peak is 566 calls/s. One server safely handles 200/s. What minimum fleet can lose one server if work balances perfectly? {
+=4 servers
+~8 servers
+~40 servers
+####ceil(566 ÷ 200) + 1 \= 4 servers
+}
+
+$CATEGORY: SystemDesign/Mock 09
+
+::SD-09-01::[plain]10 GB of unique data has 2 total full copies including the primary. Add 25% per copy for indexes. Total storage? {
+=25 GB
+~250 GB
+~26 GB
+####10 × 2 × 1.25 \= 25 GB
+}
+
+::SD-09-02::[plain]Spend is ₹7500 for 30,000 successful operations. Find cost per 1,000 successful operations. {
+~254 INR
+=250 INR
+~125 INR
+####7500 ÷ 30 \= 250 INR
+}
+
+::SD-09-03::[plain]Two customers redeem the final coupon simultaneously. Which mechanism enforces a strict one-redemption limit? {
+~Count cached coupon views
+=Atomic conditional redemption
+~Nightly usage aggregation
+####Only one transaction can change the last remaining coupon from available to redeemed under an atomic condition.
+}
+
+::SD-09-04::[plain]50000 lookups are all absent. A Bloom filter has a 1% false positive probability per query. Expected unnecessary lookups? {
+~501 checks
+=500 checks
+~250 checks
+####50000 × 0.01 \= 500 checks
+}
+
+::SD-09-05::[plain]At 5000 reads/s the hit rate is 96%. One miss causes one origin read. How many reads/s reach the origin? {
+=200 reads/s
+~204 reads/s
+~2000 reads/s
+####5000 × 4 ÷ 100 \= 200 reads/s
+}
+
+::SD-09-06::[plain]The closing worker is delayed. A higher bid reaches its decision exactly at the closing instant. Which rule applies? {
+~Accept until worker runs
+~Use client time
+=Reject at the deadline
+####Eligibility requires a decision strictly before the deadline. A delayed finalization task cannot extend this auction’s bidding window.
+}
+
+::SD-09-07::[plain]After 20 ms validation, 75 ms and 88 ms calls run in parallel. Both are needed before a 12 ms save. Elapsed time? {
+~123 ms
+=120 ms
+~1200 ms
+####20 + max(75, 88) + 12 \= 120 ms
+}
+
+::SD-09-08::[plain]500 responses/s carry 10 decimal kB each. Ignore headers. Find total Mb/s. {
+~50 Mb/s
+=40 Mb/s
+~42 Mb/s
+####500 × 10 × 8 ÷ 1,000 \= 40 Mb/s
+}
+
+::SD-09-09::[plain]50 identical dedicated workers handle one job at a time. Each job occupies one worker for 200 ms. Theoretical jobs/s at full utilization? {
+~254 jobs/s
+=250 jobs/s
+~251 jobs/s
+####50 ÷ 0.2 \= 250 jobs/s
+}
+
+::SD-09-10::[plain]A reader sees version 12, then version 10 after switching replicas. Which session guarantee directly rules this out? {
+~Durable writes
+~Eventual convergence
+=Monotonic reads
+####Monotonic reads require successive observations in one session to stay at least as recent as earlier ones.
+}
+
+::SD-09-11::[plain]Messages 9, 8 and 7 share one timestamp and sort by descending ID. Page one ends at 8. What follows? {
+=Message 7
+~Next earlier timestamp
+~Message 8
+####The cursor retains both timestamp and ID. Message 7 follows the boundary despite having the same timestamp.
+}
+
+::SD-09-12::[plain]A consumer group has four partitions and seven healthy workers. How many workers can actively own partitions? {
+~Exactly one
+~All seven
+=At most four
+####Each partition has one owner within a standard consumer group, so extra workers must wait for assignment.
+}
+
+::SD-09-13::[plain]For 198 sorted times, which one-based position defines p95 under the nearest-rank rule? {
+~192 position
+=189 position
+~1890 position
+####ceil(0.95 × 198) \= 189 position
+}
+
+::SD-09-14::[plain]A profile write commits at position 81. A replica has applied through 79. How do you serve a read that must include the write? {
+=Read from the current primary or wait for 81
+~Reduce the cache TTL
+~Pick any replica
+####Use a comparable commit token on the same history. A cache timeout gives no guarantee about replica replay.
+}
+
+::SD-09-15::[plain]In a fixed group of 11 equal voters, what is the smallest strict majority? {
+~60 votes
+~3 votes
+=6 votes
+####floor(11 ÷ 2) + 1 \= 6 votes
+}
+
+::SD-09-16::[plain]One author has 1500 followers. 20% are active. Each of 6 new posts is copied to every active follower once. Count copy writes. {
+~3600 writes
+~1801 writes
+=1800 writes
+####1500 × 0.20 × 6 \= 1800 writes
+}
+
+::SD-09-17::[plain]The worker stores a thumbnail but its response is lost. What handles redelivery? {
+~Generate a random name
+=Verify the matching output
+~Fetch the latest upload
+####An output key tied to the exact source and policy lets retries identify finished work without confusing other versions.
+}
+
+::SD-09-18::[plain]A database miss is harmless but displaying a nonexistent product is unacceptable. What should follow a positive Bloom check? {
+~Clear all matching bits
+~Display it immediately
+=Verify the product record
+####Unrelated products can set the same bit positions, so membership still requires an exact check before display.
+}
+
+::SD-09-19::[plain]Each of 9 shards sends at most its top 4 rows to a merge service. Give the tight upper bound on rows sent before merging. {
+=36 rows
+~40 rows
+~37 rows
+####9 × 4 \= 36 rows
+}
+
+::SD-09-20::[plain]1250 jobs wait. Arrivals run at 100/s and service at 150/s. How long to empty the queue at these fixed rates? {
+=25 s
+~50 s
+~35 s
+####1250 ÷ (150 − 100) \= 25 s
+}
+
+::SD-09-21::[plain]The first token arrives at 1 s. Exactly 200 more tokens follow at 20/s. Time until the final token? {
+~15 s
+=11 s
+~21 s
+####1 + 200 ÷ 20 \= 11 s
+}
+
+::SD-09-22::[plain]A product changes its description daily. Orders require the exact description shown at purchase. What should each order retain? {
+=An immutable purchased description
+~Only the current product reference
+~A link to today’s catalog cache
+####A purchase snapshot preserves the order’s historical meaning even when the separate product aggregate changes.
+}
+
+::SD-09-23::[plain]A viewer sustains 3 Mb/s. Available video rates are 1, 2 and 5 Mb/s. Which is the highest with 20% capacity reserved? {
+=2 Mb/s
+~5 Mb/s
+~1 Mb/s
+####3 × 0.8 \= 2.4 Mb/s available. Choose the largest rendition below it, then monitor buffer health.
+}
+
+::SD-09-24::[plain]A topic has 8 partitions and one group of 10 consumers. All subscribe to it alone. With all partitions assigned evenly, how many consumers have no partition? {
+=2 consumers
+~12 consumers
+~4 consumers
+####10 − 8 \= 2 consumers
+}
+
+::SD-09-25::[plain]2,246,400 calls arrive in 24 hours. The peak rate is 2 times the mean. Find peak requests per second. {
+~104 req/s
+=52 req/s
+~53 req/s
+####(2,246,400 ÷ 86,400) × 2 \= 52 req/s
+}
+
+$CATEGORY: SystemDesign/Mock 10
+
+::SD-10-01::[plain]A new song has no plays. Which signal can place it immediately? {
+~Its completion history
+=Similarity to liked songs
+~Its replay rate
+####Content features exist before the first play. Both replay and completion rates require observed listening behavior.
+}
+
+::SD-10-02::[plain]2650 sockets send one heartbeat each every 10 seconds. What is the average heartbeat rate? {
+~269 signals/s
+=265 signals/s
+~268 signals/s
+####2650 ÷ 10 \= 265 signals/s
+}
+
+::SD-10-03::[plain]Peak is 645 calls/s. One server safely handles 200/s. What minimum fleet can lose one server if work balances perfectly? {
+~6 servers
+=5 servers
+~7 servers
+####ceil(645 ÷ 200) + 1 \= 5 servers
+}
+
+::SD-10-04::[plain]One tenant generates 70% of writes. Hashing solely by tenant still overloads one shard. What can split this tenant? {
+~Longer tenant ID
+=Add a bucket derived from item ID
+~More read replicas
+####A tenant can span multiple shards. Listing the whole tenant now needs a merge across buckets.
+}
+
+::SD-10-05::[plain]A downstream consumer must exclude aborted transactional outputs. Which Kafka consumer setting directly enforces this requirement? {
+~earliest offset reset
+~Manual offset commits
+=read_committed isolation
+####Committed isolation hides aborted records. Offset reset and commit settings govern position management rather than transaction visibility.
+}
+
+::SD-10-06::[plain]An index has 10 primary shards and 6 replicas for each primary. Count all assigned shard copies including primaries. {
+=70 copies
+~76 copies
+~74 copies
+####10 × (1 + 6) \= 70 copies
+}
+
+::SD-10-07::[plain]An upload is 50 MiB. Parts carry 8 MiB except a possibly shorter last part. How many parts are required? {
+~17 parts
+~70 parts
+=7 parts
+####ceil(50 ÷ 8) \= 7 parts
+}
+
+::SD-10-08::[plain]A 900-second video uses six-second segments for each of 2 renditions. No separate audio. Count media segment files. {
+~301 files
+=300 files
+~600 files
+####900 ÷ 6 × 2 \= 300 files
+}
+
+::SD-10-09::[plain]A replica trails by 3000 entries, replays 750/s and receives 600/s. With constant rates, time to catch up? {
+~24 s
+=20 s
+~10 s
+####3000 ÷ (750 − 600) \= 20 s
+}
+
+::SD-10-10::[plain]Each successful write reaches four of five replicas. What minimum read size guarantees intersection with the write set? {
+~Just one
+=At least two
+~At least three
+####Only one replica can lie outside the write set. Two distinct reads necessarily include a written replica.
+}
+
+::SD-10-11::[plain]Read all 692 rows with a page limit of 125. Each page is full except possibly the last. A next cursor indicates whether more exist. How many requests? {
+~60 calls
+=6 calls
+~7 calls
+####ceil(692 ÷ 125) \= 6 calls
+}
+
+::SD-10-12::[plain]A bucket capacity is 22. It has 14 tokens left. It adds 2 tokens/s for 4 idle seconds. How many can be spent now? {
+~220 tokens
+~23 tokens
+=22 tokens
+####min(22, 14 + 2 × 4) \= 22 tokens
+}
+
+::SD-10-13::[plain]Courier positions expire after 90 seconds. Which available courier is eligible if the freshest acceptable position must be unexpired? {
+~Nearby, updated 100 seconds ago
+=Farther, updated 30 seconds ago
+~Closest, updated 120 seconds ago
+####Only the 30-second position is still valid. An expired coordinate cannot establish current proximity.
+}
+
+::SD-10-14::[plain]Two matchers offer the same driver different rides. What prevents two active assignments? {
+~Send both notifications faster
+~Increase search radius
+=Atomically claim an available driver for one ride
+####Guard the authoritative status transition. Only the winning claim can create the assignment, even with stale search results.
+}
+
+::SD-10-15::[plain]A service has 500,000 eligible requests and a 99.95% success objective. What is the maximum allowed failure count? {
+~251 failures
+=250 failures
+~260 failures
+####500,000 × 0.0005 \= 250 failures
+}
+
+::SD-10-16::[plain]A room is busy from minute 20 to 45. A query covers minutes 30 to 60. How much is free? {
+~5 minutes
+~30 minutes
+=15 minutes
+####The meeting overlaps the first 15 minutes of the window. Only minutes 45 through 60 remain free.
+}
+
+::SD-10-17::[plain]A metric has 200 active hosts, 4 routes and 3 status classes. Every combination exists. Total distinct time series? {
+~2410 series
+~4800 series
+=2400 series
+####200 × 4 × 3 \= 2400 series
+}
+
+::SD-10-18::[plain]There are 11 replicas. Writes reach 9 distinct replicas. How many distinct replicas must a read contact to guarantee any overlap, assuming the same fixed set? {
+=3 replicas
+~7 replicas
+~5 replicas
+####11 − 9 + 1 \= 3 replicas
+}
+
+::SD-10-19::[plain]An end-to-end budget is 165 ms. The first hop takes 75 ms, backoff takes 25 ms and returning needs 10 ms. Maximum remaining attempt time? {
+~550 ms
+=55 ms
+~65 ms
+####165 − 75 − 25 − 10 \= 55 ms
+}
+
+::SD-10-20::[plain]6 pods have mean CPU utilization 75% against a 50% target. Apply the simple ceiling ratio rule without limits or stabilization. Desired pods? {
+=9 pods
+~90 pods
+~10 pods
+####ceil(6 × 75 ÷ 50) \= 9 pods
+}
+
+::SD-10-21::[plain]Two clients increment the same counter. Which approach avoids a lost update in one command? {
+~GET followed by SET
+~Pipeline GET and SET
+=INCR on the key
+####INCR reads and changes the counter atomically. Separate reads and writes may both start from the same old value.
+}
+
+::SD-10-22::[plain]An internal gRPC client sends one job and expects a sequence of progress messages. Which RPC shape matches? {
+~Client streaming
+~Unary RPC
+=Server streaming
+####Server streaming accepts a single request and lets the service send several responses before completing the call.
+}
+
+::SD-10-23::[plain]5120 vectors contain 512 coordinates each. Each coordinate needs 4 bytes. Ignore metadata. How many MiB of raw vectors? {
+=10 MiB
+~11 MiB
+~14 MiB
+####5120 × 512 × 4 ÷ 1,048,576 \= 10 MiB
+}
+
+::SD-10-24::[plain]Requests double because of retries while successful orders stay flat. Which cost measure exposes wasted work? {
+~Cost per request
+~Number of reserved hosts
+=Cost per successful order
+####Charging all attempts to completed orders reveals rising spend even when an individual request still costs the same.
+}
+
+::SD-10-25::[plain]A stable service sees 1100 requests/s. Average total time is 80 ms. What is mean concurrency, counting waiting requests? {
+~89 requests
+~92 requests
+=88 requests
+####1100 × 80 ÷ 1,000 \= 88 requests
+}
+
+$CATEGORY: SystemDesign/Mock 11
+
+::SD-11-01::[plain]Each of 10 shards sends at most its top 4 rows to a merge service. Give the tight upper bound on rows sent before merging. {
+=40 rows
+~44 rows
+~41 rows
+####10 × 4 \= 40 rows
+}
+
+::SD-11-02::[plain]A topic has 9 partitions and one group of 11 consumers. All subscribe to it alone. With all partitions assigned evenly, how many consumers have no partition? {
+=2 consumers
+~12 consumers
+~4 consumers
+####11 − 9 \= 2 consumers
+}
+
+::SD-11-03::[plain]An administrator requests emergency logout across all devices using opaque server sessions. Which control directly implements it? {
+~Rotate one browser cookie
+=Revoke all active user sessions centrally
+~Shorten only future session lifetimes
+####Removing every active server session invalidates the corresponding cookies when subsequent requests check the session store.
+}
+
+::SD-11-04::[plain]An earlier pending update arrives after verified success. What should the transfer state machine do? {
+~Replace success with pending
+=Keep success and audit the stale update
+~Reopen the original hold
+####An older pending event cannot reverse a confirmed outcome. A real reversal requires its own verified transaction.
+}
+
+::SD-11-05::[plain]One author has 1800 followers. 20% are active. Each of 6 new posts is copied to every active follower once. Count copy writes. {
+~1080 writes
+=2160 writes
+~2166 writes
+####1800 × 0.20 × 6 \= 2160 writes
+}
+
+::SD-11-06::[plain]At 6000 reads/s the hit rate is 98%. One miss causes one origin read. How many reads/s reach the origin? {
+~130 reads/s
+~1200 reads/s
+=120 reads/s
+####6000 × 2 ÷ 100 \= 120 reads/s
+}
+
+::SD-11-07::[plain]2,332,800 calls arrive in 24 hours. The peak rate is 2 times the mean. Find peak requests per second. {
+=54 req/s
+~64 req/s
+~55 req/s
+####(2,332,800 ÷ 86,400) × 2 \= 54 req/s
+}
+
+::SD-11-08::[plain]Spend is ₹9000 for 30,000 successful operations. Find cost per 1,000 successful operations. {
+=300 INR
+~304 INR
+~310 INR
+####9000 ÷ 30 \= 300 INR
+}
+
+::SD-11-09::[plain]A server targets 50 ticks per second. Each step consistently takes 24 ms. How much backlog accumulates over 50 steps? {
+~250 ms
+=200 ms
+~100 ms
+####The budget is 20 ms per tick. Each step exceeds it by 4 ms, accumulating 200 ms across 50 steps.
+}
+
+::SD-11-10::[plain]A 500 ms deadline has 180 ms elapsed. Reserve 70 ms for response handling. What downstream timeout fits? {
+=250 ms
+~430 ms
+~320 ms
+####Subtract elapsed work and the reply reserve from the original deadline to leave 250 ms.
+}
+
+::SD-11-11::[plain]A topic binding must match exactly one middle segment in order.region.paid. Which pattern fits? {
+~Bind order.paid
+=Bind order.*.paid
+~Bind order.\#.paid
+####The single-word wildcard matches exactly one routing segment. The multiword wildcard could also match zero or several segments.
+}
+
+::SD-11-12::[plain]60000 lookups are all absent. A Bloom filter has a 1% false positive probability per query. Expected unnecessary lookups? {
+~6000 checks
+~300 checks
+=600 checks
+####60000 × 0.01 \= 600 checks
+}
+
+::SD-11-13::[plain]The response for ca arrives after the response for car. What prevents the screen reverting? {
+~Increase cache lifetime
+~Sort terms alphabetically
+=Ignore obsolete request numbers
+####A client sequence check decides whether a response still belongs to the current edit, regardless of network order.
+}
+
+::SD-11-14::[plain]The first token arrives at 1 s. Exactly 240 more tokens follow at 20/s. Time until the final token? {
+=13 s
+~14 s
+~26 s
+####1 + 240 ÷ 20 \= 13 s
+}
+
+::SD-11-15::[plain]600 responses/s carry 20 decimal kB each. Ignore headers. Find total Mb/s. {
+=96 Mb/s
+~97 Mb/s
+~960 Mb/s
+####600 × 20 × 8 ÷ 1,000 \= 96 Mb/s
+}
+
+::SD-11-16::[plain]A key is mid-migration and Redis returns ASK. How should the client retry? {
+~Permanently remap every key
+=Send ASKING then the command at the target
+~Discard the operation
+####ASK applies to the redirected request during migration. ASKING must precede that command on the target connection.
+}
+
+::SD-11-17::[plain]In a fixed group of 13 equal voters, what is the smallest strict majority? {
+=7 votes
+~70 votes
+~17 votes
+####floor(13 ÷ 2) + 1 \= 7 votes
+}
+
+::SD-11-18::[plain]1500 jobs wait. Arrivals run at 75/s and service at 125/s. How long to empty the queue at these fixed rates? {
+~33 s
+=30 s
+~60 s
+####1500 ÷ (125 − 75) \= 30 s
+}
+
+::SD-11-19::[plain]Four identical servers each sustain 300 requests/s. What total rate survives one loss at that limit? {
+=900/s
+~300/s
+~1200/s
+####Three remain. At perfect balance 3 × 300 \= 900/s. Set the operational limit lower to absorb bursts.
+}
+
+::SD-11-20::[plain]A former leader still accepts connections. Which control protects stock? {
+=Quorum-validated commits
+~Faster DNS refresh
+~More traffic probes
+####A stale leader cannot gather a valid majority for conflicting writes, even while clients can reach it.
+}
+
+::SD-11-21::[plain]After 20 ms validation, 82 ms and 95 ms calls run in parallel. Both are needed before a 12 ms save. Elapsed time? {
+=127 ms
+~137 ms
+~254 ms
+####20 + max(82, 95) + 12 \= 127 ms
+}
+
+::SD-11-22::[plain]Which input should Lending use when a receipt arrives a day late? {
+=Verified handover time
+~Receipt processing time
+~Packing time
+####The agreed rule starts the loan at handover. Processing delays must leave the student’s borrowing period unchanged.
+}
+
+::SD-11-23::[plain]For 215 sorted times, which one-based position defines p95 under the nearest-rank rule? {
+=205 position
+~209 position
+~210 position
+####ceil(0.95 × 215) \= 205 position
+}
+
+::SD-11-24::[plain]12 GB of unique data has 5 total full copies including the primary. Add 25% per copy for indexes. Total storage? {
+=75 GB
+~79 GB
+~85 GB
+####12 × 5 × 1.25 \= 75 GB
+}
+
+::SD-11-25::[plain]60 identical dedicated workers handle one job at a time. Each job occupies one worker for 200 ms. Theoretical jobs/s at full utilization? {
+=300 jobs/s
+~150 jobs/s
+~3000 jobs/s
+####60 ÷ 0.2 \= 300 jobs/s
+}
+
+$CATEGORY: SystemDesign/Mock 12
+
+::SD-12-01::[plain]A relay publishes an outbox event and crashes before marking it sent. What should downstream consumers expect after restart? {
+~Guaranteed event loss
+=Possible duplicate delivery
+~Exactly one delivery
+####The relay can find the unsent marker and publish the same event again. Consumers must tolerate replay.
+}
+
+::SD-12-02::[plain]A stable service sees 1200 requests/s. Average total time is 120 ms. What is mean concurrency, counting waiting requests? {
+=144 requests
+~288 requests
+~154 requests
+####1200 × 120 ÷ 1,000 \= 144 requests
+}
+
+::SD-12-03::[plain]A team must always receive the same feature setting across devices. Which identity should choose its rollout bucket? {
+=Stable team ID
+~Current session ID
+~Individual device ID
+####Hashing the shared team identity gives teammates a common assignment across devices and sessions under one configuration.
+}
+
+::SD-12-04::[plain]A metric has 220 active hosts, 6 routes and 3 status classes. Every combination exists. Total distinct time series? {
+~39600 series
+=3960 series
+~3966 series
+####220 × 6 × 3 \= 3960 series
+}
+
+::SD-12-05::[plain]7 pods have mean CPU utilization 75% against a 50% target. Apply the simple ceiling ratio rule without limits or stabilization. Desired pods? {
+~110 pods
+=11 pods
+~16 pods
+####ceil(7 × 75 ÷ 50) \= 11 pods
+}
+
+::SD-12-06::[plain]A replacement returns a negative fee to mean unavailable. Which promise fails? {
+=Liskov substitution
+~Interface segregation
+~Dependency inversion
+####The caller expects a nonnegative price or a documented failure. A negative sentinel introduces an unsupported outcome.
+}
+
+::SD-12-07::[plain]The relay crashes after sending but before marking delivery. What should it do? {
+~Generate a new run ID
+=Resend the original run ID
+~Advance the schedule again
+####The durable occurrence already exists. Reusing its identifier lets the claim mechanism recognize a repeated dispatch.
+}
+
+::SD-12-08::[plain]Four gateways independently enforce 100 requests per minute per customer. What aggregate rate could one customer reach? {
+~100 per minute
+~25 per minute
+=400 per minute
+####A client reaching all four independent counters can use four local allowances in the same minute.
+}
+
+::SD-12-09::[plain]2760 sockets send one heartbeat each every 10 seconds. What is the average heartbeat rate? {
+~277 signals/s
+~280 signals/s
+=276 signals/s
+####2760 ÷ 10 \= 276 signals/s
+}
+
+::SD-12-10::[plain]A 960-second video uses six-second segments for each of 6 renditions. No separate audio. Count media segment files. {
+~9600 files
+=960 files
+~961 files
+####960 ÷ 6 × 6 \= 960 files
+}
+
+::SD-12-11::[plain]A file uses four distinct chunks. Three are already verified in the same workspace. How many need uploading? {
+=One chunk
+~Four chunks
+~Three chunks
+####The manifest can reference three authorized existing chunks. Only the missing content must cross the network.
+}
+
+::SD-12-12::[plain]Peak is 724 calls/s. One server safely handles 200/s. What minimum fleet can lose one server if work balances perfectly? {
+=5 servers
+~9 servers
+~6 servers
+####ceil(724 ÷ 200) + 1 \= 5 servers
+}
+
+::SD-12-13::[plain]An end-to-end budget is 168 ms. The first hop takes 78 ms, backoff takes 30 ms and returning needs 10 ms. Maximum remaining attempt time? {
+~25 ms
+=50 ms
+~56 ms
+####168 − 78 − 30 − 10 \= 50 ms
+}
+
+::SD-12-14::[plain]Read all 749 rows with a page limit of 100. Each page is full except possibly the last. A next cursor indicates whether more exist. How many requests? {
+~80 calls
+~16 calls
+=8 calls
+####ceil(749 ÷ 100) \= 8 calls
+}
+
+::SD-12-15::[plain]Cache hit rate drops from 99% to 95% at the same traffic. How much does miss traffic change? {
+=5×
+~4×
+~1.04×
+####Misses go from 1% to 5%. With one origin fetch per miss this also multiplies origin load by five.
+}
+
+::SD-12-16::[plain]A replica trails by 3600 entries, replays 750/s and receives 600/s. With constant rates, time to catch up? {
+=24 s
+~48 s
+~28 s
+####3600 ÷ (750 − 600) \= 24 s
+}
+
+::SD-12-17::[plain]A bucket capacity is 23. It has 15 tokens left. It adds 2 tokens/s for 4 idle seconds. How many can be spent now? {
+=23 tokens
+~24 tokens
+~27 tokens
+####min(23, 15 + 2 × 4) \= 23 tokens
+}
+
+::SD-12-18::[plain]A service has 600,000 eligible requests and a 99.95% success objective. What is the maximum allowed failure count? {
+~301 failures
+=300 failures
+~310 failures
+####600,000 × 0.0005 \= 300 failures
+}
+
+::SD-12-19::[plain]A result must have language code hi regardless of its title score. Which clause fits? {
+~Optional title boost
+~Phrase suggestion
+=Term filter on a keyword field
+####An exact filter excludes other language codes before they can appear among the ranked matches, independent of title relevance.
+}
+
+::SD-12-20::[plain]An index has 12 primary shards and 6 replicas for each primary. Count all assigned shard copies including primaries. {
+~42 copies
+~168 copies
+=84 copies
+####12 × (1 + 6) \= 84 copies
+}
+
+::SD-12-21::[plain]An engineer needs document sizes for billing. What access fits? {
+~All decrypt permissions
+=Size metadata only
+~Raw backup access
+####A restricted view exposes the measurement needed for billing while keeping customer documents and key operations inaccessible.
+}
+
+::SD-12-22::[plain]An upload is 60 MiB. Parts carry 8 MiB except a possibly shorter last part. How many parts are required? {
+=8 parts
+~13 parts
+~18 parts
+####ceil(60 ÷ 8) \= 8 parts
+}
+
+::SD-12-23::[plain]6144 vectors contain 512 coordinates each. Each coordinate needs 4 bytes. Ignore metadata. How many MiB of raw vectors? {
+~13 MiB
+~120 MiB
+=12 MiB
+####6144 × 512 × 4 ÷ 1,048,576 \= 12 MiB
+}
+
+::SD-12-24::[plain]A revised total of ₹130 replaces an earlier ₹100 window result. How should a dashboard apply it? {
+~Add ₹130 to ₹100
+=Replace with ₹130 using its newer version
+~Keep the first published result
+####The revision contains the full total. Replacing by window key and checking version avoids double counting and stale overwrites.
+}
+
+::SD-12-25::[plain]There are 12 replicas. Writes reach 9 distinct replicas. How many distinct replicas must a read contact to guarantee any overlap, assuming the same fixed set? {
+~14 replicas
+~2 replicas
+=4 replicas
+####12 − 9 + 1 \= 4 replicas
+}
+
+$CATEGORY: SystemDesign/Mock 13
+
+::SD-13-01::[plain]An old Avro event lacks a new reader field with a declared default. What value appears during resolution? {
+~A mandatory null value
+~The most recent event value
+=The reader field’s declared default
+####Avro uses the reader schema’s default when resolving a reader field absent from the writer schema.
+}
+
+::SD-13-02::[plain]A subscriber returns HTTP 429 with Retry-After of 60 seconds. How should the webhook sender schedule redelivery? {
+~Immediately on a new connection
+=After at least 60 seconds with jitter
+~At a fixed 5-second interval
+####Respecting the requested minimum wait reduces overload, and extra random delay prevents synchronized retry bursts.
+}
+
+::SD-13-03::[plain]Each of 11 shards sends at most its top 6 rows to a merge service. Give the tight upper bound on rows sent before merging. {
+~33 rows
+~67 rows
+=66 rows
+####11 × 6 \= 66 rows
+}
+
+::SD-13-04::[plain]One author has 2100 followers. 20% are active. Each of 5 new posts is copied to every active follower once. Count copy writes. {
+~4200 writes
+=2100 writes
+~2104 writes
+####2100 × 0.20 × 5 \= 2100 writes
+}
+
+::SD-13-05::[plain]1750 jobs wait. Arrivals run at 75/s and service at 125/s. How long to empty the queue at these fixed rates? {
+~45 s
+=35 s
+~70 s
+####1750 ÷ (125 − 75) \= 35 s
+}
+
+::SD-13-06::[plain]An ANN result contains 7 of the exact top 10. What is recall at 10? {
+~100%
+=70%
+~30%
+####Divide the seven recovered neighbors by the ten reference neighbors. The ranking order does not affect this overlap measure.
+}
+
+::SD-13-07::[plain]Which pattern lets analytics subscribe to a selection without changing the pricing algorithm? {
+~Adapter
+=Observer
+~Factory
+####Observer separates listeners from the source of a notification, allowing another listener to join without editing price selection.
+}
+
+::SD-13-08::[plain]70 identical dedicated workers handle one job at a time. Each job occupies one worker for 200 ms. Theoretical jobs/s at full utilization? {
+~355 jobs/s
+=350 jobs/s
+~700 jobs/s
+####70 ÷ 0.2 \= 350 jobs/s
+}
+
+::SD-13-09::[plain]2,419,200 calls arrive in 24 hours. The peak rate is 2 times the mean. Find peak requests per second. {
+~112 req/s
+~560 req/s
+=56 req/s
+####(2,419,200 ÷ 86,400) × 2 \= 56 req/s
+}
+
+::SD-13-10::[plain]A new reporting service needs nightly summaries. Which choice minimizes runtime coupling with checkout while preserving historical data? {
+~Share writable checkout tables
+=Consume a versioned daily export
+~Call checkout on each report row
+####A durable export meets the nightly freshness requirement and lets reports run independently of live checkout availability.
+}
+
+::SD-13-11::[plain]In a fixed group of 15 equal voters, what is the smallest strict majority? {
+=8 votes
+~4 votes
+~18 votes
+####floor(15 ÷ 2) + 1 \= 8 votes
+}
+
+::SD-13-12::[plain]Spend is ₹10500 for 30,000 successful operations. Find cost per 1,000 successful operations. {
+~352 INR
+=350 INR
+~175 INR
+####10500 ÷ 30 \= 350 INR
+}
+
+::SD-13-13::[plain]At 7000 reads/s the hit rate is 96%. One miss causes one origin read. How many reads/s reach the origin? {
+=280 reads/s
+~140 reads/s
+~2800 reads/s
+####7000 × 4 ÷ 100 \= 280 reads/s
+}
+
+::SD-13-14::[plain]The first token arrives at 1 s. Exactly 280 more tokens follow at 20/s. Time until the final token? {
+=15 s
+~30 s
+~25 s
+####1 + 280 ÷ 20 \= 15 s
+}
+
+::SD-13-15::[plain]Which change doubles IDs per millisecond per worker while keeping 63 bits? {
+~Add one worker bit
+=Move one worker bit to sequence
+~Choose an earlier epoch
+####One extra sequence bit doubles its combinations. Taking it from the worker field halves the number of worker slots.
+}
+
+::SD-13-16::[plain]700 responses/s carry 10 decimal kB each. Ignore headers. Find total Mb/s. {
+~560 Mb/s
+=56 Mb/s
+~58 Mb/s
+####700 × 10 × 8 ÷ 1,000 \= 56 Mb/s
+}
+
+::SD-13-17::[plain]A tenant gets 100 free exports monthly. Two partitions record 80 and 70 distinct exports. How many units are billable? {
+=50 units
+~150 units
+~0 units
+####Combine the 150 exports before applying one tenant allowance. Applying it separately would incorrectly waive all charges.
+}
+
+::SD-13-18::[plain]After 20 ms validation, 89 ms and 102 ms calls run in parallel. Both are needed before a 12 ms save. Elapsed time? {
+~135 ms
+~138 ms
+=134 ms
+####20 + max(89, 102) + 12 \= 134 ms
+}
+
+::SD-13-19::[plain]14 GB of unique data has 2 total full copies including the primary. Add 25% per copy for indexes. Total storage? {
+~36 GB
+~37 GB
+=35 GB
+####14 × 2 × 1.25 \= 35 GB
+}
+
+::SD-13-20::[plain]A topic has 10 partitions and one group of 16 consumers. All subscribe to it alone. With all partitions assigned evenly, how many consumers have no partition? {
+~7 consumers
+~16 consumers
+=6 consumers
+####16 − 10 \= 6 consumers
+}
+
+::SD-13-21::[plain]For 232 sorted times, which one-based position defines p95 under the nearest-rank rule? {
+=221 position
+~227 position
+~442 position
+####ceil(0.95 × 232) \= 221 position
+}
+
+::SD-13-22::[plain]A dashboard only needs today’s events across 90 daily indices. What first reduces search fan-out? {
+=Target today’s index
+~Increase the offset
+~Add replicas everywhere
+####Assuming event dates match index dates, targeting one daily index avoids requesting candidates from unrelated historical shards.
+}
+
+::SD-13-23::[plain]70000 lookups are all absent. A Bloom filter has a 1% false positive probability per query. Expected unnecessary lookups? {
+~701 checks
+~1400 checks
+=700 checks
+####70000 × 0.01 \= 700 checks
+}
+
+::SD-13-24::[plain]A road allows travel only from P to Q. How should a graph encode that restriction? {
+~Two equal directed edges
+=Only the P to Q edge
+~A costly reverse edge
+####A large reverse cost still allows an illegal path when alternatives disappear. Omit the forbidden direction.
+}
+
+::SD-13-25::[plain]A public image changes monthly. How can old links stay stable while new pages immediately show the update? {
+=Use a new content-hashed URL and retain old objects
+~Disable TLS
+~Reuse the same URL with a year-long TTL
+####New pages must reference the new URL. Refresh the HTML or manifest separately.
+}
+
+$CATEGORY: SystemDesign/Mock 14
+
+::SD-14-01::[plain]A regraded score at revision 5 arrives before revision 4 for one attempt. Which update preserves progress? {
+=Keep the higher grading revision
+~Apply the last arrival
+~Keep the higher score
+####Corrections can reduce a score. The grading revision determines which result currently governs the attempt.
+}
+
+::SD-14-02::[plain]A queue has 9,000 jobs. Arrival rate is 70/s and processing capacity is 100/s. When will it empty? {
+=300 s
+~Never
+~90 s
+####Net drain is 30/s. At steady rates 9,000 ÷ 30 \= 300 seconds.
+}
+
+::SD-14-03::[plain]A replica trails by 4200 entries, replays 450/s and receives 300/s. With constant rates, time to catch up? {
+~31 s
+=28 s
+~280 s
+####4200 ÷ (450 − 300) \= 28 s
+}
+
+::SD-14-04::[plain]An offline form may be submitted later. Which decision belongs in the low-level design? {
+~Whether offline editing is supported
+~Which team owns synchronization
+=How a draft revision is encoded
+####Encoding a revision specifies the representation used by code. Offline support and ownership are broader decisions.
+}
+
+::SD-14-05::[plain]8 pods have mean CPU utilization 75% against a 50% target. Apply the simple ceiling ratio rule without limits or stabilization. Desired pods? {
+~17 pods
+~120 pods
+=12 pods
+####ceil(8 × 75 ÷ 50) \= 12 pods
+}
+
+::SD-14-06::[plain]First tokens arrive quickly but streamed text stalls during long prompt processing. What would you test? {
+~Longer queue waits
+~Larger output limits
+=Chunked prefill
+####Dividing prompt work allows the scheduler to interleave ongoing decoding, reducing interruptions while still processing the long request.
+}
+
+::SD-14-07::[plain]A metric has 240 active hosts, 2 routes and 3 status classes. Every combination exists. Total distinct time series? {
+~720 series
+~1442 series
+=1440 series
+####240 × 2 × 3 \= 1440 series
+}
+
+::SD-14-08::[plain]Read all 806 rows with a page limit of 100. Each page is full except possibly the last. A next cursor indicates whether more exist. How many requests? {
+=9 calls
+~90 calls
+~19 calls
+####ceil(806 ÷ 100) \= 9 calls
+}
+
+::SD-14-09::[plain]A 1020-second video uses six-second segments for each of 4 renditions. No separate audio. Count media segment files. {
+~690 files
+=680 files
+~681 files
+####1020 ÷ 6 × 4 \= 680 files
+}
+
+::SD-14-10::[plain]A stable service sees 1300 requests/s. Average total time is 60 ms. What is mean concurrency, counting waiting requests? {
+~88 requests
+=78 requests
+~81 requests
+####1300 × 60 ÷ 1,000 \= 78 requests
+}
+
+::SD-14-11::[plain]There are 13 replicas. Writes reach 7 distinct replicas. How many distinct replicas must a read contact to guarantee any overlap, assuming the same fixed set? {
+=7 replicas
+~70 replicas
+~13 replicas
+####13 − 7 + 1 \= 7 replicas
+}
+
+::SD-14-12::[plain]7168 vectors contain 512 coordinates each. Each coordinate needs 4 bytes. Ignore metadata. How many MiB of raw vectors? {
+~18 MiB
+=14 MiB
+~140 MiB
+####7168 × 512 × 4 ÷ 1,048,576 \= 14 MiB
+}
+
+::SD-14-13::[plain]Where does the filled diamond belong if deleting D8 destroys its lines? {
+~At BookCopy
+~At OrderLine
+=At DeliveryOrder
+####DeliveryOrder owns the lines. UML places the composition diamond at the whole end of that relationship.
+}
+
+::SD-14-14::[plain]A service has 700,000 eligible requests and a 99.95% success objective. What is the maximum allowed failure count? {
+~700 failures
+~3500 failures
+=350 failures
+####700,000 × 0.0005 \= 350 failures
+}
+
+::SD-14-15::[plain]Which new label risks the most series for a checkout metric? {
+~Four regions
+~Three status classes
+=Unique order ID
+####Each distinct label combination defines another series. Order identifiers can grow indefinitely while the other choices remain bounded.
+}
+
+::SD-14-16::[plain]2870 sockets send one heartbeat each every 10 seconds. What is the average heartbeat rate? {
+~2870 signals/s
+~291 signals/s
+=287 signals/s
+####2870 ÷ 10 \= 287 signals/s
+}
+
+::SD-14-17::[plain]A bucket capacity is 24. It has 16 tokens left. It adds 2 tokens/s for 10 idle seconds. How many can be spent now? {
+=24 tokens
+~48 tokens
+~28 tokens
+####min(24, 16 + 2 × 10) \= 24 tokens
+}
+
+::SD-14-18::[plain]A database container starts before the API but takes 30 seconds to accept connections. What helps most? {
+~Longer image build timeout
+~Container ordering alone
+=Health-based dependency and retries
+####A started process can still be initializing. Readiness checks and bounded retries handle that gap.
+}
+
+::SD-14-19::[plain]Audit reviewers need to trace salary edits without seeing amounts. What should the application record? {
+=Actor, record ID, action, time and result
+~Encrypted copy of each full form
+~Aggregate daily edit count
+####These fields identify the responsible action and record while avoiding unnecessary copies of sensitive amounts.
+}
+
+::SD-14-20::[plain]A service allows 12 concurrent calls averaging 200 ms each. What throughput is possible at full utilization? {
+=60 calls per second
+~12 calls per second
+~240 calls per second
+####Each occupied slot finishes five calls per second on average. Twelve slots therefore finish sixty under continuous demand.
+}
+
+::SD-14-21::[plain]An index has 14 primary shards and 2 replicas for each primary. Count all assigned shard copies including primaries. {
+~420 copies
+=42 copies
+~43 copies
+####14 × (1 + 2) \= 42 copies
+}
+
+::SD-14-22::[plain]An end-to-end budget is 171 ms. The first hop takes 81 ms, backoff takes 20 ms and returning needs 10 ms. Maximum remaining attempt time? {
+~64 ms
+=60 ms
+~600 ms
+####171 − 81 − 20 − 10 \= 60 ms
+}
+
+::SD-14-23::[plain]An upload is 70 MiB. Parts carry 8 MiB except a possibly shorter last part. How many parts are required? {
+=9 parts
+~90 parts
+~19 parts
+####ceil(70 ÷ 8) \= 9 parts
+}
+
+::SD-14-24::[plain]Peak is 803 calls/s. One server safely handles 200/s. What minimum fleet can lose one server if work balances perfectly? {
+~60 servers
+~3 servers
+=6 servers
+####ceil(803 ÷ 200) + 1 \= 6 servers
+}
+
+::SD-14-25::[plain]A May sale arrives after the customer moves in June. Which key preserves the sale-time city? {
+~Warehouse load date
+=Version valid on the sale date
+~Latest customer version
+####The sale belongs to the dimension interval covering its event time. Loading later should preserve that historical relationship.
+}
+
+$CATEGORY: SystemDesign/Mock 15
+
+::SD-15-01::[plain]A worker needs internal DNS access to an API but no external entry point. Which resource fits? {
+=ClusterIP Service
+~External Ingress route
+~Public LoadBalancer Service
+####A ClusterIP Service supplies a stable internal destination without requesting an external load balancer.
+}
+
+::SD-15-02::[plain]800 responses/s carry 30 decimal kB each. Ignore headers. Find total Mb/s. {
+~193 Mb/s
+~1920 Mb/s
+=192 Mb/s
+####800 × 30 × 8 ÷ 1,000 \= 192 Mb/s
+}
+
+::SD-15-03::[plain]80000 lookups are all absent. A Bloom filter has a 1% false positive probability per query. Expected unnecessary lookups? {
+~804 checks
+=800 checks
+~8000 checks
+####80000 × 0.01 \= 800 checks
+}
+
+::SD-15-04::[plain]Each of 12 shards sends at most its top 2 rows to a merge service. Give the tight upper bound on rows sent before merging. {
+=24 rows
+~240 rows
+~25 rows
+####12 × 2 \= 24 rows
+}
+
+::SD-15-05::[plain]A discount calculation must never produce a negative total. Which test explores this rule across varied carts? {
+~Snapshot one receipt
+~Check the response schema
+=Generate carts and assert the invariant
+####Generated valid inputs exercise combinations of prices and discounts while checking the same numeric constraint for every case.
+}
+
+::SD-15-06::[plain]The first token arrives at 1 s. Exactly 320 more tokens follow at 20/s. Time until the final token? {
+~18 s
+=17 s
+~34 s
+####1 + 320 ÷ 20 \= 17 s
+}
+
+::SD-15-07::[plain]For 249 sorted times, which one-based position defines p95 under the nearest-rank rule? {
+=237 position
+~247 position
+~241 position
+####ceil(0.95 × 249) \= 237 position
+}
+
+::SD-15-08::[plain]A delivery callback precedes a delayed provider acceptance callback for the same message. What should the status page display? {
+~Accepted
+=Delivered
+~Awaiting confirmation
+####Confirmed delivery is a later milestone. The delayed acceptance event cannot undo that evidence.
+}
+
+::SD-15-09::[plain]After 20 ms validation, 96 ms and 109 ms calls run in parallel. Both are needed before a 12 ms save. Elapsed time? {
+~146 ms
+~145 ms
+=141 ms
+####20 + max(96, 109) + 12 \= 141 ms
+}
+
+::SD-15-10::[plain]2,505,600 calls arrive in 24 hours. The peak rate is 3 times the mean. Find peak requests per second. {
+~174 req/s
+~91 req/s
+=87 req/s
+####(2,505,600 ÷ 86,400) × 3 \= 87 req/s
+}
+
+::SD-15-11::[plain]An older reading arrives after a recent one. How should the dashboard respond? {
+~Discard every late reading
+~Replace current with last arrival
+=Update history by observation time
+####Arrival order can reverse after an outage. Valid observation times preserve the timeline while keeping the newest live value.
+}
+
+::SD-15-12::[plain]16 GB of unique data has 3 total full copies including the primary. Add 25% per copy for indexes. Total storage? {
+~600 GB
+~30 GB
+=60 GB
+####16 × 3 × 1.25 \= 60 GB
+}
+
+::SD-15-13::[plain]A full bucket holds 12 tokens and refills at 2/s. After an instant burst of 10, how many tokens are available 3 s later? {
+~6
+=8
+~12
+####min(12, 12 − 10 + 3 × 2) \= 8, assuming no other calls.
+}
+
+::SD-15-14::[plain]Spend is ₹12000 for 30,000 successful operations. Find cost per 1,000 successful operations. {
+=400 INR
+~410 INR
+~4000 INR
+####12000 ÷ 30 \= 400 INR
+}
+
+::SD-15-15::[plain]The correct passage never appears among retrieved candidates. Which step should you inspect first? {
+~Answer formatting
+=Index coverage and filters
+~Output streaming
+####Missing evidence points to ingestion, access rules or retrieval quality. Changing wording cannot reliably recover a passage the model never receives.
+}
+
+::SD-15-16::[plain]In a fixed group of 17 equal voters, what is the smallest strict majority? {
+=9 votes
+~90 votes
+~13 votes
+####floor(17 ÷ 2) + 1 \= 9 votes
+}
+
+::SD-15-17::[plain]A topic has 11 partitions and one group of 15 consumers. All subscribe to it alone. With all partitions assigned evenly, how many consumers have no partition? {
+~40 consumers
+~5 consumers
+=4 consumers
+####15 − 11 \= 4 consumers
+}
+
+::SD-15-18::[plain]Three replicas remain in the ISR. With acks\=all and a minimum of 2, how many must receive the record before success? {
+=All 3 copies
+~Only the leader
+~Any 2 copies
+####The minimum controls eligibility for successful writes. All current in-sync copies still participate in acknowledgment.
+}
+
+::SD-15-19::[plain]80 identical dedicated workers handle one job at a time. Each job occupies one worker for 200 ms. Theoretical jobs/s at full utilization? {
+~401 jobs/s
+=400 jobs/s
+~800 jobs/s
+####80 ÷ 0.2 \= 400 jobs/s
+}
+
+::SD-15-20::[plain]At 8000 reads/s the hit rate is 95%. One miss causes one origin read. How many reads/s reach the origin? {
+~401 reads/s
+~410 reads/s
+=400 reads/s
+####8000 × 5 ÷ 100 \= 400 reads/s
+}
+
+::SD-15-21::[plain]What resolves two commands reading OPEN simultaneously? {
+~First arrow drawn
+=Atomic conditional update
+~Earlier phone timestamp
+####The database checks the current state during the update. Only one conflicting transition can consume the OPEN state.
+}
+
+::SD-15-22::[plain]East has 10 failures in 100 requests. West has 9 in 900. What is the combined failure percentage? {
+=1.9 percent
+~10 percent
+~5.5 percent
+####Divide 19 failures by 1,000 total requests. Averaging regional percentages would overweight the smaller region.
+}
+
+::SD-15-23::[plain]One author has 2400 followers. 20% are active. Each of 6 new posts is copied to every active follower once. Count copy writes. {
+~2884 writes
+~2881 writes
+=2880 writes
+####2400 × 0.20 × 6 \= 2880 writes
+}
+
+::SD-15-24::[plain]A client receives HTTP 503 from a reverse proxy. Which conclusion is supported by that response alone? {
+~The origin processed the request
+~DNS returned stale data
+=An HTTP responder was reachable
+####A proxy can generate 503 itself. Receiving it establishes communication with a responder but says little about the origin.
+}
+
+::SD-15-25::[plain]2000 jobs wait. Arrivals run at 100/s and service at 150/s. How long to empty the queue at these fixed rates? {
+~80 s
+=40 s
+~50 s
+####2000 ÷ (150 − 100) \= 40 s
+}
+
+$CATEGORY: SystemDesign/Mock 16
+
+::SD-16-01::[plain]8192 vectors contain 512 coordinates each. Each coordinate needs 4 bytes. Ignore metadata. How many MiB of raw vectors? {
+~17 MiB
+=16 MiB
+~26 MiB
+####8192 × 512 × 4 ÷ 1,048,576 \= 16 MiB
+}
+
+::SD-16-02::[plain]A service has 800,000 eligible requests and a 99.95% success objective. What is the maximum allowed failure count? {
+~404 failures
+~4000 failures
+=400 failures
+####800,000 × 0.0005 \= 400 failures
+}
+
+::SD-16-03::[plain]9 pods have mean CPU utilization 75% against a 50% target. Apply the simple ceiling ratio rule without limits or stabilization. Desired pods? {
+=14 pods
+~16 pods
+~18 pods
+####ceil(9 × 75 ÷ 50) \= 14 pods
+}
+
+::SD-16-04::[plain]A 1080-second video uses six-second segments for each of 2 renditions. No separate audio. Count media segment files. {
+~364 files
+=360 files
+~361 files
+####1080 ÷ 6 × 2 \= 360 files
+}
+
+::SD-16-05::[plain]A group processes offsets 70 through 74 in order and finishes every one. Which next position should it commit? {
+~74
+~70
+=75
+####Committing 75 resumes after the last finished record. Committing 74 would cause that record to be read again.
+}
+
+::SD-16-06::[plain]A bucket capacity is 25. It has 17 tokens left. It adds 2 tokens/s for 4 idle seconds. How many can be spent now? {
+~250 tokens
+=25 tokens
+~35 tokens
+####min(25, 17 + 2 × 4) \= 25 tokens
+}
+
+::SD-16-07::[plain]A replica trails by 4800 entries, replays 350/s and receives 200/s. With constant rates, time to catch up? {
+~36 s
+=32 s
+~33 s
+####4800 ÷ (350 − 200) \= 32 s
+}
+
+::SD-16-08::[plain]A load generator issues requests only after earlier responses. As latency rises, which measurement bias appears? {
+~Offered traffic rises automatically
+~Request sizes decrease
+=Slow periods receive fewer requests
+####Waiting clients generate fewer arrivals during stalls, which can conceal how independent users experience queueing.
+}
+
+::SD-16-09::[plain]Initialization occasionally needs two minutes, but a running deadlock must be detected quickly. Which probe arrangement fits? {
+~Readiness alone
+~Long liveness intervals throughout
+=Startup gate then strict liveness
+####A startup probe delays liveness checks during initialization while preserving fast detection once startup succeeds.
+}
+
+::SD-16-10::[plain]A metric has 260 active hosts, 4 routes and 3 status classes. Every combination exists. Total distinct time series? {
+=3120 series
+~3121 series
+~3130 series
+####260 × 4 × 3 \= 3120 series
+}
+
+::SD-16-11::[plain]2980 sockets send one heartbeat each every 10 seconds. What is the average heartbeat rate? {
+~149 signals/s
+~302 signals/s
+=298 signals/s
+####2980 ÷ 10 \= 298 signals/s
+}
+
+::SD-16-12::[plain]At 500 downloads per second, each 40 kB, what payload bandwidth is needed using decimal units? {
+=160 Mbit/s
+~20 Mbit/s
+~1,600 Mbit/s
+####The payload is 20 MB per second. Each byte contains eight bits, giving 160 Mbit/s before overhead.
+}
+
+::SD-16-13::[plain]Peak is 882 calls/s. One server safely handles 200/s. What minimum fleet can lose one server if work balances perfectly? {
+~12 servers
+=6 servers
+~60 servers
+####ceil(882 ÷ 200) + 1 \= 6 servers
+}
+
+::SD-16-14::[plain]A payment timed out while inventory is protected. What comes next? {
+~Charge a fresh order
+~Release stock immediately
+=Check the original payment
+####A timeout leaves the charge uncertain. Resolve its original reference before releasing inventory or initiating any replacement payment.
+}
+
+::SD-16-15::[plain]Two loan commands use version 12. One commits. What should the other do? {
+~Trust the original count
+=Reload and recheck
+~Overwrite the version
+####The first commit may have consumed the last slot. The second decision must use current account data.
+}
+
+::SD-16-16::[plain]An end-to-end budget is 174 ms. The first hop takes 84 ms, backoff takes 25 ms and returning needs 10 ms. Maximum remaining attempt time? {
+~65 ms
+=55 ms
+~56 ms
+####174 − 84 − 25 − 10 \= 55 ms
+}
+
+::SD-16-17::[plain]A stable service sees 1400 requests/s. Average total time is 120 ms. What is mean concurrency, counting waiting requests? {
+=168 requests
+~169 requests
+~172 requests
+####1400 × 120 ÷ 1,000 \= 168 requests
+}
+
+::SD-16-18::[plain]An upload is 80 MiB. Parts carry 8 MiB except a possibly shorter last part. How many parts are required? {
+=10 parts
+~14 parts
+~11 parts
+####ceil(80 ÷ 8) \= 10 parts
+}
+
+::SD-16-19::[plain]Deletion version 8 arrives before an indexing event at version 7. What prevents resurrection? {
+=Retain the version 8 deletion marker
+~Use arrival order
+~Retry version 7
+####A retained deletion version allows the indexer to reject older changes even after the searchable document is gone.
+}
+
+::SD-16-20::[plain]A publisher allows one request every four seconds. How many requests fit from second 0 through second 59 inclusive? {
+~16 requests
+=15 requests
+~14 requests
+####Starting at zero gives visits through second 56 in steps of four. The sixteenth falls at second 60.
+}
+
+::SD-16-21::[plain]A network split isolates a minority. The system must never issue the last seat twice. What can the isolated side safely do without prior ownership? {
+~Trust an old seat map
+~Sell and merge later
+=Wait or reject the reservation
+####A local copy cannot rule out a competing sale. Waiting sacrifices availability for this operation.
+}
+
+::SD-16-22::[plain]An index has 16 primary shards and 6 replicas for each primary. Count all assigned shard copies including primaries. {
+~116 copies
+=112 copies
+~118 copies
+####16 × (1 + 6) \= 112 copies
+}
+
+::SD-16-23::[plain]There are 14 replicas. Writes reach 11 distinct replicas. How many distinct replicas must a read contact to guarantee any overlap, assuming the same fixed set? {
+=4 replicas
+~14 replicas
+~5 replicas
+####14 − 11 + 1 \= 4 replicas
+}
+
+::SD-16-24::[plain]A recovered page already includes log update 90. Redo encounters update 85 for that page. What should happen? {
+~Restore the previous checkpoint
+=Skip the older update
+~Apply update 85 again
+####A valid page log position at or beyond the record indicates that its change is already reflected.
+}
+
+::SD-16-25::[plain]Read all 863 rows with a page limit of 100. Each page is full except possibly the last. A next cursor indicates whether more exist. How many requests? {
+~19 calls
+=9 calls
+~18 calls
+####ceil(863 ÷ 100) \= 9 calls
+}
+
+$CATEGORY: SystemDesign/Mock 17
+
+::SD-17-01::[plain]Each of 13 shards sends at most its top 4 rows to a merge service. Give the tight upper bound on rows sent before merging. {
+=52 rows
+~520 rows
+~53 rows
+####13 × 4 \= 52 rows
+}
+
+::SD-17-02::[plain]A B+ tree leaf fills during insertion. What structural action usually preserves sorted lookup paths? {
+~Rebuild every existing leaf
+=Split and update parent separators
+~Append an unsorted leaf without links
+####Splitting preserves ordered ranges. The parent separator routes future searches to the appropriate child page.
+}
+
+::SD-17-03::[plain]A garage offers one free visit per membership each day. Where should redemption history live? {
+=In a shared membership-day record
+~Inside the fee display
+~Inside each gate process
+####A unique membership and date pair makes competing gates check the same entitlement before granting a free visit.
+}
+
+::SD-17-04::[plain]Two release pipelines can deploy to the same environment concurrently. Which safeguard prevents overlapping changes? {
+=Environment deployment lock
+~Separate test reports
+~Shared artifact cache
+####A lock serializes deployments to the same target while unrelated environments can still progress independently.
+}
+
+::SD-17-05::[plain]After 20 ms validation, 103 ms and 116 ms calls run in parallel. Both are needed before a 12 ms save. Elapsed time? {
+~74 ms
+~152 ms
+=148 ms
+####20 + max(103, 116) + 12 \= 148 ms
+}
+
+::SD-17-06::[plain]A five-voter cluster splits into groups of three and two. Which group could elect a leader under majority consensus? {
+~Both groups
+=Only the three, with eligible candidates
+~The two alone
+####A majority needs three votes and a candidate satisfying the log rules. Two cannot form a majority.
+}
+
+::SD-17-07::[plain]2250 jobs wait. Arrivals run at 150/s and service at 200/s. How long to empty the queue at these fixed rates? {
+=45 s
+~46 s
+~51 s
+####2250 ÷ (200 − 150) \= 45 s
+}
+
+::SD-17-08::[plain]For 266 sorted times, which one-based position defines p95 under the nearest-rank rule? {
+=253 position
+~257 position
+~2530 position
+####ceil(0.95 × 266) \= 253 position
+}
+
+::SD-17-09::[plain]18 GB of unique data has 6 total full copies including the primary. Add 25% per copy for indexes. Total storage? {
+=135 GB
+~139 GB
+~141 GB
+####18 × 6 × 1.25 \= 135 GB
+}
+
+::SD-17-10::[plain]Spend is ₹13500 for 30,000 successful operations. Find cost per 1,000 successful operations. {
+~454 INR
+~4500 INR
+=450 INR
+####13500 ÷ 30 \= 450 INR
+}
+
+::SD-17-11::[plain]A uniform 30-day budget allows 600 errors. After 5 days, 300 occurred. How fast is consumption relative to plan? {
+=Three times as fast
+~Six times as fast
+~Twice as fast
+####Uniform spending allows 20 errors daily. Actual spending is 60 per day, three times the planned rate.
+}
+
+::SD-17-12::[plain]One author has 2700 followers. 20% are active. Each of 3 new posts is copied to every active follower once. Count copy writes. {
+=1620 writes
+~16200 writes
+~810 writes
+####2700 × 0.20 × 3 \= 1620 writes
+}
+
+::SD-17-13::[plain]Which change safely evolves a Protobuf message? {
+~Renumber all fields
+=Add a new optional field on an unused tag
+~Reuse a retired tag
+####Older readers can skip an unknown field. Keeping established tags stable preserves the meaning of existing data.
+}
+
+::SD-17-14::[plain]A Kafka transaction aborts after an email provider accepts a send. What happens to that email? {
+=It may still arrive
+~The broker cancels delivery
+~Kafka recalls it
+####The provider is outside Kafka's transaction. Prevent repeated sends with provider-side duplicate protection and reconcile uncertain outcomes.
+}
+
+::SD-17-15::[plain]In a fixed group of 19 equal voters, what is the smallest strict majority? {
+=10 votes
+~5 votes
+~20 votes
+####floor(19 ÷ 2) + 1 \= 10 votes
+}
+
+::SD-17-16::[plain]90 identical dedicated workers handle one job at a time. Each job occupies one worker for 200 ms. Theoretical jobs/s at full utilization? {
+~453 jobs/s
+~225 jobs/s
+=450 jobs/s
+####90 ÷ 0.2 \= 450 jobs/s
+}
+
+::SD-17-17::[plain]A meeting ends at noon and another starts at noon. What permits both? {
+=Exclude each end instant
+~Include both endpoints
+~Round to hours
+####With a start-inclusive and end-exclusive interval, the shared boundary belongs only to the second meeting.
+}
+
+::SD-17-18::[plain]A topic has 12 partitions and one group of 18 consumers. All subscribe to it alone. With all partitions assigned evenly, how many consumers have no partition? {
+=6 consumers
+~12 consumers
+~3 consumers
+####18 − 12 \= 6 consumers
+}
+
+::SD-17-19::[plain]90000 lookups are all absent. A Bloom filter has a 1% false positive probability per query. Expected unnecessary lookups? {
+~450 checks
+=900 checks
+~1800 checks
+####90000 × 0.01 \= 900 checks
+}
+
+::SD-17-20::[plain]A support test has 60 cases needing escalation. The model catches 54 and escalates 18 extra cases. What is precision? {
+=75%
+~90%
+~70%
+####Of 72 escalated cases, 54 genuinely require help. Dividing 54 by 72 measures escalation precision.
+}
+
+::SD-17-21::[plain]A courier loses contact after confirmed pickup. What is safest? {
+~Reset to awaiting kitchen
+~Dispatch a second pickup
+=Verify custody before reassignment
+####Physical possession survives a network failure. Confirm who holds the meal before creating another active assignment.
+}
+
+::SD-17-22::[plain]2,592,000 calls arrive in 24 hours. The peak rate is 5 times the mean. Find peak requests per second. {
+~160 req/s
+=150 req/s
+~1500 req/s
+####(2,592,000 ÷ 86,400) × 5 \= 150 req/s
+}
+
+::SD-17-23::[plain]900 responses/s carry 10 decimal kB each. Ignore headers. Find total Mb/s. {
+~73 Mb/s
+=72 Mb/s
+~720 Mb/s
+####900 × 10 × 8 ÷ 1,000 \= 72 Mb/s
+}
+
+::SD-17-24::[plain]At 9000 reads/s the hit rate is 96%. One miss causes one origin read. How many reads/s reach the origin? {
+~180 reads/s
+=360 reads/s
+~361 reads/s
+####9000 × 4 ÷ 100 \= 360 reads/s
+}
+
+::SD-17-25::[plain]The first token arrives at 1 s. Exactly 360 more tokens follow at 20/s. Time until the final token? {
+=19 s
+~29 s
+~38 s
+####1 + 360 ÷ 20 \= 19 s
+}
+
+$CATEGORY: SystemDesign/Mock 18
+
+::SD-18-01::[plain]9216 vectors contain 512 coordinates each. Each coordinate needs 4 bytes. Ignore metadata. How many MiB of raw vectors? {
+=18 MiB
+~28 MiB
+~22 MiB
+####9216 × 512 × 4 ÷ 1,048,576 \= 18 MiB
+}
+
+::SD-18-02::[plain]There are 15 replicas. Writes reach 12 distinct replicas. How many distinct replicas must a read contact to guarantee any overlap, assuming the same fixed set? {
+~40 replicas
+~8 replicas
+=4 replicas
+####15 − 12 + 1 \= 4 replicas
+}
+
+::SD-18-03::[plain]An end-to-end budget is 177 ms. The first hop takes 87 ms, backoff takes 20 ms and returning needs 10 ms. Maximum remaining attempt time? {
+~61 ms
+~70 ms
+=60 ms
+####177 − 87 − 20 − 10 \= 60 ms
+}
+
+::SD-18-04::[plain]A report uses one fixed snapshot. Another transaction commits a new row midway. What should its second scan see? {
+=Only rows visible in its snapshot
+~The new row immediately
+~An automatic rollback
+####The same fixed snapshot excludes changes committed by other transactions after that snapshot was established.
+}
+
+::SD-18-05::[plain]A metric has 280 active hosts, 4 routes and 3 status classes. Every combination exists. Total distinct time series? {
+~3364 series
+~1680 series
+=3360 series
+####280 × 4 × 3 \= 3360 series
+}
+
+::SD-18-06::[plain]10 pods have mean CPU utilization 75% against a 50% target. Apply the simple ceiling ratio rule without limits or stabilization. Desired pods? {
+~30 pods
+~25 pods
+=15 pods
+####ceil(10 × 75 ÷ 50) \= 15 pods
+}
+
+::SD-18-07::[plain]An upload is 90 MiB. Parts carry 8 MiB except a possibly shorter last part. How many parts are required? {
+~14 parts
+=12 parts
+~22 parts
+####ceil(90 ÷ 8) \= 12 parts
+}
+
+::SD-18-08::[plain]A slow client receives complete GPS positions and individual expense entries. Which updates can safely replace one another? {
+=Positions for a current-location view
+~Both streams equally
+~All expense entries
+####The latest complete position replaces earlier map state. Each expense independently changes the financial history.
+}
+
+::SD-18-09::[plain]Read all 920 rows with a page limit of 125. Each page is full except possibly the last. A next cursor indicates whether more exist. How many requests? {
+~18 calls
+=8 calls
+~13 calls
+####ceil(920 ÷ 125) \= 8 calls
+}
+
+::SD-18-10::[plain]A bucket capacity is 26. It has 18 tokens left. It adds 2 tokens/s for 12 idle seconds. How many can be spent now? {
+~32 tokens
+~13 tokens
+=26 tokens
+####min(26, 18 + 2 × 12) \= 26 tokens
+}
+
+::SD-18-11::[plain]An index has 18 primary shards and 2 replicas for each primary. Count all assigned shard copies including primaries. {
+=54 copies
+~540 copies
+~58 copies
+####18 × (1 + 2) \= 54 copies
+}
+
+::SD-18-12::[plain]A replica trails by 5400 entries, replays 550/s and receives 400/s. With constant rates, time to catch up? {
+~18 s
+~40 s
+=36 s
+####5400 ÷ (550 − 400) \= 36 s
+}
+
+::SD-18-13::[plain]A stable service sees 1500 requests/s. Average total time is 40 ms. What is mean concurrency, counting waiting requests? {
+~600 requests
+~30 requests
+=60 requests
+####1500 × 40 ÷ 1,000 \= 60 requests
+}
+
+::SD-18-14::[plain]Which credential belongs on a call to the protected library API? {
+~PKCE verifier
+=Access token intended for that API
+~OIDC ID token
+####An access token conveys delegated authorization for the resource. The API must validate its intended use and permissions.
+}
+
+::SD-18-15::[plain]3090 sockets send one heartbeat each every 10 seconds. What is the average heartbeat rate? {
+=309 signals/s
+~315 signals/s
+~618 signals/s
+####3090 ÷ 10 \= 309 signals/s
+}
+
+::SD-18-16::[plain]A 1140-second video uses six-second segments for each of 2 renditions. No separate audio. Count media segment files. {
+=380 files
+~384 files
+~760 files
+####1140 ÷ 6 × 2 \= 380 files
+}
+
+::SD-18-17::[plain]A Terraform output is marked sensitive. Which storage choice still protects underlying values from unauthorized readers? {
+=Restrict and encrypt remote state
+~Hide console output only
+~Disable plan summaries
+####Sensitive marking suppresses display in many contexts, but state may still contain the underlying value.
+}
+
+::SD-18-18::[plain]Only one worker should handle each invoice attempt. Which setup fits three billing workers? {
+=One shared billing queue
+~A queue for each worker
+~Three fanout copies
+####Workers compete for a shared queue's deliveries. Separate broadcast queues would intentionally duplicate work across workers.
+}
+
+::SD-18-19::[plain]A snapshot includes commands through 104. The durable log ends at 109. How many commands should recovery apply? {
+~Six
+=Five
+~Four
+####Start after the snapshot boundary and replay commands 105 through 109 exactly once to reconstruct the book.
+}
+
+::SD-18-20::[plain]A snapshot has already processed input 12. Which pending inputs should replay? {
+=Only those after 12
+~Only input 12
+~All inputs through 12
+####The server baseline already includes acknowledged commands. Reapplying any of them would count the same motion twice.
+}
+
+::SD-18-21::[plain]An authenticated user requests an existing album with zero photos. Which response preserves a JSON list contract? {
+=200 with an empty array
+~204 without content
+~404 with an error
+####The album exists and the list request succeeded. An empty array keeps the expected response shape.
+}
+
+::SD-18-22::[plain]A service has 900,000 eligible requests and a 99.95% success objective. What is the maximum allowed failure count? {
+=450 failures
+~451 failures
+~460 failures
+####900,000 × 0.0005 \= 450 failures
+}
+
+::SD-18-23::[plain]Three layers each make up to three attempts including the first. What is the worst number of backend calls per original request? {
+~9
+=27
+~6
+####Nested attempts multiply to 3 × 3 × 3. Give one layer the retry budget and propagate the deadline.
+}
+
+::SD-18-24::[plain]Bank and local entries share a reference but differ by ₹10. What should happen? {
+~Accept the larger amount
+=Open a reconciliation exception
+~Erase the local entry
+####Preserve both records and investigate the discrepancy. Choosing a value automatically risks hiding an incorrect financial posting.
+}
+
+::SD-18-25::[plain]Peak is 961 calls/s. One server safely handles 200/s. What minimum fleet can lose one server if work balances perfectly? {
+~10 servers
+~8 servers
+=6 servers
+####ceil(961 ÷ 200) + 1 \= 6 servers
+}
+
+$CATEGORY: SystemDesign/Mock 19
+
+::SD-19-01::[plain]A student can retake a course once each term. Which key prevents duplicate registrations only within a term? {
+~Course and term
+=Student, course, term
+~Student and course
+####All three attributes identify one permitted enrollment while allowing other students and later terms.
+}
+
+::SD-19-02::[plain]A topic has 13 partitions and one group of 18 consumers. All subscribe to it alone. With all partitions assigned evenly, how many consumers have no partition? {
+~6 consumers
+~9 consumers
+=5 consumers
+####18 − 13 \= 5 consumers
+}
+
+::SD-19-03::[plain]One author has 3000 followers. 20% are active. Each of 3 new posts is copied to every active follower once. Count copy writes. {
+~1804 writes
+~1803 writes
+=1800 writes
+####3000 × 0.20 × 3 \= 1800 writes
+}
+
+::SD-19-04::[plain]A k6 check fails repeatedly but the process exits successfully. What makes this a release gate? {
+~Increase virtual users
+=Set a checks-rate threshold
+~Print failed response bodies
+####A failed threshold changes the test exit status, allowing the pipeline to block deployment.
+}
+
+::SD-19-05::[plain]After 20 ms validation, 110 ms and 123 ms calls run in parallel. Both are needed before a 12 ms save. Elapsed time? {
+~310 ms
+=155 ms
+~165 ms
+####20 + max(110, 123) + 12 \= 155 ms
+}
+
+::SD-19-06::[plain]A new instance is alive but still loading required data. How should it appear? {
+=Live but unready
+~Permanently failed
+~Ready for all routes
+####The instance is making progress but cannot serve requests safely. A readiness check keeps traffic away until initialization finishes.
+}
+
+::SD-19-07::[plain]100 identical dedicated workers handle one job at a time. Each job occupies one worker for 200 ms. Theoretical jobs/s at full utilization? {
+~504 jobs/s
+~250 jobs/s
+=500 jobs/s
+####100 ÷ 0.2 \= 500 jobs/s
+}
+
+::SD-19-08::[plain]20 GB of unique data has 4 total full copies including the primary. Add 25% per copy for indexes. Total storage? {
+~1000 GB
+=100 GB
+~50 GB
+####20 × 4 × 1.25 \= 100 GB
+}
+
+::SD-19-09::[plain]An old application still writes during rollout. Which schema change allows both versions to keep inserting records? {
+~Require a new field without default
+~Remove a required old field
+=Add an optional field
+####An optional addition lets old writers omit the field while new writers gradually begin populating it.
+}
+
+::SD-19-10::[plain]2500 jobs wait. Arrivals run at 75/s and service at 125/s. How long to empty the queue at these fixed rates? {
+~25 s
+=50 s
+~500 s
+####2500 ÷ (125 − 75) \= 50 s
+}
+
+::SD-19-11::[plain]2,678,400 calls arrive in 24 hours. The peak rate is 4 times the mean. Find peak requests per second. {
+~62 req/s
+~128 req/s
+=124 req/s
+####(2,678,400 ÷ 86,400) × 4 \= 124 req/s
+}
+
+::SD-19-12::[plain]For 283 sorted times, which one-based position defines p95 under the nearest-rank rule? {
+~279 position
+=269 position
+~538 position
+####ceil(0.95 × 283) \= 269 position
+}
+
+::SD-19-13::[plain]At 10000 reads/s the hit rate is 97%. One miss causes one origin read. How many reads/s reach the origin? {
+~3000 reads/s
+=300 reads/s
+~600 reads/s
+####10000 × 3 ÷ 100 \= 300 reads/s
+}
+
+::SD-19-14::[plain]1000 responses/s carry 20 decimal kB each. Ignore headers. Find total Mb/s. {
+~170 Mb/s
+~320 Mb/s
+=160 Mb/s
+####1000 × 20 × 8 ÷ 1,000 \= 160 Mb/s
+}
+
+::SD-19-15::[plain]100000 lookups are all absent. A Bloom filter has a 1% false positive probability per query. Expected unnecessary lookups? {
+=1000 checks
+~2000 checks
+~1001 checks
+####100000 × 0.01 \= 1000 checks
+}
+
+::SD-19-16::[plain]A cloned editing client inherits another replica’s ID and counter. Which failure can corrupt operation deduplication? {
+=Distinct edits share an ID
+~Earlier snapshot expiry
+~Longer cursor delay
+####Two replicas can allocate identical operation identifiers, causing one legitimate edit to be mistaken for a retry.
+}
+
+::SD-19-17::[plain]Each of 14 shards sends at most its top 5 rows to a merge service. Give the tight upper bound on rows sent before merging. {
+~35 rows
+~700 rows
+=70 rows
+####14 × 5 \= 70 rows
+}
+
+::SD-19-18::[plain]Codes use uppercase and lowercase as distinct symbols. Which storage setting preserves the advertised code space? {
+~Lowercase before every insert
+=Case-sensitive unique comparison
+~Case-insensitive uniqueness
+####Treating uppercase and lowercase alike merges different generated codes and reduces the number of usable destinations.
+}
+
+::SD-19-19::[plain]In a fixed group of 21 equal voters, what is the smallest strict majority? {
+=11 votes
+~110 votes
+~15 votes
+####floor(21 ÷ 2) + 1 \= 11 votes
+}
+
+::SD-19-20::[plain]Which change preserves existing rollout membership while expanding it? {
+=Raise the threshold with the same hash
+~Hash a new request ID
+~Rotate the salt
+####Stable buckets preserve earlier assignments. A larger threshold includes additional buckets without excluding the old ones.
+}
+
+::SD-19-21::[plain]The first token arrives at 1 s. Exactly 400 more tokens follow at 20/s. Time until the final token? {
+~42 s
+=21 s
+~25 s
+####1 + 400 ÷ 20 \= 21 s
+}
+
+::SD-19-22::[plain]An editor submits If-Match version 12 while version 13 is current. Which HTTP response fits? {
+~201 Created
+=412 Precondition Failed
+~304 Not Modified
+####The current representation fails the supplied precondition. The editor should fetch the newer version before deciding how to merge.
+}
+
+::SD-19-23::[plain]A purchase occurs exactly at minute 5. Which five-minute tumbling window owns it under the stated boundary rule? {
+~Both windows
+=The window starting at 5
+~The window ending at 5
+####The previous window excludes its endpoint. The next window includes that same instant as its start.
+}
+
+::SD-19-24::[plain]The order commits but the process stops before publishing the event. What closes this gap? {
+~Wait 10 ms
+=Write an outbox row in the order transaction
+~Publish first without a transaction
+####A relay can publish after recovery. It may send twice, so consumers still need deduplication.
+}
+
+::SD-19-25::[plain]Spend is ₹15000 for 30,000 successful operations. Find cost per 1,000 successful operations. {
+~250 INR
+~510 INR
+=500 INR
+####15000 ÷ 30 \= 500 INR
+}
+
+$CATEGORY: SystemDesign/Mock 20
+
+::SD-20-01::[plain]3200 sockets send one heartbeat each every 10 seconds. What is the average heartbeat rate? {
+=320 signals/s
+~324 signals/s
+~323 signals/s
+####3200 ÷ 10 \= 320 signals/s
+}
+
+::SD-20-02::[plain]In two-phase commit, one participant votes no while two others vote yes. Which decision is legal? {
+=Abort the transaction
+~Commit willing participants only
+~Commit the majority
+####Atomic commitment needs every participant prepared to commit. A single negative vote rules out a global commit.
+}
+
+::SD-20-03::[plain]A service has 1,000,000 eligible requests and a 99.95% success objective. What is the maximum allowed failure count? {
+~1000 failures
+~250 failures
+=500 failures
+####1,000,000 × 0.0005 \= 500 failures
+}
+
+::SD-20-04::[plain]An upload is 100 MiB. Parts carry 8 MiB except a possibly shorter last part. How many parts are required? {
+=13 parts
+~130 parts
+~17 parts
+####ceil(100 ÷ 8) \= 13 parts
+}
+
+::SD-20-05::[plain]A server stores a message while every recipient device is offline. Which status can the sender display immediately? {
+~Read on one device
+~Delivered to all devices
+=Accepted by the server
+####Persistent storage confirms server acceptance. A recipient device must separately acknowledge receipt or reading.
+}
+
+::SD-20-06::[plain]An end-to-end budget is 180 ms. The first hop takes 90 ms, backoff takes 25 ms and returning needs 10 ms. Maximum remaining attempt time? {
+~59 ms
+~60 ms
+=55 ms
+####180 − 90 − 25 − 10 \= 55 ms
+}
+
+::SD-20-07::[plain]A traffic update arrives halfway through a route query. Which policy keeps path costs comparable? {
+~Erase earlier costs
+=Pin a compatible snapshot
+~Mix edge versions
+####Evaluating candidates against the same snapshot preserves a coherent comparison. Newly confirmed closures should trigger route revalidation before departure.
+}
+
+::SD-20-08::[plain]A stored webhook is retried after a lost response. Which value identifies the duplicate? {
+~Schema version
+~Transmission time
+=Sender and event ID
+####Repeated attempts share the same event identity even when their timestamps and request signatures are different.
+}
+
+::SD-20-09::[plain]A stable service sees 1600 requests/s. Average total time is 120 ms. What is mean concurrency, counting waiting requests? {
+~202 requests
+=192 requests
+~198 requests
+####1600 × 120 ÷ 1,000 \= 192 requests
+}
+
+::SD-20-10::[plain]There are 16 replicas. Writes reach 10 distinct replicas. How many distinct replicas must a read contact to guarantee any overlap, assuming the same fixed set? {
+~11 replicas
+~17 replicas
+=7 replicas
+####16 − 10 + 1 \= 7 replicas
+}
+
+::SD-20-11::[plain]A replica trails by 6000 entries, replays 350/s and receives 200/s. With constant rates, time to catch up? {
+=40 s
+~41 s
+~44 s
+####6000 ÷ (350 − 200) \= 40 s
+}
+
+::SD-20-12::[plain]A queue table contains 1% pending jobs. Only pending jobs need fast chronological scans. Which PostgreSQL index minimizes entries? {
+~Full index on status and time
+~Full index on creation time
+=Partial time index for pending rows
+####A matching partial index stores only pending entries while preserving the desired time order.
+}
+
+::SD-20-13::[plain]A metric has 300 active hosts, 2 routes and 3 status classes. Every combination exists. Total distinct time series? {
+~1810 series
+=1800 series
+~1801 series
+####300 × 2 × 3 \= 1800 series
+}
+
+::SD-20-14::[plain]An autoscaling group doubles to 16 instances. The database permits 400 application connections. Which equal pool cap fits exactly? {
+=25 connections
+~40 connections
+~50 connections
+####Dividing 400 available connections across 16 instances gives 25 each before any extra operating margin.
+}
+
+::SD-20-15::[plain]A bucket capacity is 27. It has 19 tokens left. It adds 2 tokens/s for 6 idle seconds. How many can be spent now? {
+~28 tokens
+~270 tokens
+=27 tokens
+####min(27, 19 + 2 × 6) \= 27 tokens
+}
+
+::SD-20-16::[plain]10240 vectors contain 512 coordinates each. Each coordinate needs 4 bytes. Ignore metadata. How many MiB of raw vectors? {
+~21 MiB
+~10 MiB
+=20 MiB
+####10240 × 512 × 4 ÷ 1,048,576 \= 20 MiB
+}
+
+::SD-20-17::[plain]An index has 20 primary shards and 4 replicas for each primary. Count all assigned shard copies including primaries. {
+=100 copies
+~110 copies
+~1000 copies
+####20 × (1 + 4) \= 100 copies
+}
+
+::SD-20-18::[plain]New report readers must process every previous event version. Which minimum compatibility rule fits? {
+~Backward against latest
+=Backward transitive
+~Forward only
+####Backward checks new readers against old data. Transitive extends that check to every earlier version under the subject.
+}
+
+::SD-20-19::[plain]Peak is 1040 calls/s. One server safely handles 200/s. What minimum fleet can lose one server if work balances perfectly? {
+~17 servers
+=7 servers
+~12 servers
+####ceil(1040 ÷ 200) + 1 \= 7 servers
+}
+
+::SD-20-20::[plain]A bill is finalized before a delayed usage record arrives. How do you preserve audit history? {
+~Drop delayed records
+=Post a linked adjustment
+~Rewrite the original amount
+####A separately referenced adjustment captures the correction and leaves the issued invoice available for reconciliation and dispute review.
+}
+
+::SD-20-21::[plain]A 1200-second video uses six-second segments for each of 2 renditions. No separate audio. Count media segment files. {
+~404 files
+=400 files
+~410 files
+####1200 ÷ 6 × 2 \= 400 files
+}
+
+::SD-20-22::[plain]Video capture and encoding consume 2 seconds, transport 1.5 seconds and buffering 3 seconds sequentially. What is total delay? {
+=6.5 seconds
+~3 seconds
+~4.5 seconds
+####The stages run sequentially here, so all three durations contribute to the viewer’s delay.
+}
+
+::SD-20-23::[plain]11 pods have mean CPU utilization 75% against a 50% target. Apply the simple ceiling ratio rule without limits or stabilization. Desired pods? {
+=17 pods
+~21 pods
+~34 pods
+####ceil(11 × 75 ÷ 50) \= 17 pods
+}
+
+::SD-20-24::[plain]An old client still uses field total. How do you migrate it to amount during rolling releases? {
+~Change units silently
+~Rename immediately
+=Add amount, migrate readers, then retire total
+####Keep both interpretations compatible during overlap. Measure old usage before removing support.
+}
+
+::SD-20-25::[plain]Read all 977 rows with a page limit of 125. Each page is full except possibly the last. A next cursor indicates whether more exist. How many requests? {
+=8 calls
+~80 calls
+~4 calls
+####ceil(977 ÷ 125) \= 8 calls
+}
+

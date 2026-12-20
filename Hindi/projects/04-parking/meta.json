@@ -1,0 +1,7 @@
+{
+  "title": "पार्किंग और शुल्क के नियम",
+  "lesson": 24,
+  "demo": "java Main.java --demo",
+  "test": "java Main.java --test",
+  "runtime": "Java 17+"
+}

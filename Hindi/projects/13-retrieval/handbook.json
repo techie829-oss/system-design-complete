@@ -1,0 +1,8 @@
+[
+  {"id":"T4","audience":"all","en":"Hotel reimbursement is capped at ₹1,000 per night in Jaipur.","hi":"जयपुर में होटल के लिए प्रति रात अधिकतम ₹1,000 मिलते हैं।"},
+  {"id":"T5","audience":"all","en":"Meal reimbursement requires an itemized receipt for every purchase.","hi":"भोजन का खर्च लेने के लिए हर खरीद की विस्तृत रसीद ज़रूरी है।"},
+  {"id":"S2","audience":"all","en":"Report a lost laptop to the security desk within one hour.","hi":"लैपटॉप खोने पर एक घंटे में सुरक्षा विभाग को सूचना दें।"},
+  {"id":"L6","audience":"all","en":"Submit planned leave requests five working days before departure.","hi":"छुट्टी की अर्ज़ी जाने से पाँच कार्य दिवस पहले दें।"},
+  {"id":"F3","audience":"finance","en":"Finance reviewers must verify the hotel audit code against the ledger.","hi":"वित्त समीक्षक होटल का ऑडिट कोड बहीखाते से मिलाएँ।"},
+  {"id":"F7","audience":"finance","en":"The audit committee meets on the first Monday of May.","hi":"ऑडिट समिति की बैठक मई के पहले सोमवार को होती है।"}
+]
